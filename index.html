@@ -70,7 +70,7 @@ nav button{color:var(--soft);padding:8px}nav [aria-current=page]{color:var(--ink
 
 <section id="s-perfume" hidden><div id="perfume"></div></section>
 
-<style>.sug ul{list-style:none;margin:6px 0 0;padding:6px;background:var(--tone);border-radius:14px;max-height:270px;overflow:auto;overscroll-behavior:contain}.sug li button{width:100%;justify-content:flex-start;text-align:start;gap:8px;flex-wrap:wrap;padding:10px;border-radius:10px}
+<style>.sug ul.pickl{max-height:min(46dvh,440px)}.sug .pickl li button{flex-wrap:nowrap;justify-content:space-between;min-height:58px;font-weight:400}.pickl b{display:block}.pickl small{display:block;font-size:16px;color:var(--soft);margin-top:2px}.pickl i{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--soft);display:grid;place-items:center;transition:background-color .15s var(--e),border-color .15s}.pickl i::after{content:'';width:7px;height:13px;border:solid var(--bg);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg) scale(0);transition:transform .18s var(--e)}.pickl [aria-checked=true] i{background:var(--ink);border-color:var(--ink)}.pickl [aria-checked=true] i::after{transform:translateY(-2px) rotate(45deg)}.pickl button:disabled{opacity:.55}.sug ul{list-style:none;margin:6px 0 0;padding:6px;background:var(--tone);border-radius:14px;max-height:270px;overflow:auto;overscroll-behavior:contain}.sug li button{width:100%;justify-content:flex-start;text-align:start;gap:8px;flex-wrap:wrap;padding:10px;border-radius:10px}
 .sec{padding-block:0 38px}@media(min-width:760px){.half{display:grid;grid-template-columns:1fr 1fr;gap:14px}}</style>
 <section id="s-explore" hidden><div class="w"><div class="hd"><h1 tabindex="-1">Explore</h1></div></div>
 <div class="w g sec"><h2>Will these two work?</h2><div class="g half"><div class="sug"><label for="pa">One perfume</label><input id="pa" autocomplete="off" enterkeyhint="next" placeholder="Name and brand"><ul id="pa-l" hidden></ul></div><div class="sug"><label for="pb">Another perfume</label><input id="pb" autocomplete="off" enterkeyhint="go" placeholder="Name and brand"><ul id="pb-l" hidden></ul></div></div><div><button class="go" data-act="check">Check them</button></div></div>
@@ -86,7 +86,7 @@ dialog{border:0;padding:22px max(16px,4vw) calc(22px + env(safe-area-inset-botto
 .dh{display:flex;justify-content:space-between;align-items:center;gap:10px}
 </style>
 <dialog id="cond" aria-labelledby="c-t"><div class="g"><div class="dh"><h2 id="c-t">How is the weather?</h2><button data-act="shut">Done</button></div><div><div class="wx" id="wx2"></div></div><div><label for="occ">Where are you going?</label><select id="occ"><option value="day">Just a normal day</option><option value="office">Work</option><option value="evening">Evening out</option><option value="family">Family gathering</option><option value="wedding">Wedding or big event</option><option value="prayer">Friday prayer</option></select></div><div><label for="city">Your city</label><div class="r" style="flex-wrap:nowrap"><input id="city" autocomplete="address-level2" enterkeyhint="go" placeholder="For example, Riyadh"><button class="t" data-act="city" style="flex:none">Check it</button></div><div id="geo" hidden style="margin-inline-start:-14px"><button data-act="here">Use where I am now</button></div><p class="m" id="wxn" style="margin-top:6px">The weather is then checked for you once a day.</p></div><div style="border-top:2px solid var(--tone);padding-top:6px;margin-inline-start:-14px"><button data-act="startover">Start today over</button></div></div></dialog>
-<dialog id="addd" aria-labelledby="a-t"><div class="g"><div class="dh"><h2 id="a-t">Add perfumes</h2><button data-act="shut">Done</button></div><label class="btn go ai" for="photo" id="photo-b" tabindex="0" role="button" style="margin:0">Take or choose a photo</label><input id="photo" type="file" accept="image/*" multiple hidden><p class="m ai">Turn the labels to face you, about 10 bottles in a photo. The photo is not saved.</p><div class="sug"><label for="addn">Type a name</label><div class="r" style="flex-wrap:nowrap"><input id="addn" autocomplete="off" enterkeyhint="done" placeholder="English or Arabic"><button class="t" data-act="add" style="flex:none">Add</button></div><ul id="addn-l" hidden></ul></div><p class="m" id="where">Your shelf is private to your account.</p></div></dialog>
+<dialog id="addd" aria-labelledby="a-t"><div class="g"><div class="dh"><h2 id="a-t">Add perfumes</h2><button data-act="shut">Done</button></div><label class="btn go ai" for="photo" id="photo-b" tabindex="0" role="button" style="margin:0">Take or choose a photo</label><input id="photo" type="file" accept="image/*" multiple hidden><p class="m ai">Turn the labels to face you, about 10 bottles in a photo. The photo is not saved.</p><div class="sug"><label for="addn">Type a brand or a name, then tick yours</label><div class="r" style="flex-wrap:nowrap"><input id="addn" autocomplete="off" enterkeyhint="done" placeholder="Reef, Bulgari, LV..."><button class="go" data-act="add" id="addb" style="flex:none;margin:0">Add</button></div><p class="m" id="tk" hidden style="margin-top:8px"></p><ul id="addn-l" class="pickl" hidden></ul></div><p class="m" id="where">Your shelf is private to your account.</p></div></dialog>
 <dialog id="mvd" aria-labelledby="mv-t"><div class="g"><div class="dh"><h2 id="mv-t">Move my shelf</h2><button data-act="shut">Done</button></div><p>Copy your shelf here, then paste it into the app on your other phone or website.</p><div><button class="go" data-act="mvcopy">Copy my shelf</button></div><div><label for="mvt">Paste a shelf</label><input id="mvt" autocomplete="off" placeholder="It starts with PL1"></div><div><button class="t" data-act="mvpaste">Add it to this shelf</button></div></div></dialog>
 <dialog id="rvd" aria-labelledby="r-t"><div class="g"><h2 id="r-t">Is this right?</h2><p class="m">Fix any names. Only the ticked ones are added.</p><div id="review"></div><div class="r"><button class="go" data-act="rv-save">Add to my shelf</button><button data-act="rv-cancel">Cancel</button></div></div></dialog>
 <dialog id="ed" aria-labelledby="ed-t"><div class="g"><h2 id="ed-t">Edit perfume</h2><div id="e-src" class="m"></div><div><label for="e-name">Perfume</label><input id="e-name"></div><div><label for="e-brand">Brand</label><input id="e-brand"></div><div><label for="e-top">Top notes</label><input id="e-top" placeholder="Put a comma between notes"></div><div><label for="e-mid">Middle notes</label><input id="e-mid"></div><div><label for="e-base">Base notes</label><input id="e-base"></div><div><label for="e-w">How strong is it on you?</label><select id="e-w"><option value="1">Very light</option><option value="2">Light</option><option value="3">Medium</option><option value="4">Strong</option><option value="5">Very strong</option></select></div><div class="r"><button class="go" data-act="ed-save">Save</button><button data-act="ed-look" id="ed-look">Look up notes</button><button data-act="shut">Cancel</button><button data-act="ed-del" id="e-del">Remove</button></div></div></dialog>
@@ -268,12 +268,229 @@ Spicebomb Extreme|Viktor&Rolf|Black pepper,Grapefruit|Cinnamon,Saffron,Cumin|Tob
 Shalimar|Guerlain|Bergamot,Lemon|Iris,Jasmine,Rose|Vanilla,Incense,Leather,Tonka bean,Opoponax|5|
 Halfeti|Penhaligon's|Grapefruit,Saffron,Bergamot,Cardamom|Bulgarian rose,Nutmeg,Jasmine,Lavender|Leather,Oud,Patchouli,Amber,Vanilla|4|
 Jazz Club|Maison Margiela|Pink pepper,Neroli,Lemon|Rum,Clary sage,Vetiver|Tobacco leaf,Vanilla,Styrax|3|
-By the Fireplace|Maison Margiela|Clove,Pink pepper,Orange blossom|Chestnut,Guaiac wood,Juniper|Vanilla,Peru balsam,Cashmeran|4|`;
+By the Fireplace|Maison Margiela|Clove,Pink pepper,Orange blossom|Chestnut,Guaiac wood,Juniper|Vanilla,Peru balsam,Cashmeran|4|
+Cuban Tobacco|Ibraheem Al Qurashi|Cocoa,Tobacco|Sandalwood,Leather,Vanilla|Honey,Coconut|4|usaibrahimalqurashi.com
+Arabian Tobacco|Ibraheem Al Qurashi|Tobacco,Iris,Saffron|Salted caramel,Rose,Tonka bean|Musk,Amber,Patchouli,Coffee|5|usaibrahimalqurashi.com
+French Tobacco|Ibraheem Al Qurashi|Blood orange,Green apple,Mandarin|Tobacco,Neroli,Cinnamon,Ginger|Guaiac wood,Lemongrass,Frankincense,Iris|3|usaibrahimalqurashi.com
+Dominican Tobacco|Ibraheem Al Qurashi|Cinnamon,Lavender,Tobacco|Guaiac wood,Orchid|Saffron,Bergamot,Neroli|4|emarati.co.uk
+Spanish Tobacco|Ibraheem Al Qurashi|Sea notes,Saffron,Tonka bean|Tobacco,Cocoa,Amber|Iris,Woody notes|4|emarati.co.uk
+Brazilian Tobacco|Ibraheem Al Qurashi|Bergamot,Lavender,Pink pepper,Chilli|Tobacco,Oud,Cherry,Cedarwood|Leather,Patchouli,Vetiver|4|emarati.co.uk
+Jamaican Tobacco|Ibraheem Al Qurashi|Patchouli,Amber|Tobacco,Cedar,Oud|Jasmine,Vetiver|4|
+Blue Oud|Ibraheem Al Qurashi|Oud,Lily|Leather,Patchouli|Amber,Tobacco|4|shopforever.pk
+Sapphire Leather|Ibraheem Al Qurashi|Pink pepper,Juniper,Citrus|Herbs,Ginger,Iris|Leather,Birch,Amber,Tonka bean|4|
+Safari Blue|Abdul Samad Al Qurashi|Pink pepper,Grapefruit,Ginger|Nutmeg,Lavender,Lily of the valley|Amber,Cashmeran,Patchouli|3|gl.abdulsamadalqurashi.com
+Safari Extreme|Abdul Samad Al Qurashi|Raspberry,Saffron,Mandarin,Bergamot|Peach,Rose,Jasmine,Frankincense,Nutmeg|Vanilla,Sandalwood,Leather,Suede,Amber,Musk|4|muscorient.com
+Hudson Valley|Gissah|Blackcurrant,Saffron|Rose|Amber,Patchouli|4|thescentbase.com
+Hudson II|Gissah|Rose,Fruity notes|White flowers,Saffron|Amber,Musk,Tonka bean|4|alhajisoman.com
+Imperial II|Gissah|Bergamot,Pink pepper|Patchouli,Praline|Oud,Leather,Woody notes|5|alhajisoman.com
+Siena Valley|Gissah|Bergamot,Raspberry,Rosemary|Caramel,Jasmine,Osmanthus|Cedarwood,Leather,Patchouli|4|parfumo.com
+Akoya|Gissah|Raspberry,Orange,Bergamot|Caramel,Lavender,Jasmine|Sandalwood,Patchouli,Leather|4|
+Mavro|Gissah|Bergamot,Grapefruit,Lemon,Pink pepper|Praline,Saffron|Cedarwood,Patchouli,Tonka bean|3|
+Kalemat|Arabian Oud|Saffron|Cinnamon|Vanilla,Sandalwood|4|us.arabianoud.com
+Kalemat Black|Arabian Oud|Frankincense,Basil|Vanilla|Oud,Amber|4|parfumo.com
+Sehr Al Kalemat|Arabian Oud|Berries,Saffron||Patchouli,Amber|4|intenseoud.com
+Zumorod|Arabian Oud|Frankincense,Cardamom|||3|intenseoud.com
+Tuwaiq|Arabian Oud|Saffron|Oud,Vanilla|Patchouli,Amber|5|
+Al Fareed|Arabian Oud|Bergamot|Patchouli|Oud,Amber|4|arabicparfums.com
+Tropical Paradise|Arabian Oud|Tropical fruits|Jasmine,Red berries|Sandalwood|3|arabicparfums.com
+Nobles|Arabian Oud|Grapefruit,Artemisia|Cedar,Ginger||3|arabicparfums.com
+Taraf|Arabian Oud|Bergamot,Marjoram|Bulgarian rose,Rosemary||3|arabicparfums.com
+Pure Musk|Reef Perfumes|Passion fruit||Musk|2|arabicparfums.com
+Bluest|Reef Perfumes|Cardamom|Iris|Amber|3|arabicparfums.com
+Frankel|Assaf|Lemon|Vetiver,Cedarwood|Amber,Vanilla,Musk|3|arabicparfums.com
+Gris Erik|Assaf|Bergamot|Rose|Patchouli,Sandalwood,Cedar,Oakmoss,Amber|3|
+Ruffian|Assaf|Raspberry,Violet,Apple,Orange blossom|Rose,Iris,Jasmine|Cedar,Cypress,Pine,Amber|3|
+Hamsa|Mansam|Pink pepper,Bergamot|Cinnamon,Cardamom,Cypress,Incense,Nutmeg|Amber,Vetiver,Moss|4|
+Amtar|Mansam|Rum,Plum,Red fruits,Davana|Cinnamon,Clove,Rose,Jasmine|Sandalwood,Patchouli,Vanilla,Amber|4|
+Al Hawa Ghallab|Mansam|Juniper,Mandarin,Neroli,Saffron|Jasmine,Davana,Rose|Amber,Cambodian oud|4|fashionicide.com
+Love Note|Ghawali|Praline,Chocolate|Amber|Musk,Bourbon vanilla,Cashmere wood|4|sa.ghawali.com
+Last Date|Ghawali|Dates,Orange,Pink pepper|Labdanum,Jasmine,Cypriol|Amber,Vetiver,Musk|4|
+9 PM in Saudi|Ghawali|Lychee,Ginger|Frankincense,Pink pepper|Oud,Cypriol,Vetiver|4|parfoom.com
+Al Bariq|Ghawali|Bergamot,Neroli,Raspberry|Bulgarian rose,Saffron|Oud,Sandalwood|4|parfoom.com
+Dkhoon Oud|Dkhoon Emirates|Nutmeg,Pink pepper,Clove|Amber,Patchouli|Incense,Vetiver,Ambergris,Oud|5|oscarfragrance.com
+Crown Brown|Dkhoon Emirates|Wild berries,Pink pepper,Tamarind|Violet,Cocoa|Vanilla,Patchouli,Mimosa,Musk|4|parfoom.com
+Diamond|Dkhoon Emirates|Lavender,Bergamot,Lemon|Honey,Cinnamon,Cashmere wood,Jasmine|Tobacco,Tonka bean,Vanilla|4|
+Yara Moi|Lattafa|Jasmine,Peach|Caramel,Amber|Sandalwood,Patchouli|3|
+Yara Tous|Lattafa|Mango,Coconut,Passion fruit|Jasmine,Orange blossom,Heliotrope|Vanilla,Musk,Cashmeran|3|
+Bade'e Al Oud Amethyst|Lattafa|Pink pepper,Bergamot|Rose,Jasmine|Oud,Amber,Vanilla|4|
+Bade'e Al Oud Honor & Glory|Lattafa|Pineapple,Creme brulee|Turmeric,Black pepper,Benzoin|Vanilla,Sandalwood,Cashmere wood|4|
+Bade'e Al Oud Sublime|Lattafa|Apple,Lychee,Rose|Plum,Jasmine|Moss,Vanilla,Patchouli|4|
+Raghba|Lattafa|Vanilla,Sugar|Oud,Incense|Sandalwood,Musk|4|
+Qaed Al Fursan|Lattafa|Pineapple,Saffron|Jasmine,Fir|Cedar,Amber|3|
+Nebras|Lattafa|Red berries,Mandarin|Cocoa,Vanilla orchid|Vanilla,Tonka bean,Musk|4|
+Angham|Lattafa|Pink pepper,Ginger,Mandarin|Lavender,Praline,Jasmine|Cocoa,Vanilla,Amber,Musk|3|
+Eclaire|Lattafa|Caramel,Milk,Sugar|Honey,White flowers|Vanilla,Praline,Musk|4|
+Teriaq|Lattafa|Caramel,Bitter almond,Apricot,Pink pepper|Honey,Rhubarb,Rose,White flowers|Vanilla,Leather,Vetiver,Musk|4|
+Mayar|Lattafa|Lychee,Raspberry,Violet leaf|Peony,Jasmine,Rose|Vanilla,Musk|3|
+Club de Nuit Milestone|Armaf|Sea notes,Red fruits,Bergamot|White flowers,Violet,Sandalwood|Ambroxan,Vetiver,Musk|3|
+Club de Nuit Untold|Armaf|Saffron,Jasmine|Amberwood,Ambergris|Fir resin,Cedar|4|
+Club de Nuit Sillage|Armaf|Bergamot,Blackcurrant,Lemon,Violet leaf|Iris,Orange blossom,Rose,Jasmine|Musk,Cedar,Sandalwood,Ambergris|3|
+Club de Nuit Urban Man Elixir|Armaf|Bergamot,Pepper|Elemi,Geranium,Lavender|Ambroxan,Cedar,Patchouli,Vetiver|4|
+Odyssey Mandarin Sky|Armaf|Mandarin,Orange,Sage|Caramel,Tonka bean|Cedar,Vetiver,Ambergris|3|
+Hawas Ice|Rasasi|Apple,Bergamot,Lemon,Star anise|Plum,Orange blossom,Cardamom|Musk,Moss,Driftwood,Amber|3|
+La Yuqawam Pour Homme|Rasasi|Raspberry,Saffron,Thyme|Frankincense,Jasmine|Leather,Suede,Amber|4|
+Amber Oud Rouge|Al Haramain|Saffron,Jasmine|Amberwood,Ambergris|Fir resin,Cedar|4|
+Amber Oud Tobacco Edition|Al Haramain|Tobacco,Spices|Vanilla,Cocoa,Tonka bean|Dried fruits,Woody notes|5|
+L'Aventure|Al Haramain|Lemon,Bergamot,Elemi|Jasmine,Lily of the valley|Patchouli,Musk,Ambergris|3|
+L'Aventure Blanche|Al Haramain|Bergamot,Mandarin,Neroli|Green tea,Blackcurrant|Galbanum,Musk,Sandalwood|2|
+9AM Dive|Afnan|Lemon,Mint,Blackcurrant,Pink pepper|Apple,Cedar,Incense|Ginger,Sandalwood,Patchouli,Jasmine|3|
+Supremacy Silver|Afnan|Blackcurrant,Apple,Bergamot,Pineapple|Birch,Patchouli,Jasmine,Rose|Oakmoss,Musk,Ambergris,Vanilla|3|
+Supremacy Not Only Intense|Afnan|Blackcurrant,Bergamot,Apple|Oakmoss,Patchouli,Lavender|Ambergris,Saffron,Musk|4|
+Turathi Blue|Afnan|Grapefruit,Bergamot,Mandarin|Woody notes,Amber|Musk,Patchouli,Spices|3|
+Memoir Man|Amouage|Wormwood,Basil,Mint|Rose,Frankincense,Lavender|Sandalwood,Vetiver,Guaiac wood,Leather,Tobacco|4|
+Epic Man|Amouage|Pink pepper,Cardamom,Saffron,Nutmeg|Geranium,Myrrh|Oud,Leather,Sandalwood,Patchouli,Musk|4|
+Gold Man|Amouage|Rose,Lily of the valley,Frankincense|Myrrh,Orris,Jasmine|Ambergris,Civet,Musk,Patchouli,Sandalwood|4|
+Gold Woman|Amouage|Rose,Lily of the valley,Frankincense|Myrrh,Orris,Jasmine|Ambergris,Civet,Musk,Cedar,Sandalwood|4|
+Honour Man|Amouage|Black pepper,Pink pepper|Geranium,Elemi,Nutmeg|Patchouli,Frankincense,Cedar,Vetiver,Musk|3|
+Lyric Man|Amouage|Bergamot,Lime|Rose,Angelica,Orange blossom,Ginger,Saffron|Pine,Sandalwood,Vanilla,Musk,Frankincense|3|
+Guidance|Amouage|Pear,Hazelnut,Frankincense|Osmanthus,Saffron,Rose,Jasmine|Sandalwood,Ambergris,Vanilla,Labdanum|5|
+Opus V|Amouage|Rum,Orris|Rose,Jasmine|Oud,Civet|4|
+Journey Man|Amouage|Sichuan pepper,Bergamot,Cardamom,Neroli|Tobacco leaf,Incense,Juniper,Geranium|Tonka bean,Cypriol,Leather|4|
+Overture Man|Amouage|Cognac,Saffron,Nutmeg,Cardamom,Ginger|Geranium,Frankincense,Labdanum,Myrrh|Patchouli,Sandalwood,Leather|4|
+Enclave|Amouage|Cardamom,Spearmint|Cinnamon,Rose,Pink pepper,Amber|Vetiver,Labdanum,Patchouli,Musk|4|
+Musk 12|Kayali|Lotus,Freesia|Jasmine,Rose|Musk,Vanilla,Sandalwood|2|
+Eden Juicy Apple 01|Kayali|Apple,Blackcurrant,Berries|Rose,Jasmine|Vanilla,Musk,Patchouli,Amber|3|
+Invite Only Amber 23|Kayali|Cherry,Honey|Rose,Tobacco|Amber,Vanilla,Benzoin,Patchouli|4|
+Yum Pistachio Gelato 33|Kayali|Pistachio,Hazelnut,Cardamom,Rum|Cotton candy,Milk|Marshmallow,Vanilla,Tonka bean|4|
+Nuit de Feu|Louis Vuitton|Incense|Oud,Leather|Musk|4|
+Fleur du Désert|Louis Vuitton|Orange blossom|Rose,Jasmine,Cinnamon,Honey|Oud,Musk|4|
+Orage|Louis Vuitton|Bergamot|Iris,Patchouli|Vetiver,Musk|3|
+Nouveau Monde|Louis Vuitton|Saffron|Coffee,Cocoa,Rose|Oud,Leather|4|
+Météore|Louis Vuitton|Mandarin,Bergamot,Orange|Pink pepper,Cardamom,Neroli|Vetiver|2|
+Pacific Chill|Louis Vuitton|Citron,Orange,Lemon,Mint,Blackcurrant|Apricot,Basil,Rose|Fig,Dates,Ambrette|2|
+Symphony|Louis Vuitton|Grapefruit,Bergamot|Ginger||3|
+Myriad|Louis Vuitton|Saffron|Rose,Cocoa|Oud,Ambrette|4|
+Tobacco Oud|Tom Ford|Whisky|Cinnamon,Coriander,Tobacco|Oud,Sandalwood,Benzoin,Vanilla,Patchouli,Incense|5|
+Bitter Peach|Tom Ford|Peach,Blood orange,Cardamom,Heliotrope|Rum,Cognac,Davana,Jasmine|Benzoin,Tonka bean,Vanilla,Patchouli,Labdanum|4|
+Ébène Fumé|Tom Ford|Palo santo,Black pepper|Incense,Leather|Guaiac wood,Labdanum|4|
+Vanille Fatale|Tom Ford|Saffron,Coriander|Myrrh,Frankincense,Coffee,Plum|Vanilla,Suede,Tobacco,Mahogany|4|
+Baccarat Rouge 540 Extrait|Maison Francis Kurkdjian|Bitter almond,Saffron|Jasmine,Cedar|Ambergris,Woody notes,Musk|5|
+Oud|Maison Francis Kurkdjian|Saffron,Elemi|Oud|Patchouli,Cedar|4|
+Gentle Fluidity Silver|Maison Francis Kurkdjian|Juniper,Nutmeg,Coriander||Musk,Amberwood,Vanilla|3|
+Amyris Homme|Maison Francis Kurkdjian|Rosemary,Mandarin|Amyris,Iris|Tonka bean,Oud|3|
+L'Homme À la Rose|Maison Francis Kurkdjian|Grapefruit|Rose,Sage|Labdanum,Amberwood|3|
+Royal Oud|Creed|Pink pepper,Lemon,Bergamot|Cedar,Galbanum,Angelica|Sandalwood,Oud,Musk|3|
+Viking|Creed|Bergamot,Lemon,Pink pepper|Peppermint,Rose|Sandalwood,Patchouli,Vetiver,Lavender|3|
+Millésime Impérial|Creed|Bergamot,Lemon,Mandarin,Sea salt|Iris|Musk,Sea notes,Woody notes|2|
+Percival|Parfums de Marly|Bergamot,Mandarin|Lavender,Geranium,Jasmine,Violet,Cinnamon|Ambroxan,Musk,Amberwood|3|
+Sedley|Parfums de Marly|Lemon,Grapefruit,Mandarin,Spearmint|Lavender,Geranium|Vetiver,Sandalwood,Ambroxan,Incense|3|
+Carlisle|Parfums de Marly|Apple,Nutmeg,Saffron|Rose,Tonka bean,Davana|Patchouli,Vanilla,Opoponax|5|
+Greenley|Parfums de Marly|Apple,Bergamot,Mandarin|Violet,Petitgrain,Cashmeran|Cedar,Amberwood,Oakmoss,Musk|3|
+Oriana|Parfums de Marly|Mandarin,Grapefruit,Bergamot|Orange blossom,Raspberry,Blackcurrant|Marshmallow,Ambrette,Vanilla|3|
+Rehab|Initio|Bergamot,Lavender|Guaiac wood,Tobacco|Musk,Sandalwood,Patchouli|4|
+Atomic Rose|Initio|Pink pepper,Bergamot|Rose,Jasmine|Vanilla,Amber|4|
+Musk Therapy|Initio|Bergamot,Mandarin,Blackcurrant|Magnolia|Sandalwood,Musk|3|
+Black Phantom|Kilian|Rum,Sugar cane|Coffee,Caramel,Dark chocolate,Almond|Sandalwood,Heliotrope|4|
+Straight to Heaven|Kilian|Rum,Dried fruits|Nutmeg,Jasmine|Patchouli,Cedar,Vanilla,Amber,Musk|4|
+Renaissance|Xerjoff|Mandarin,Bergamot,Lemon,Petitgrain|Mint,Lily of the valley,Rose|Cedar,Amber,Musk,Patchouli|3|
+Ege|Nishane|Yuzu,Mandarin,Grapefruit,Violet leaf|Basil,Licorice,Spearmint,Ginger|Patchouli,Musk|3|
+Wulong Cha|Nishane|Bergamot,Orange,Mandarin|Oolong tea,Nutmeg|Musk,Fig|3|
+Hundred Silent Ways|Nishane|Peach,Mandarin|Tuberose,Iris,Gardenia|Vanilla,Sandalwood,Vetiver|4|
+Chocolate Greedy|Montale|Cocoa,Coffee|Bitter orange,Dried fruits|Vanilla,Tonka bean|4|
+Mojave Ghost|Byredo|Ambrette|Magnolia,Violet,Sandalwood|Cedar,Ambergris,Musk|2|
+Oud Immortel|Byredo|Cardamom,Incense|Papyrus,Rosewood,Patchouli|Tobacco,Moss,Oud|3|
+Black Saffron|Byredo|Saffron,Pomelo,Juniper|Violet,Leather,Rose|Raspberry,Vetiver,Cashmeran|3|
+Thé Noir 29|Le Labo|Fig,Bay leaf,Bergamot|Cedar,Vetiver,Musk|Black tea,Tobacco,Hay|3|
+Oud 27|Le Labo|Black pepper,Saffron|Oud,Incense|Cedar,Patchouli|4|
+Oud Ispahan|Dior|Labdanum|Rose,Patchouli|Oud,Sandalwood,Saffron|5|
+Ambre Nuit|Dior|Bergamot,Grapefruit|Rose,Pink pepper|Ambergris,Cedar,Patchouli|3|
+Gris Dior|Dior|Bergamot|Rose,Jasmine|Oakmoss,Patchouli,Cedar,Sandalwood,Amber|3|
+Allure Homme Sport|Chanel|Orange,Mandarin,Sea notes,Aldehydes|Pepper,Neroli,Cedar|Tonka bean,Vanilla,Vetiver,Musk|3|
+No. 5|Chanel|Aldehydes,Neroli,Ylang-ylang,Bergamot|Jasmine,Rose,Iris,Lily of the valley|Sandalwood,Vanilla,Vetiver,Musk|4|
+Tuxedo|Yves Saint Laurent|Violet leaf,Bergamot,Coriander|Rose,Black pepper|Patchouli,Ambergris,Vanilla|4|
+Babycat|Yves Saint Laurent|Black pepper,Pink pepper|Suede|Vanilla,Cedar,Frankincense|4|
+Oud Noir|Versace|Bergamot,Neroli,Black pepper|Cardamom,Frankincense,Saffron|Oud,Leather,Patchouli|4|
+Armani Code|Giorgio Armani|Lemon,Bergamot|Star anise,Guaiac wood|Leather,Tobacco,Tonka bean|3|
+Luna Rossa Carbon|Prada|Bergamot,Pepper|Lavender,Metallic notes|Ambroxan,Patchouli|3|
+L'Homme Idéal|Guerlain|Citrus,Rosemary,Orange blossom|Almond,Tonka bean|Leather,Cedar,Vetiver|3|
+Santal Royal|Guerlain|Neroli,Jasmine|Cinnamon,Rose,Peach|Sandalwood,Oud,Amber,Leather,Musk|4|
+The Tragedy of Lord George|Penhaligon's|Brandy,Rum|Soap|Tonka bean,Amber|3|
+Tygar|Bvlgari|Grapefruit|Ginger|Ambroxan,Woody notes|4|
+Man in Black|Bvlgari|Rum,Spices|Leather,Iris,Tuberose|Benzoin,Tonka bean,Guaiac wood|4|
+Man Wood Essence|Bvlgari|Citrus,Coriander|Cypress,Vetiver|Cedar,Benzoin|3|
+Man Rain Essence|Bvlgari|Green tea,Orange|White lotus|Guaiac wood,Musk|2|
+Man Glacial Essence|Bvlgari|Ginger,Juniper,Artemisia|Iris,Geranium|Cedar,Sandalwood,Musk|3|
+Man Terrae Essence|Bvlgari|Citron|Iris|Vetiver,Musk|3|
+Aqva Pour Homme|Bvlgari|Mandarin,Petitgrain|Sea notes,Lavender|Amber,Patchouli|2|
+Aqva Pour Homme Marine|Bvlgari|Grapefruit,Neroli|Sea notes,Rosemary|Cedar,Amber|2|
+Omnia Crystalline|Bvlgari|Bamboo,Pear|Lotus|Guaiac wood,Musk|2|
+Omnia Amethyste|Bvlgari|Pink grapefruit|Iris,Rose|Heliotrope,Woody notes|2|
+Rose Goldea|Bvlgari|Pomegranate,Bergamot|Rose,Jasmine,Peony|Musk,Vanilla,Sandalwood|3|
+Guilty Pour Homme|Gucci|Lemon,Lavender|Orange blossom|Patchouli,Cedar|3|
+Guilty Absolute|Gucci|Leather|Patchouli,Cypress|Vetiver|4|
+Bloom|Gucci||Tuberose,Jasmine,Honeysuckle|Musk|3|
+Flora Gorgeous Gardenia|Gucci|Red berries,Pear|Gardenia,Jasmine,Frangipani|Brown sugar,Patchouli|3|
+Good Girl|Carolina Herrera|Almond,Coffee|Tuberose,Jasmine|Tonka bean,Cocoa,Vanilla|4|
+Bad Boy|Carolina Herrera|Black pepper,Bergamot|Sage,Cedar|Tonka bean,Cocoa|3|
+212 VIP Men|Carolina Herrera|Lime,Pepper,Ginger|Vodka,Mint|Amber,Woody notes|3|
+212 VIP Black|Carolina Herrera|Absinthe,Anise|Lavender|Vanilla,Musk|3|
+CH Men|Carolina Herrera|Bergamot,Grapefruit|Saffron,Nutmeg,Jasmine|Leather,Vanilla,Sandalwood,Sugar|3|
+1 Million|Rabanne|Blood orange,Grapefruit,Mint|Cinnamon,Rose|Leather,Amber,Patchouli|4|
+1 Million Elixir|Rabanne|Apple,Davana|Rose,Osmanthus|Vanilla,Tonka bean,Patchouli|4|
+Invictus|Rabanne|Grapefruit,Sea notes,Mandarin|Bay leaf,Jasmine|Guaiac wood,Ambergris,Patchouli|3|
+Invictus Victory|Rabanne|Lemon,Pink pepper|Lavender,Frankincense|Vanilla,Tonka bean,Amber|4|
+Phantom|Rabanne|Lemon|Lavender|Vanilla,Vetiver|3|
+Fame|Rabanne|Mango,Bergamot|Jasmine,Incense|Sandalwood,Vanilla|3|
+Lady Million|Rabanne|Raspberry,Neroli|Orange blossom,Jasmine|Honey,Patchouli|3|
+The Most Wanted Parfum|Azzaro|Ginger|Woody notes|Bourbon vanilla|4|
+The Most Wanted EDP Intense|Azzaro|Cardamom|Toffee|Amberwood|4|
+Wanted by Night|Azzaro|Cinnamon,Mandarin|Incense,Cedar|Tobacco,Vanilla|4|
+Chrome|Azzaro|Lemon,Rosemary,Pineapple|Cyclamen,Jasmine|Musk,Cedar,Oakmoss|2|
+The One for Men|Dolce & Gabbana|Grapefruit,Coriander,Basil|Ginger,Cardamom,Orange blossom|Tobacco,Amber,Cedar|3|
+Light Blue|Dolce & Gabbana|Lemon,Apple|Bamboo,Jasmine,Rose|Cedar,Musk,Amber|2|
+Light Blue Pour Homme|Dolce & Gabbana|Grapefruit,Bergamot,Mandarin,Juniper|Rosemary,Rosewood,Pepper|Musk,Oakmoss,Incense|2|
+Devotion|Dolce & Gabbana|Candied citrus|Orange blossom|Vanilla|3|
+Uomo Born in Roma|Valentino|Sea salt,Violet leaf|Ginger,Sage|Vetiver,Woody notes|3|
+Uomo Born in Roma Intense|Valentino|Vanilla|Lavender|Vetiver|4|
+Donna Born in Roma|Valentino|Blackcurrant,Pink pepper,Bergamot|Jasmine|Vanilla,Cashmeran|3|
+Uomo Intense|Valentino|Mandarin,Sage|Iris,Tonka bean|Vanilla,Leather|4|
+Hero|Burberry|Bergamot|Juniper,Black pepper|Cedar|3|
+Her|Burberry|Strawberry,Raspberry,Blackcurrant,Cherry|Violet,Jasmine|Musk,Amber,Vanilla|3|
+London for Men|Burberry|Bergamot,Lavender,Cinnamon|Mimosa,Leather|Tobacco,Guaiac wood,Opoponax|3|
+Boss Bottled|Hugo Boss|Apple,Plum,Bergamot|Cinnamon,Geranium,Clove|Vanilla,Sandalwood,Cedar,Vetiver|3|
+The Scent|Hugo Boss|Ginger|Maninka fruit,Lavender|Leather|3|
+Alien|Mugler|Jasmine|Cashmeran|Amber|4|
+Angel|Mugler|Cotton candy,Bergamot|Honey,Red berries|Patchouli,Chocolate,Caramel,Vanilla|5|
+A*Men Pure Malt|Mugler|Peppermint,Coffee|Whisky,Malt|Patchouli,Vanilla,Caramel|4|
+La Vie Est Belle|Lancôme|Blackcurrant,Pear|Iris,Jasmine,Orange blossom|Praline,Vanilla,Patchouli,Tonka bean|4|
+Idôle|Lancôme|Pear,Bergamot,Pink pepper|Rose,Jasmine|Musk,Vanilla,Patchouli|3|
+Trésor|Lancôme|Peach,Rose,Apricot blossom|Lilac,Iris,Heliotrope|Sandalwood,Vanilla,Musk,Amber|3|
+Gentleman Reserve Privée|Givenchy|Bergamot|Iris|Whisky,Benzoin,Woody notes|4|
+Gentleman Boisée|Givenchy|Black pepper,Coriander|Iris,Geranium|Cocoa,Patchouli,Sandalwood|4|
+L'Interdit|Givenchy|Pear,Bergamot|Tuberose,Orange blossom,Jasmine|Patchouli,Vanilla,Vetiver|3|
+Pi|Givenchy|Mandarin,Basil,Rosemary|Neroli,Anise,Geranium|Vanilla,Tonka bean,Almond,Benzoin|3|
+For Her|Narciso Rodriguez|Osmanthus,Orange blossom|Musk,Amber|Vanilla,Vetiver,Patchouli|3|
+Bleu Noir|Narciso Rodriguez|Cardamom,Nutmeg|Musk|Cedar,Vetiver,Amber|3|
+Explorer|Montblanc|Bergamot,Pink pepper|Vetiver,Leather|Ambroxan,Patchouli,Cocoa|3|
+Legend|Montblanc|Bergamot,Lavender,Pineapple|Rose,Apple,Oakmoss|Sandalwood,Tonka bean|3|
+L'Eau d'Issey Pour Homme|Issey Miyake|Yuzu,Lemon,Bergamot|Nutmeg,Lily of the valley,Cinnamon|Vetiver,Sandalwood,Cedar,Tobacco|3|
+Nuit d'Issey|Issey Miyake|Bergamot,Grapefruit|Leather,Black pepper|Tonka bean,Incense,Patchouli|3|
+CK One|Calvin Klein|Lemon,Bergamot,Pineapple,Green notes|Jasmine,Violet,Rose|Musk,Amber,Cedar|2|
+Eternity for Men|Calvin Klein|Lavender,Lemon,Mandarin|Sage,Juniper,Basil|Sandalwood,Vetiver,Musk,Amber|3|
+Euphoria Men Intense|Calvin Klein|Ginger,Pepper|Basil,Sage|Amber,Patchouli,Oud,Vetiver|4|
+Cool Water|Davidoff|Sea notes,Mint,Lavender,Rosemary|Neroli,Geranium,Sandalwood|Musk,Oakmoss,Cedar,Tobacco|2|
+Icon|Dunhill|Neroli,Bergamot|Cardamom,Lavender,Black pepper|Oud,Leather,Oakmoss,Vetiver|3|
+Colonia|Acqua di Parma|Lemon,Orange,Bergamot|Lavender,Rosemary,Rose|Vetiver,Sandalwood,Patchouli|2|
+Oud|Acqua di Parma|Bergamot,Orange,Coriander|Oud|Cedar,Sandalwood,Leather|4|
+Philosykos|Diptyque|Fig leaf|Fig,Coconut|Cedar|2|
+Tam Dao|Diptyque|Cypress,Myrtle|Sandalwood,Cedar|Musk,Amber|3|
+Oud Palao|Diptyque|Rose|Oud,Rum,Tobacco|Vanilla,Sandalwood,Patchouli|4|
+Wood Sage & Sea Salt|Jo Malone|Ambrette|Sea salt|Sage|2|
+Oud & Bergamot|Jo Malone|Bergamot|Cedar|Oud|3|
+Myrrh & Tonka|Jo Malone|Lavender|Myrrh|Tonka bean,Vanilla,Almond|4|
+Velvet Rose & Oud|Jo Malone|Clove|Rose|Oud,Praline|4|
+African Leather|Memo Paris|Bergamot,Cardamom,Saffron|Geranium,Cumin|Leather,Oud,Vetiver,Patchouli|4|
+Marfa|Memo Paris|Orange blossom,Mandarin|Tuberose,Ylang-ylang|Sandalwood,Vanilla,Musk|3|
+Fleur Narcotique|Ex Nihilo|Lychee,Peach,Bergamot|Peony,Jasmine,Orange blossom|Musk,Moss|3|
+Gris Charnel|BDK Parfums|Fig,Black tea,Cardamom|Iris,Bourbon vetiver|Sandalwood,Tonka bean|3|
+Rouge Smoking|BDK Parfums|Cherry,Bergamot,Pink pepper|Heliotrope,Vanilla|Tonka bean,Musk,Labdanum|3|
+Elysium|Roja Parfums|Lemon,Bergamot,Grapefruit,Lime|Vetiver,Juniper,Apple,Pink pepper|Leather,Musk,Ambergris,Vanilla|3|`;
 const ALIAS={khamrah:'خمرة,khamra',kalemat:'كلمات,كلمة,calimat,kalimat',resala:'رسالة',madawi:'مضاوي',yara:'يارا',asad:'أسد,اسد',sultani:'سلطاني',amiri:'أميري',aseel:'أصيل','arab obaya':'عباية العرب,عبية,arabs abaya,arab ubayah',hawas:'هوس','hawas for him':'هوس,hawas',diwan:'ديوان',bussma:'بسمة','imperial valley':'امبريال فالي','ombre nomade':'اومبري نوماد,لويس فيتون عود','mexican tobacco':'ميكسيكان توباكو,مكسيكي,mexican','pearl musk':'مسك اللؤلؤ',raghba:'رغبة',hayaati:'حياتي',najdia:'نجدية',zumorod:'زمرد',yaqoot:'ياقوت',hamsa:'همسة','baccarat rouge 540':'br540,br 540,baccarat,baccarat rouge','club de nuit intense man':'cdnim,cdni,club de nuit intense','9pm':'9 pm','no 5':'n5,no5,chanel no 5,number 5','oud wood':'عود وود','bleu de chanel':'bleu,blue de chanel,بلو شانيل','sauvage':'سوفاج','aventus':'افنتوس,أفينتوس'};
 const ABB=/ (LV|MFK|PDM|YSL|JPG)$/;
+const BX={Bvlgari:'Bulgari بولغاري بلغاري بولجاري',Gucci:'قوتشي غوتشي','Carolina Herrera':'CH كارولينا هيريرا',Rabanne:'Paco باكو رابان',Azzaro:'ازارو','Dolce & Gabbana':'D&G DG and دولتشي',Valentino:'فالنتينو',Burberry:'بربري','Hugo Boss':'هوقو بوس',Mugler:'Thierry موغلر',Lancôme:'لانكوم',Givenchy:'جيفنشي','Narciso Rodriguez':'نارسيسو',Montblanc:'Mont Blanc مونت بلانك','Issey Miyake':'ايسي مياكي','Calvin Klein':'CK كالفن كلاين',Davidoff:'دافيدوف',Dunhill:'دنهل','Acqua di Parma':'اكوا دي بارما',Diptyque:'ديبتيك','Jo Malone':'London جو مالون','Memo Paris':'ميمو','Ex Nihilo':'اكس نيهيلو','Roja Parfums':'Dove روجا','BDK Parfums':'','Swiss Arabian':''};
 const known=[],byKey=new Map();{const add=(brand,ar,label)=>{const name=label.replace(/ \(.*\)$/,''),b=brand.replace(ABB,''),id=norm(b)+'|'+norm(name);let k=byKey.get(id);if(!k){const n=norm(name),al=Object.entries(ALIAS).filter(([a])=>n.startsWith(a)).map(x=>x[1].replace(/,/g,' ')).join(' ');k={brand:b,name,label,alt:(ALIAS[n]||'').split(',').map(norm).filter(Boolean),key:norm(brand+' '+(ar||'')+' '+label+' '+al)};byKey.set(id,k);known.push(k)}return k},AR={};
 for(const [k,v] of Object.entries(KNOWN)){const [b,ar='']=k.split('|');AR[b.replace(ABB,'')]=[b,ar];for(const n of v.split(','))add(b,ar,n)}
-for(const l of NOTES.split('\n')){const [n,b,t,m,s,w,h]=l.split('|'),[fb,ar]=AR[b]||[b,''],k=add(fb,ar,n),a=x=>x?x.split(','):[];k.has={top:a(t),mid:a(m),base:a(s),weight:+w,sources:h?['https://'+h+'/']:[],list:true}}}
+for(const l of NOTES.split('\n')){const [n,b,t,m,s,w,h]=l.split('|'),[fb,ar]=AR[b]||[b,BX[b]||''],k=add(fb,ar,n),a=x=>x?x.split(','):[];k.has={top:a(t),mid:a(m),base:a(s),weight:+w,sources:h?['https://'+h+'/']:[],list:true}}}
 const EX={a:{name:'Mexican Tobacco',brand:'Ibraheem Al Qurashi',family:'tobacco',top:['Dark chocolate','Cedarwood'],mid:['Cinnamon','Lilac'],base:['Tobacco','Amber','Rose'],sources:['https://emiratesoud.co.uk/products/mexican-tobacco-ibrahim-al-qurashi'],weight:4,found:true},b:{name:'Ombre Nomade',brand:'Louis Vuitton',family:'oud',top:['Raspberry'],mid:['Incense','Benzoin'],base:['Oud wood'],sources:['https://me.louisvuitton.com/eng-ae/products/ombre-nomade-nvprod990245v/LP0095'],weight:5,found:true}};
 const pid=p=>(norm(p.brand)+'-'+norm(p.name)).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,120)||'p-'+[...String(p.name+p.brand)].reduce((h,c)=>(h*31+c.codePointAt(0))>>>0,7).toString(36);
 for(const k in EX)EX[k].id=pid(EX[k]);
@@ -360,6 +577,7 @@ const CL=[
 [/patchouli|vetiver|guaiac|earthy|truffle|nagarmotha|cypriol|باتشولي/,'wood',4],[/chypre|sandal|cedar|(?<!worm)wood|moss|cypress|papyrus|\boak\b|bamboo|صندل|خشب/,'wood',3],
 [/wormwood|lavender|mint|rosemary|sage|basil|\bteas?\b|matcha|\bmate\b|herb|green|thyme|oregano|artemis|geranium|pelargonium|davana|galbanum|chamomile|eucalyptus|angelica|\bivy\b|grass|henna|sidr|لافندر|خزامى|نعناع|حناء|سدر/,'herb',2],[/mukhallat|attar|مخلط/,'oud',4]];
 const cm=new Map(),cn=n=>{let v=cm.get(n);if(!v){v=cn_(n);cm.set(n,v)}return v};
+CL.push([/chil+i/,'spice',3],[/tamarind/,'fruit',2],[/pomelo/,'citrus',1],[/brulee|brandy|\bmalt/,'sweet',4],[/mahogany|amyris/,'wood',3],[/marjoram|absinthe|myrtle|\bhay\b/,'herb',2]);
 const cn_=n=>{const t=String(n).toLowerCase();for(const [r,f,w] of CL)if(r.test(t))return[f,w];return['',2]};
 const F2={oud:'oud',wood:'woody',amber:'amber',tobacco:'tobacco',sweet:'gourmand',spice:'spicy',rose:'rose',floral:'floral',fruit:'fruity',musk:'musk',leather:'leather',citrus:'citrus',fresh:'fresh',herb:'green',smoke:'incense'};
 const WARM={oud:.8,tobacco:1,amber:1,sweet:1,spice:.8,leather:.7,smoke:.7,wood:.2,rose:.1,musk:0,floral:-.3,fruit:-.5,herb:-.7,fresh:-1,citrus:-1};
@@ -488,7 +706,7 @@ const plain=p=>({id:p.id,name:p.name,brand:p.brand,family:p.family||'',top:p.top
 function toggleBlend(r){const id=bid(r),doc=db.doc(base()+'/lists/blends/'+id),old=blends.find(b=>b.id===id);if(old){const {id:_,...o}=old;doc.delete();say('Blend removed.',{undo:()=>doc.set(o)});return}
  doc.set(JSON.parse(JSON.stringify({first:plain(r.first),second:plain(r.second),verdict:'works',headline:'',why:pwhy(r),wear:'',at:new Date().toISOString()}))).then(()=>say('Saved. Find it in Explore.'),()=>say('Could not save it. Try again.'))}
 const shut=()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close());
-const A={stop(){busy?.abort()},hush(){say('')},undo(){const f=undoFn;say('');f?.()},back:goBack,shut,
+const A={stop(){busy?.abort()},hush(){say('')},undo(){const f=undoFn;say('');f?.()},back:goBack,shut(){if($('addd').open&&ticks.size)addTicked();shut()},
 cond(){$('wx2').innerHTML=chips();$('cond').showModal()},startover(){$('cond').close();const was=JSON.stringify(S),d=today(),put_=[];for(const p of owned())if((p.wears||[]).includes(d)){put_.push(p);put({...p,wears:p.wears.filter(x=>x!==d)})}S={...S,on:null,wx:null,base:null,mix:null,pick:0,ch:0,occ:'day'};$('occ').value='day';keep();st=[];if(S.view!=='today')show('today');draw();scrollTo(0,0);say('Today is cleared. Your shelf is safe.',{undo:()=>{const v=S.view;S={...JSON.parse(was),view:v};$('occ').value=S.occ;keep();for(const p of put_)put(p);draw()}})},mvopen(){$('mvd').showModal()},mvcopy(){const l=[...P.values()].filter(p=>p.owned||p.want);if(!l.length)return say('Your shelf is empty.');const t='PL1'+btoa(unescape(encodeURIComponent(JSON.stringify({l,b:blends,t:taste}))));navigator.clipboard?.writeText(t).then(()=>say(`${l.length} perfumes copied. Now paste them in the other app.`),()=>{$('mvt').value=t;$('mvt').select();say('Copy the text in the box yourself.')})},
 mvpaste(){const v=$('mvt').value.trim();if(!v)return $('mvt').focus();let d;try{d=JSON.parse(decodeURIComponent(escape(atob(v.replace(/^PL1/,'').replace(/\s/g,'')))))}catch{return say('That does not look like a full shelf. Copy it again.')}const a=x=>arr(x).map(s=>s.slice(0,60)),s=(x,n)=>String(x||'').slice(0,n);let n=0;
  for(const p of Array.isArray(d.l)?d.l.slice(0,500):[]){if(!p||typeof p!=='object')continue;const q={name:s(p.name,100),brand:s(p.brand,80),top:a(p.top),mid:a(p.mid),base:a(p.base),weight:wt(p),family:FAM[p.family]?p.family:'',sources:arr(p.sources).filter(ok).slice(0,3),owned:!!p.owned,want:!!p.want,typed:!!p.typed,list:!!p.list,wears:arrD(p.wears)};if(!q.name)continue;q.id=pid(q);const w=P.get(q.id);put({...q,...w,owned:q.owned||!!w?.owned,wears:[...new Set([...(w?.wears||[]),...q.wears])].sort().slice(-300)});n++}
@@ -508,7 +726,7 @@ city(){if(SITE){const c=$('city').value.trim();if(!c)return $('city').focus();if
  const live=r.basis==='today'&&ok(r.source),f=(hi*2+lo)/3,n=Math.round(lo)===Math.round(hi)?Math.round(hi)+'°C':`${Math.round(lo)} to ${Math.round(hi)}°C`;wx(f<14?0:f<22?1:f<29?2:3,{label:live?`${r.place||city}, ${n}`:`${r.place||city}, usually ${n} in ${mon}`,src:live?r.source:''});setCfg()})},
 check(){const a=$('pa').value.trim(),b=$('pb').value.trim();if(!a)return $('pa').focus();if(!b)return $('pb').focus();for(const i of ['pa','pb'])if(find($(i).value).many){$(i).focus();$(i).showList();return say('There are a few like that. Tap yours in the list.')}const x=local(canon(a)),y=local(canon(b));const fin=(x,y)=>{if(x.id===y.id)throw{say:'Those are the same perfume.'};chk=pair(x,y);drawChk();$('chk').scrollIntoView({behavior:'smooth',block:'start'})};
  if(x&&y&&notes(x).length&&notes(y).length){try{fin(x,y)}catch(e){say(e.say)}return}run('Looking up the notes',async()=>fin(await resolve(a),await resolve(b)))},
-add(){let q=$('addn').value.trim().slice(0,160);if(!q)return $('addn').focus();const f=find(q);if(f.many){$('addn').focus();$('addn').showList();return say(f.many.length>1?'There are a few like that. Tap yours in the list.':'Is this the one? Tap it, or type the full name.')}q=canon(q);const l=local(q);if(l&&P.get(l.id)?.owned)return say(l.name+' is already on your shelf.');const done=p=>{$('addn').value='';$('addn-l').hidden=true;return fl(p)+' is on your shelf.'};
+add(){if(ticks.size)return addTicked();let q=$('addn').value.trim().slice(0,160);if(!q)return $('addn').focus();const f=find(q);if(f.many){$('addn').focus();$('addn').showList();return say(f.many.length>1?'Tick the ones you have.':'Is this the one? Tick it, or type the full name.')}q=canon(q);const l=local(q);if(l&&P.get(l.id)?.owned)return say(l.name+' is already on your shelf.');const done=p=>{$('addn').value='';$('addn-l').hidden=true;return fl(p)+' is on your shelf.'};
  if(l&&notes(l).length){const was=P.get(l.id);put({...l,...was,owned:true,want:false,wears:l.wears||[]});return say(done(l),{undo:()=>was?put(was):drop(l)})}
  if(SITE){const [n,b='']=q.split(/ by (?!.* by )/);$('addn').value='';shut();return edit({id:'',name:n,brand:b,owned:true,wears:[]},'This one is not in the list yet. Type its notes from the box and it is yours.')}
  run('Finding '+q,async()=>{const [r]=await lookup([q]);if(!r.found||!notes(r).length){$('addn').value='';shut();edit({id:'',name:q,brand:'',owned:true,wears:[]},'No notes found online. Check the name, then type the notes from the box.');return}const id=pid(r),w=P.get(id);await put({...w,...r,id,owned:true,want:false,wears:w?.wears||[]});return done(r)+(r.alt.length?` Not right? It could also be ${r.alt[0]}.`:'')})},
@@ -536,13 +754,31 @@ $('photo-b').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$
 const readReview=()=>review.map((r,i)=>({...r,on:$('rv-on'+i).checked,name:$('rv-n'+i).value,brand:$('rv-b'+i).value}));
 function drawReview(){if(!review.length)return;$('review').innerHTML=review.map((r,i)=>`<div class="rv"><input type="checkbox" id="rv-on${i}" ${r.on?'checked':''} aria-label="Add this perfume"><div class="g" style="gap:8px"><p class="m">${r.sure?'':'<b>Not sure. </b>'}${esc(r.where)}</p><div class="two"><input id="rv-n${i}" aria-label="Perfume name" placeholder="Perfume" value="${esc(r.name)}"><input id="rv-b${i}" aria-label="Brand" placeholder="Brand" value="${esc(r.brand)}"></div>${r.question?`<p>${esc(r.question)}</p>`:''}</div></div>`).join('');if(!$('rvd').open)$('rvd').showModal()}
 $('review').addEventListener('input',e=>{const m=e.target.id.match(/^rv-[nb](\d+)/);if(m&&e.target.value)$('rv-on'+m[1]).checked=true});
+// type a brand, tick what you own, type the next brand. Ticks stay until they are added
+const ticks=new Map(),kid=p=>norm(p.brand)+'|'+norm(p.name);
+function picker(){const el=$('addn'),l=$('addn-l');
+ const show=el.showList=()=>{const q=norm(el.value).split(' ').filter(Boolean);let hit=q.length?known.filter(p=>q.every(w=>p.key.includes(w))):[];if(q.length&&q.join('').length<3)hit=hit.filter(p=>q.every(w=>p.key.split(' ').some(k=>k.startsWith(w))));
+  // a brand someone typed comes before perfumes that only share the word
+  const inB=p=>q.every(w=>norm(p.brand).split(' ').some(k=>k.startsWith(w)))?0:1,num=(a,b)=>a.name.localeCompare(b.name,'en',{numeric:true});hit.sort((a,b)=>inB(a)-inB(b)||(inB(a)?0:num(a,b)));
+  if(!hit.length&&el.value.trim().length>3){const f=find(el.value);hit=f.hit?[f.hit]:(f.many||[])}
+  const own=new Set(owned().map(kid));
+  l.innerHTML=hit.slice(0,120).map(p=>{const k=kid(p),o=own.has(k);return `<li><button type="button" role="checkbox" aria-checked="${o||ticks.has(k)}" ${o?'disabled':''} data-k="${esc(k)}"><span><b>${esc(p.label||p.name)}</b><small>${esc(p.brand)}${o?', on your shelf':''}</small></span><i aria-hidden="true"></i></button></li>`}).join('');l.hidden=!hit.length;l.scrollTop=0;tally()};
+ el.addEventListener('input',show);el.addEventListener('focus',()=>{if(el.value)el.select()});
+ l.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,on=!ticks.has(k);on?ticks.set(k,byKey.get(k)):ticks.delete(k);b.setAttribute('aria-checked',on);el.blur();tally()});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur();A.add()}})}
+function tally(){const n=ticks.size;$('addb').textContent=n?'Add '+n:'Add';$('tk').textContent=n?'Ticked: '+[...ticks.values()].map(p=>p.name).join(', '):'';$('tk').hidden=!n}
+async function fillNotes(todo){let miss=0;for(let i=0;i<todo.length;i+=4){say(`All saved. Finding notes, ${i} of ${todo.length}`,{stop:1});const part=todo.slice(i,i+4),rs=await lookup(part.map(fl));for(let j=0;j<part.length;j++){const r=rs[j],p=part[j];if(r.found&&notes(r).length)await put({...p,...P.get(p.id),...r,id:p.id,name:p.name,brand:p.brand||r.brand});else miss++}}return miss}
+function addTicked(){const l=[...ticks.values()],back=[],todo=[];for(const k of l){const p=listed(k)||{id:pid(k),name:k.name,brand:k.brand,top:[],mid:[],base:[],weight:3,family:'',wears:[]},was=P.get(p.id);back.push([was,p]);const n={...p,...was,owned:true,want:false,wears:was?.wears||[]};put(n);if(!notes(n).length)todo.push(n)}
+ ticks.clear();$('addn').value='';$('addn').showList();const m=l.length===1?l[0].name+' is on your shelf.':l.length+' perfumes are on your shelf.',undo=()=>{for(const [w,p] of back)w?put(w):drop(p)};
+ if(todo.length&&!SITE)return run('Adding your perfumes',async()=>{const x=await fillNotes(todo);return m+(x?` ${x} still ${x===1?'needs':'need'} notes.`:'')});
+ say(m+(todo.length?` ${todo.length===1?'1 needs its notes':todo.length+' need notes'}. Open ${todo.length===1?'it':'them'} to type them.`:''),{undo})}
 function sug(id){const el=$(id),l=$(id+'-l');const show=el.showList=()=>{const q=norm(el.value).split(' ').filter(Boolean),mine=(id==='addn'?[]:owned()).map(p=>({...p,key:norm(fl(p)),mine:1}));const seen=new Set();let hit=(q.length?[...mine,...known]:mine).filter(p=>q.every(w=>p.key.includes(w))).filter(p=>{const k=norm(p.brand+p.name);return !seen.has(k)&&seen.add(k)}).slice(0,80);if(!hit.length&&el.value.trim().length>3){const f=find(el.value);hit=f.hit?[f.hit]:(f.many||[]).slice(0,30)}
   l.innerHTML=hit.map(p=>`<li><button type="button" data-v="${esc(fl(p))}"><span>${esc(p.label||p.name)}</span><span class="muted">${esc(p.brand)}${p.mine?', yours':''}</span></button></li>`).join('');l.hidden=!hit.length||norm(el.value)===norm(fl(hit[0]))};
  el.addEventListener('input',()=>document.activeElement===el&&show());el.addEventListener('focus',show);el.addEventListener('blur',()=>setTimeout(()=>{if(!l.contains(document.activeElement))l.hidden=true},400));
  l.addEventListener('pointerdown',e=>e.preventDefault());l.addEventListener('click',e=>{const b=e.target.closest('button');if(b){el.value=b.dataset.v;l.hidden=true}});
  el.addEventListener('keydown',e=>{if(e.key==='Escape')l.hidden=true;if(e.key==='Enter'){l.hidden=true;el.blur();id==='addn'?A.add():id==='pb'?A.check():$('pb').focus()}})}
 
-['pa','pb','addn'].forEach(sug);$('find').oninput=drawList;$('bfind').oninput=drawBase;$('sort').onchange=drawList;$('occ').onchange=()=>{S.occ=$('occ').value;S.pick=0;S.base=null;S.ch=0;keep();draw()};$('city').onkeydown=e=>{if(e.key==='Enter')A.city()};
+['pa','pb'].forEach(sug);picker();$('find').oninput=drawList;$('bfind').oninput=drawBase;$('sort').onchange=drawList;$('occ').onchange=()=>{S.occ=$('occ').value;S.pick=0;S.base=null;S.ch=0;keep();draw()};$('city').onkeydown=e=>{if(e.key==='Enter')A.city()};
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d&&d.id!=='rvd'&&d.id!=='ed'){const b=d.getBoundingClientRect();if(e.clientY<b.top||e.clientX<b.left||e.clientX>b.right)d.close()}}));
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.go){shut();show(d.go)}else if(d.act)A[d.act]?.();else if(d.t){wx(+d.t);if($('cond').open)$('cond').close()}

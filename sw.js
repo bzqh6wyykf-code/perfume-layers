@@ -1,4 +1,4 @@
-const V='perfume-93451253',CORE=['./','index.html','manifest.webmanifest','icon-192.png','zain-latin-400.woff2','zain-latin-700.woff2','zain-latin-800.woff2'];
+const V='perfume-efddd330',CORE=['./','index.html','manifest.webmanifest','icon-192.png','zain-latin-400.woff2','zain-latin-700.woff2','zain-latin-800.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('perfume-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 // the page: newest first, saved copy when offline. Fonts: saved copy first. Weather is never saved.
