@@ -145,14 +145,14 @@ const KNOWN={
 "Maison Francis Kurkdjian MFK":"Baccarat Rouge 540,Baccarat Rouge 540 Extrait,Grand Soir,Oud Satin Mood,Oud,Gentle Fluidity Gold,Gentle Fluidity Silver,Amyris Homme,L'Homme À la Rose",
 "Creed|كريد":"Aventus,Green Irish Tweed,Silver Mountain Water,Royal Oud,Viking,Millésime Impérial",
 "Parfums de Marly PDM":"Layton,Herod,Pegasus,Althaïr,Delina,Percival,Sedley,Carlisle,Greenley,Oriana",
-"Initio":"Oud for Greatness,Side Effect,Rehab,Atomic Rose,Musk Therapy","Kilian":"Angels' Share,Love Don't Be Shy,Black Phantom,Straight to Heaven",
-"Xerjoff":"Naxos,Alexandria II,Erba Pura,Renaissance","Nishane":"Hacivat,Ani,Ege,Karagoz,Wulong Cha,Hundred Silent Ways",
-"Mancera":"Cedrat Boise,Instant Crush,Red Tobacco","Montale":"Arabians Tonka,Intense Cafe,Black Aoud,Roses Musk,Chocolate Greedy",
-"Byredo":"Gypsy Water,Bal d'Afrique,Mojave Ghost,Oud Immortel,Black Saffron","Le Labo":"Santal 33,Another 13,Rose 31,Thé Noir 29,Oud 27",
+"Initio|انيشيو":"Oud for Greatness,Side Effect,Rehab,Atomic Rose,Musk Therapy","Kilian|كيليان by kilian":"Angels' Share,Love Don't Be Shy,Black Phantom,Straight to Heaven",
+"Xerjoff|زيرجوف":"Naxos,Alexandria II,Erba Pura,Renaissance","Nishane|نيشاني":"Hacivat,Ani,Ege,Karagoz,Wulong Cha,Hundred Silent Ways",
+"Mancera|مانسيرا":"Cedrat Boise,Instant Crush,Red Tobacco","Montale|مونتال مونتالي":"Arabians Tonka,Intense Cafe,Black Aoud,Roses Musk,Chocolate Greedy",
+"Byredo|بايريدو":"Gypsy Water,Bal d'Afrique,Mojave Ghost,Oud Immortel,Black Saffron","Le Labo|لو لابو":"Santal 33,Another 13,Rose 31,Thé Noir 29,Oud 27",
 "Dior|ديور":"Sauvage,Sauvage Elixir,Dior Homme Intense,Oud Ispahan,Ambre Nuit,Fahrenheit,Gris Dior","Chanel|شانيل":"Bleu de Chanel,Coco Mademoiselle,Allure Homme Sport,No. 5",
-"Yves Saint Laurent YSL":"Y,La Nuit de L'Homme,Black Opium,Libre,Tuxedo,Babycat","Jean Paul Gaultier JPG":"Le Male Elixir,Le Beau,Ultra Male","Versace":"Eros,Dylan Blue,Oud Noir",
-"Giorgio Armani":"Acqua di Giò Profumo,Stronger With You Intensely,Armani Code","Hermès":"Terre d'Hermès","Prada":"L'Homme,Luna Rossa Carbon","Viktor&Rolf":"Spicebomb Extreme",
-"Guerlain":"L'Homme Idéal,Santal Royal,Shalimar","Penhaligon's":"Halfeti,The Tragedy of Lord George","Maison Margiela":"Jazz Club,By the Fireplace"};
+"Yves Saint Laurent YSL":"Y,La Nuit de L'Homme,Black Opium,Libre,Tuxedo,Babycat","Jean Paul Gaultier JPG":"Le Male Elixir,Le Beau,Ultra Male","Versace|فرزاتشي فرساتشي":"Eros,Dylan Blue,Oud Noir",
+"Giorgio Armani|ارماني emporio":"Acqua di Giò Profumo,Stronger With You Intensely,Armani Code","Hermès|هيرميس ايرميس hermes":"Terre d'Hermès","Prada|برادا":"L'Homme,Luna Rossa Carbon","Viktor&Rolf|viktor and rolf فيكتور اند رولف":"Spicebomb Extreme",
+"Guerlain|جيرلان غيرلان":"L'Homme Idéal,Santal Royal,Shalimar","Penhaligon's|بنهاليغونز بنهاليجونز penhaligon":"Halfeti,The Tragedy of Lord George","Maison Margiela|replica ريبليكا مارجيلا":"Jazz Club,By the Fireplace"};
 const norm=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u0655\u0640]/g,'').toLowerCase().replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\bibrah(ee|i)m\b/g,'ibrahim').replace(/\bq[ou]?u?r[ae]*i?sh[iy]\b/g,'qurashi').replace(/\b(oudh|aoud|ud)\b/g,'oud').replace(/\bnomad\b/g,'nomade').replace(/['’`]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').replace(/\b(al|el|by|the)\b/g,' ').replace(/\s+/g,' ').trim();
 const NOTES=`Mexican Tobacco|Ibraheem Al Qurashi|Dark chocolate,Cedarwood|Cinnamon,Lilac|Tobacco,Amber,Rose|4|emiratesoud.co.uk
 Ombre Nomade|Louis Vuitton|Raspberry|Incense,Benzoin|Oud wood|5|louisvuitton.com
@@ -996,10 +996,1094 @@ Aoud Lime|Montale|Saffron|Rose,Iris|Oud,Sandalwood,Patchouli|4|
 Aoud Cuir d'Arabie|Montale|Leather|Tobacco,Oud|Birch|5|
 Boisé Vanillé|Montale|Lemon,Bergamot,Lavender|Iris,Pepper,Geranium|Vanilla,Cedar,Patchouli,Tonka bean|3|
 Patchouli Leaves|Montale|Patchouli|Vanilla|Amber,Musk,Labdanum|4|
-Sandflowers|Montale|Sea notes|Juniper|Oakmoss,Sandalwood|3|`;
-const ALIAS={khamrah:'خمرة,khamra',kalemat:'كلمات,كلمة,calimat,kalimat',resala:'رسالة',madawi:'مضاوي',yara:'يارا',asad:'أسد,اسد',sultani:'سلطاني',amiri:'أميري',aseel:'أصيل','arab obaya':'عباية العرب,عبية,arabs abaya,arab ubayah',hawas:'هوس','hawas for him':'هوس,hawas',diwan:'ديوان',bussma:'بسمة','imperial valley':'امبريال فالي','ombre nomade':'اومبري نوماد,لويس فيتون عود','mexican tobacco':'ميكسيكان توباكو,مكسيكي,mexican','pearl musk':'مسك اللؤلؤ',raghba:'رغبة',hayaati:'حياتي',najdia:'نجدية',zumorod:'زمرد',yaqoot:'ياقوت',hamsa:'همسة','baccarat rouge 540':'br540,br 540,baccarat,baccarat rouge','club de nuit intense man':'cdnim,cdni,club de nuit intense','9pm':'9 pm','no 5':'n5,no5,chanel no 5,number 5','oud wood':'عود وود','bleu de chanel':'bleu,blue de chanel,بلو شانيل','sauvage':'سوفاج','aventus':'افنتوس,أفينتوس'};
+Sandflowers|Montale|Sea notes|Juniper|Oakmoss,Sandalwood|3|
+A London Dandy|Penhaligon's|Whisky|Oak|Cedarwood|4|penhaligons.com
+Alula|Penhaligon's|Saffron,Plum|Incense,Patchouli|Vanilla|4|penhaligons.com
+The Manoeuvres of the Baroness|Penhaligon's|Orange blossom|Cream|Sandalwood|3|penhaligons.com
+The Coveted Duchess Rose|Penhaligon's|Mandarin|Rose|Vanilla,Musk|3|penhaligons.com
+Changing Constance|Penhaligon's|Cardamom,Pimento|Salted caramel|Tobacco|4|penhaligons.com
+The Omniscient Mr Thompson|Penhaligon's|Pink pepper|Orris|Sesame|3|penhaligons.com
+The Inimitable William Penhaligon|Penhaligon's|Bergamot,Jasmine|Vetiver,Incense,Cedarwood|Sandalwood,Ambrox|3|penhaligons.com
+Much Ado About the Duke|Penhaligon's|Pink pepper,Rose|Gin|Vetiver,Leather|4|penhaligons.com
+The Revenge of Lady Blanche|Penhaligon's|Daffodil|Orris|Sandalwood|3|penhaligons.com
+The Blazing Mister Sam|Penhaligon's|Cinnamon,Cardamom|Tobacco,Patchouli|Cedarwood|4|penhaligons.com
+Heartless Helen|Penhaligon's|Pink pepper,Mandarin||Creamy woods,Cashmere wood|3|penhaligons.com
+Roaring Radcliff|Penhaligon's|Rum|Gingerbread|Tobacco|5|penhaligons.com
+The Bewitching Yasmine|Penhaligon's|Jasmine|Incense|Oud|4|penhaligons.com
+Terrible Teddy|Penhaligon's|Incense|Leather|Ambroxan|4|penhaligons.com
+The Uncompromising Sohan|Penhaligon's|Pepper|Rose|Vetiver,Oud|4|penhaligons.com
+Fortuitous Finley|Penhaligon's|Spices|Pistachio|Leather|4|penhaligons.com
+Halfeti Leather|Penhaligon's|Bergamot|Leather|Oud|4|penhaligons.com
+Halfeti Cedar|Penhaligon's|Rum|Spices|Cedarwood|4|penhaligons.com
+Cairo|Penhaligon's|Saffron|Damask rose|Patchouli|4|penhaligons.com
+Babylon|Penhaligon's|Saffron|Cedarwood|Vanilla,Sandalwood|4|penhaligons.com
+Empressa|Penhaligon's|Blood orange,Peach||Vanilla|3|penhaligons.com
+Solaris|Penhaligon's|Citrus,Blackcurrant|White flowers,Ylang-ylang|Cedarwood,Vanilla|3|penhaligons.com
+Savoy Steam|Penhaligon's|Rosemary|Tunisian rose|Incense|4|penhaligons.com
+Highgrove Bouquet|Penhaligon's|Lavender,Geranium|Silver lime blossom,Mimosa|Cedarwood|3|penhaligons.com
+Artemisia|Penhaligon's|Nectarine|Jasmine|Vanilla|3|penhaligons.com
+Opus 1870|Penhaligon's|Yuzu||Incense|3|penhaligons.com
+Castile|Penhaligon's||Orange blossom,Neroli||2|penhaligons.com
+Endymion|Penhaligon's|Bergamot|Geranium|Suede|3|penhaligons.com
+Endymion Concentré|Penhaligon's|Bergamot|Geranium,Coffee|Suede|3|penhaligons.com
+Hammam Bouquet|Penhaligon's|Lavender||Sandalwood|3|penhaligons.com
+Quercus|Penhaligon's|Lemon,Lime,Basil,Bergamot|Jasmine,Cardamom|Oakmoss,Sandalwood,Musk|2|
+Blenheim Bouquet|Penhaligon's|Lemon,Lime,Lavender||Pine,Black pepper,Musk|2|
+Luna|Penhaligon's|Bergamot,Lemon,Bitter orange|Jasmine,Rose,Juniper|Fir balsam,Musk,Ambergris|2|
+Juniper Sling|Penhaligon's|Orange brandy,Angelica,Juniper|Cardamom,Black pepper,Orris,Leather|Vetiver,Brown sugar,Ambroxan,Cherry|3|
+Sartorial|Penhaligon's|Lavender,Neroli,Ginger,Black pepper,Violet leaf|Beeswax,Cyclamen,Linden blossom,Leather|Tonka bean,Oakmoss,Honey,Patchouli,Vanilla|4|
+The Favourite|Penhaligon's|Mimosa,Mandarin|Violet,Iris|Musk,Sandalwood|2|
+Elisabethan Rose|Penhaligon's|Hazelnut leaf,Almond|Rose,Red lily|Vetiver,Musk|3|
+Bluebell|Penhaligon's|Citrus|Hyacinth,Bluebell flower,Lily of the valley,Jasmine|Galbanum,Clove,Cinnamon|3|
+English Fern|Penhaligon's|Geranium,Lavender|Clove|Oakmoss,Patchouli,Sandalwood|4|
+Lothair|Penhaligon's|Bergamot,Juniper,Grapefruit,Fig leaf|Black tea,Lavender,Magnolia|Cedarwood,Oakmoss,Vetiver,Vanilla|3|
+Levantium|Penhaligon's|Rum,Saffron,Absinthe|Rose,Jasmine,Cardamom,Clove|Oud,Myrrh,Amber,Vanilla|4|
+Vaara|Penhaligon's|Quince,Rose water,Carrot seed,Saffron|Rose,Magnolia,Freesia,Peony|Honey,White musk,Cedarwood,Benzoin,Tonka bean|3|
+Iris Prima|Penhaligon's|Bergamot,Pink pepper|Orris,Jasmine|Leather,Sandalwood,Vetiver,Vanilla,Benzoin|4|
+Equinox Bloom|Penhaligon's|Violet leaf,Neroli|Orange blossom,Frangipani,Jasmine|Brown sugar,Benzoin,Ambroxan,Cream|3|
+Clandestine Clara|Penhaligon's|Rum|Vanilla,Cinnamon|Amber,Musk,Patchouli|4|
+The World According to Arthur|Penhaligon's|Incense|Tobacco|Patchouli|5|
+Bleu de Chanel Parfum|Chanel|Lemon,Bergamot,Mint|Lavender,Geranium,Pineapple|Sandalwood,Cedarwood,Tonka bean|3|
+Bleu de Chanel L'Exclusif|Chanel|Lemon,Lavender|Leather,Labdanum|Sandalwood,Cedarwood,Amber|4|
+Allure Homme|Chanel|Mandarin,Bergamot,Ginger|Pepper,Cedarwood,Vetiver|Tonka bean,Vanilla,Labdanum,Sandalwood|4|
+Allure Homme Sport Eau Extrême|Chanel|Mint,Mandarin,Sage|Pepper,Cypress|Tonka bean,Sandalwood,Musk,Cedarwood|3|
+Allure Homme Édition Blanche|Chanel|Lemon,Bergamot|Pink pepper,Ginger|Sandalwood,Vanilla,Tonka bean,Musk|3|
+Allure Homme Sport Superleggera|Chanel|Lemon,Grapefruit|Pink pepper|Cedarwood,Musk,Amber|3|
+Égoïste|Chanel|Mandarin,Coriander,Rosewood|Cinnamon,Rose,Carnation|Sandalwood,Vanilla,Tobacco,Ambrette|4|
+Platinum Égoïste|Chanel|Lavender,Rosemary,Petitgrain,Neroli|Geranium,Clary sage,Galbanum|Oakmoss,Cedarwood,Vetiver|3|
+Antaeus|Chanel|Clary sage,Lime,Coriander|Thyme,Jasmine,Rose|Leather,Patchouli,Oakmoss,Castoreum|3|
+Pour Monsieur|Chanel|Lemon,Neroli,Petitgrain|Cardamom,Ginger,Basil|Oakmoss,Vetiver,Cedarwood|3|
+Coco|Chanel|Coriander,Mandarin,Peach,Jasmine|Rose,Clove,Mimosa,Orange blossom|Amber,Labdanum,Sandalwood,Tonka bean,Vanilla,Opoponax|4|
+Coco Noir|Chanel|Grapefruit,Bergamot|Rose,Jasmine,Narcissus,Geranium|Tonka bean,Vanilla,Sandalwood,Patchouli,Incense,White musk|3|
+Coco Mademoiselle Intense|Chanel|Orange,Bergamot|Rose,Jasmine|Patchouli,Amber,Vanilla,Tonka bean|4|
+Chance|Chanel|Pink pepper,Lemon,Pineapple|Jasmine,Iris,Hyacinth|Patchouli,Vetiver,Vanilla,White musk|3|
+Chance Eau Tendre|Chanel|Grapefruit,Quince|Jasmine,Hyacinth|White musk,Iris,Amber,Cedarwood|3|
+Chance Eau Fraîche|Chanel|Citron,Cedarwood|Hyacinth,Jasmine,Pink pepper|Teak,Vetiver,Patchouli,White musk|3|
+Chance Eau Vive|Chanel|Grapefruit,Blood orange|Jasmine,Iris|White musk,Cedarwood,Vetiver|3|
+Chance Eau Splendide|Chanel|Raspberry|Rose geranium,Violet|Cedarwood,White musk,Iris|3|
+Gabrielle|Chanel|Mandarin,Grapefruit,Blackcurrant|Jasmine,Ylang-ylang,Orange blossom,Tuberose|Sandalwood,White musk|2|
+Allure|Chanel|Mandarin,Peach,Bergamot|Jasmine,Magnolia,Rose|Vanilla,Vetiver,Sandalwood|3|
+No. 19|Chanel|Galbanum,Neroli,Bergamot|Iris,Rose,Jasmine|Leather,Vetiver,Oakmoss,Sandalwood|3|
+No. 5 L'Eau|Chanel|Lemon,Mandarin,Orange|Rose,Jasmine,Ylang-ylang|White musk,Cedarwood|2|
+Sycomore|Chanel|Cypress,Pink pepper,Juniper|Vetiver|Sandalwood,Tobacco,Incense|4|
+Coromandel|Chanel|Bitter orange,Neroli|Rose,Jasmine,Orris,Patchouli|Benzoin,Amber,Incense,White chocolate,Musk|3|
+Cuir de Russie|Chanel|Bergamot,Orange blossom,Clary sage|Jasmine,Ylang-ylang,Iris,Rose|Leather,Birch,Tobacco,Amber|3|
+Bois des Iles|Chanel|Aldehydes,Coriander,Bergamot|Iris,Jasmine,Rose,Ylang-ylang|Sandalwood,Vetiver,Tonka bean,Vanilla|3|
+Le Lion de Chanel|Chanel|Lemon,Bergamot|Labdanum|Amber,Sandalwood,Patchouli,Vanilla|4|
+Sauvage EDP|Dior|Bergamot|Sichuan pepper,Lavender,Star anise,Nutmeg|Ambroxan,Vanilla|3|
+Sauvage Parfum|Dior|Bergamot,Mandarin,Elemi|Sandalwood|Olibanum,Tonka bean,Vanilla|4|
+Dior Homme|Dior|Lavender,Bergamot,Sage|Iris,Cocoa,Cardamom|Leather,Vetiver,Patchouli|4|
+Dior Homme Parfum|Dior|Italian orange|Iris,Rose|Leather,Oud,Sandalwood,Ambrette|4|
+Dior Homme Sport|Dior|Lemon,Bergamot,Aldehydes|Pink pepper,Elemi|Olibanum,Amber,Woody notes|3|
+Dior Homme Cologne|Dior|Bergamot|Grapefruit blossom|White musk|2|
+Eau Sauvage|Dior|Lemon,Rosemary,Basil,Bergamot,Lavender|Jasmine,Coriander,Carnation,Orris,Rose|Oakmoss,Vetiver,Musk,Amber|3|
+Eau Sauvage Parfum|Dior|Bergamot|Vetiver|Myrrh|4|
+Fahrenheit Le Parfum|Dior|Mandarin,Rum,Licorice|Coriander,Violet|Leather,Vanilla,Cumin|4|
+Fahrenheit Absolute|Dior|Violet leaf|Myrrh,Incense|Oud|4|
+J'adore|Dior|Pear,Melon,Magnolia,Peach,Mandarin|Jasmine,Lily of the valley,Tuberose,Freesia,Rose|Musk,Vanilla,Blackberry,Cedarwood|3|
+J'adore L'Or|Dior|Jasmine|Rose,Orange blossom|Amber,Vanilla,Patchouli|4|
+Miss Dior|Dior|Lily of the valley,Peony|Rose,Iris,Apricot,Peach|Vanilla,Musk,Tonka bean,Sandalwood,Benzoin|3|
+Miss Dior Blooming Bouquet|Dior|Mandarin|Peony,Damask rose,Apricot,Peach|White musk|2|
+Hypnotic Poison|Dior|Coconut,Plum,Apricot|Tuberose,Jasmine,Caraway,Rose|Vanilla,Almond,Sandalwood,Musk|3|
+Poison|Dior|Plum,Wild berries,Coriander,Anise|Tuberose,Incense,Opoponax,Cinnamon,Honey|Vanilla,Amber,Sandalwood,Musk|4|
+Pure Poison|Dior|Jasmine,Orange,Bergamot,Mandarin|Orange blossom,Gardenia|Sandalwood,Cedarwood,White musk,Amber|3|
+Dune|Dior|Aldehydes,Peony,Mandarin,Bergamot|Lily,Wallflower,Jasmine,Ylang-ylang|Amber,Benzoin,Sandalwood,Oakmoss,Vanilla|3|
+Joy|Dior|Bergamot,Mandarin|Rose,Jasmine|Sandalwood,Cedarwood,Patchouli,White musk|3|
+Oud Rosewood|Dior||Rosewood|Oud,Sandalwood|4|
+Leather Oud|Dior||Leather,Oud,Cardamom|Sandalwood,Cedarwood,Beeswax,Patchouli|4|
+Bois d'Argent|Dior|Iris|Myrrh,Patchouli|Honey,Musk,Amber|4|
+Tobacolor|Dior|Plum,Peach|Tobacco|Honey|4|
+Feve Delicieuse|Dior|Bergamot,Lavender|Tonka bean|Vanilla,Caramel,Cocoa,Praline|4|
+Vanilla Diorama|Dior|Orange,Pink pepper,Cardamom|Rum,Cocoa|Vanilla,Sandalwood,Patchouli|4|
+Lucky|Dior||Lily of the valley|White musk|2|
+La Colle Noire|Dior|Pink pepper|May rose|Amber,Patchouli,Musk|4|
+Purple Oud|Dior|Saffron,Pink pepper|Rose|Oud|4|
+Terre d'Hermès Parfum|Hermès|Orange,Grapefruit|Flint,Geranium|Cedarwood,Oakmoss,Benzoin|3|
+Terre d'Hermès Eau Intense Vétiver|Hermès|Bergamot,Grapefruit|Sichuan pepper,Geranium|Vetiver,Amber,Patchouli|3|
+Terre d'Hermès Eau Givrée|Hermès|Citron|Juniper,Timut pepper|Mineral notes,Woody notes|3|
+H24|Hermès|Clary sage|Narcissus,Rosewood|Metallic notes|3|
+H24 EDP|Hermès|Clary sage,Hyacinth|Narcissus,Oakmoss|Woody notes,Sclarene|3|
+L'Ombre des Merveilles|Hermès|Tonka bean|Black tea|Incense|4|
+Eau des Merveilles|Hermès|Orange,Lemon,Elemi|Pink pepper,Amber,Violet|Ambergris,Cedarwood,Oakmoss,Vetiver|3|
+Twilly d'Hermès|Hermès|Ginger,Bitter orange,Bergamot|Tuberose,Orange blossom,Jasmine|Sandalwood,Vanilla|3|
+Barénia|Hermès|Bergamot|Ginger lily,Miracle berry|Oak,Patchouli|3|
+Un Jardin sur le Nil|Hermès|Green mango,Grapefruit,Tomato leaf|Lotus,Hyacinth,Peony|Sycamore wood,Incense,Musk|3|
+Un Jardin en Méditerranée|Hermès|Mandarin,Bergamot,Lemon|Fig leaf,Orange blossom,Oleander|Cypress,Cedarwood,Musk,Pistachio|3|
+Un Jardin sur le Toit|Hermès|Apple,Pear,Rose|Basil,Magnolia,Grass|Oakmoss,Green notes|3|
+Voyage d'Hermès|Hermès|Cardamom,Lemon,Spices|Tea,Floral notes,Juniper|Cedarwood,Musk|3|
+24 Faubourg|Hermès|Orange,Peach,Bergamot|Orange blossom,Jasmine,Gardenia,Iris|Amber,Vanilla,Sandalwood,Patchouli|3|
+Bel Ami|Hermès|Lemon,Cardamom,Clary sage|Carnation,Patchouli,Jasmine|Leather,Oakmoss,Vetiver,Styrax|3|
+Oud Alezan|Hermès||Rose,Rose oxide|Oud|4|
+Ambre Narguilé|Hermès|Rum,Cinnamon|Honey,Tobacco,Caramel|Amber,Benzoin,Tonka bean,Vanilla|5|
+Cuir d'Ange|Hermès|Hawthorn,Heliotrope|Leather,Violet,Narcissus|Musk|3|
+Rose Ikebana|Hermès|Grapefruit,Rhubarb|Rose,Peony,Magnolia|Tea,Vanilla honey|3|
+Santal Massoïa|Hermès|Coconut,Lactonic notes|Fig,Milk|Sandalwood|3|
+Vetiver Tonka|Hermès|Neroli,Bergamot|Hazelnut,Tobacco|Vetiver,Tonka bean,Caramel|4|
+Kelly Calèche|Hermès|Tuberose,Mimosa,Lily of the valley|Rose,Iris|Leather,Benzoin|3|
+Aventus Absolu|Creed|Bergamot,Grapefruit,Pink pepper|Pineapple,Blackcurrant,Cardamom|Patchouli,Leather,Birch,Vetiver|3|
+Aventus for Her|Creed|Green apple,Violet,Pink pepper,Bergamot|Rose,Styrax,Sandalwood|Peach,Blackcurrant,Amber,Ylang-ylang|3|
+Aventus Cologne|Creed|Mandarin,Ginger,Pink pepper|Patchouli,Vetiver,Sandalwood|Styrax,Birch,Musk,Tonka bean|4|
+Original Santal|Creed|Juniper,Coriander,Cinnamon|Ginger,Rosemary,Orange leaf|Sandalwood,Tonka bean,Vanilla|3|
+Original Vetiver|Creed|Vetiver leaf,Bergamot,Mandarin|Orris,Pink pepper,Coriander|Vetiver,Sandalwood,Musk,Ambergris|3|
+Virgin Island Water|Creed|Lime,Coconut,Bergamot,Mandarin|Ginger,Ylang-ylang,Jasmine,Hibiscus|Rum,Sugar cane,Musk|3|
+Bois du Portugal|Creed|Bergamot|Lavender|Sandalwood,Cedarwood,Vetiver,Ambergris|3|
+Himalaya|Creed|Bergamot,Grapefruit,Lemon|Sandalwood,Pepper|Cedarwood,Musk,Ambergris|3|
+Erolfa|Creed|Lemon,Lime,Bergamot,Violet|Marine notes,Cyclamen,Jasmine|Musk,Ambergris,Oakmoss,Sandalwood|2|
+Royal Mayfair|Creed|Lime,Gin,Pine|Rose|Cedarwood,Orange,Eucalyptus|2|
+Royal Water|Creed|Verbena,Mandarin,Peppermint|Basil,Juniper,Caraway|Musk,Ambergris|2|
+Viking Cologne|Creed|Lemon,Bergamot,Mandarin,Pink pepper|Geranium,Lavender,Nutmeg,Rosemary|Sandalwood,Cedarwood,Vetiver,Patchouli|3|
+Love in White|Creed|Orange peel|Iris,Jasmine,Magnolia,Rose,Rice husk|Vanilla,Sandalwood,Ambergris|3|
+Love in Black|Creed|Violet|Iris,Clove,Tonka bean|Rose,Musk,Blackcurrant|3|
+Wind Flowers|Creed|Jasmine,Orange blossom|Tuberose,Rose,Jasmine|Musk,Praline,Iris,Sandalwood|3|
+Carmina|Creed|Black cherry,Pink pepper,Saffron|Rose,Violet,Peony|Cashmere wood,Amber,Musk,Frankincense|3|
+Spring Flower|Creed|Peach,Melon,Apple|Jasmine,Rose|Musk,Ambergris|3|
+Fleurissimo|Creed|Bergamot|Tuberose,Bulgarian rose,Violet|Ambergris,Iris|3|
+Acqua Fiorentina|Creed|Greengage plum,Melon,Bergamot,Lemon|Rose,Carnation|Sandalwood,Cedarwood|3|
+Spice and Wood|Creed|Bergamot,Lemon,Apple|Clove,Pepper,Angelica|Cedarwood,Birch,Oakmoss,Musk|3|
+White Amber|Creed|Benzoin|Jasmine|Amber,Sandalwood,Vanilla|4|
+Y EDT|Yves Saint Laurent|Bergamot,Ginger,Aldehydes|Sage,Violet leaf,Geranium|Fir balsam,Incense,Ambergris,Musk|3|
+Y Le Parfum|Yves Saint Laurent|Apple,Grapefruit,Ginger,Aldehydes|Sage,Lavender,Geranium|Tonka bean,Cedarwood,Patchouli,Incense|3|
+Y Elixir|Yves Saint Laurent|Lavender|Geranium|Oud,Incense|4|
+La Nuit de L'Homme Bleu Électrique|Yves Saint Laurent|Bergamot,Ginger|Lavender,Geranium|Vetiver,Cedarwood|3|
+La Nuit de L'Homme Le Parfum|Yves Saint Laurent|Bergamot,Anise|Labdanum,Fruity notes|Vanilla,Patchouli,Vetiver|4|
+L'Homme|Yves Saint Laurent|Ginger,Bergamot,Lemon|White pepper,Violet leaf,Basil|Tonka bean,Cedarwood,Vetiver|3|
+L'Homme Ultime|Yves Saint Laurent|Cardamom,Ginger,Grapefruit|Rose,Geranium,Sage|Vetiver,Cedarwood|3|
+MYSLF|Yves Saint Laurent|Bergamot|Orange blossom|Ambrofix,Patchouli|3|
+MYSLF Le Parfum|Yves Saint Laurent|Black pepper|Orange blossom|Vanilla,Woody notes|3|
+Kouros|Yves Saint Laurent|Aldehydes,Coriander,Clary sage,Artemisia|Carnation,Geranium,Cinnamon,Jasmine|Honey,Leather,Civet,Oakmoss,Musk|3|
+Opium|Yves Saint Laurent|Mandarin,Plum,Clove,Pepper|Jasmine,Carnation,Myrrh|Amber,Opoponax,Vanilla,Patchouli,Incense|4|
+Opium Pour Homme|Yves Saint Laurent|Star anise,Blackcurrant|Sichuan pepper,Ginger|Vanilla,Tolu balsam,Cedarwood|4|
+Black Opium Le Parfum|Yves Saint Laurent|Pear,Mandarin|Orange blossom,Jasmine|Vanilla,Coffee,Patchouli|3|
+Black Opium Over Red|Yves Saint Laurent|Cherry,Green mandarin|Jasmine,Orange blossom,Black tea|Coffee,Vanilla,Patchouli|3|
+Libre Intense|Yves Saint Laurent|Lavender,Mandarin,Bergamot|Orange blossom,Orchid,Jasmine|Vanilla,Tonka bean,Vetiver,Ambergris|3|
+Libre Le Parfum|Yves Saint Laurent|Ginger,Saffron,Mandarin|Lavender,Orange blossom|Vanilla,Honey,Tonka bean,Vetiver|4|
+Mon Paris|Yves Saint Laurent|Strawberry,Raspberry,Pear|Datura,Peony,Orange blossom|Patchouli,White musk,Ambroxan|3|
+Manifesto|Yves Saint Laurent|Bergamot,Blackcurrant,Green notes|Jasmine,Lily of the valley|Vanilla,Tonka bean,Sandalwood,Cedarwood|3|
+M7|Yves Saint Laurent|Bergamot,Mandarin,Rosemary|Oud,Vetiver|Amber,Mandrake,Musk|3|
+Rive Gauche|Yves Saint Laurent|Aldehydes,Bergamot,Peach|Iris,Rose,Geranium,Lily of the valley|Oakmoss,Vetiver,Sandalwood,Amber|3|
+Paris|Yves Saint Laurent|Violet,Rose,Mimosa,Hawthorn|Rose,Violet,Lily of the valley|Musk,Iris,Sandalwood,Amber|3|
+Cinéma|Yves Saint Laurent|Clementine,Almond blossom,Cyclamen|Amaryllis,Jasmine,Peony|Amber,Vanilla,White musk,Benzoin|3|
+Supreme Bouquet|Yves Saint Laurent|Pear,Bergamot,Pink pepper|Tuberose,Jasmine,Ylang-ylang|Amber,Patchouli,White musk|3|
+Fucking Fabulous|Tom Ford|Lavender,Clary sage|Bitter almond,Vanilla,Leather,Orris|Tonka bean,Leather,Cashmere wood,Amber|4|
+Oud Wood Parfum|Tom Ford|Cardamom,Pepper|Oud,Rosewood|Sandalwood,Vetiver,Amber|4|
+Tobacco Vanille Parfum|Tom Ford|Spices,Tobacco|Tonka bean,Vanilla,Cocoa|Dried fruits,Woody notes|4|
+Noir|Tom Ford|Bergamot,Verbena,Caraway,Pink pepper|Black pepper,Nutmeg,Tuscan iris,Rose|Opoponax,Amber,Patchouli,Vetiver,Vanilla|4|
+Noir Extreme Parfum|Tom Ford|Cardamom,Ginger,Mandarin|Kulfi,Orange blossom,Rose|Vanilla,Tonka bean,Amber,Guaiac wood|4|
+Noir de Noir|Tom Ford|Saffron|Rose,Truffle|Vanilla,Patchouli,Oud,Oakmoss|4|
+Tom Ford for Men|Tom Ford|Lemon,Mandarin,Bergamot,Ginger|Black pepper,Orange blossom,Tobacco leaf|Amber,Cedarwood,Patchouli,Leather|3|
+Grey Vetiver|Tom Ford|Grapefruit,Orange blossom,Sage|Nutmeg,Orris,Pimento|Vetiver,Amber,Oakmoss|3|
+Ombré Leather Parfum|Tom Ford|Violet leaf|Leather,Jasmine|Cedarwood,Tobacco|4|
+Beau de Jour|Tom Ford|Lavender,Rosemary,Basil|Geranium|Oakmoss,Patchouli,Amber|3|
+Costa Azzurra|Tom Ford|Lemon,Mandarin,Driftwood,Cypress|Juniper,Lavender,Myrtle|Oak,Mastic,Vetiver,Vanilla,Incense|3|
+Mandarino di Amalfi|Tom Ford|Mandarin,Grapefruit,Tarragon,Mint|Black pepper,Orange blossom,Jasmine|Vetiver,Labdanum,Musk|3|
+Sole di Positano|Tom Ford|Lemon,Bergamot,Petitgrain|Ylang-ylang,Jasmine,Lily of the valley|Sandalwood,Moss|2|
+Rose Prick|Tom Ford|Sichuan pepper,Turmeric|May rose,Turkish rose,Bulgarian rose|Patchouli,Tonka bean|4|
+Cherry Smoke|Tom Ford|Cherry,Saffron|Olive,Leather,Osmanthus|Smoky notes,Woody notes|3|
+Electric Cherry|Tom Ford|Cherry,Ginger|Jasmine|Pink pepper,Musk,Ambrette|3|
+Vanilla Sex|Tom Ford|Bitter almond|Orris,Jasmine|Vanilla,Sandalwood,Tonka bean|4|
+Myrrhe Mystère|Tom Ford|Myrrh,Cinnamon|Myrrh|Vanilla,Sandalwood,Musk|4|
+Santal Blush|Tom Ford|Cinnamon,Cumin,Fenugreek|Ylang-ylang,Jasmine,Rose|Sandalwood,Cedarwood,Benzoin,Musk|3|
+White Suede|Tom Ford|Saffron,Thyme,Tea|Rose,Lily of the valley,Olibanum|Suede,Musk,Amber,Sandalwood|3|
+White Patchouli|Tom Ford|Bergamot,Peony,Coriander|Rose,Jasmine,Ambrette|Patchouli,Incense,Woody notes|3|
+Velvet Orchid|Tom Ford|Bergamot,Mandarin,Honey,Rum|Orchid,Jasmine,Rose,Heliotrope|Vanilla,Suede,Myrrh,Sandalwood|3|
+Black Orchid Parfum|Tom Ford|Truffle,Plum,Ylang-ylang|Black orchid,Rum|Patchouli,Vanilla|4|
+Oud Minérale|Tom Ford|Marine notes,Pink pepper|Seaweed,Oud|Ambergris,Fir balsam,Styrax|4|
+Oud Fleur|Tom Ford|Rose,Cardamom,Ginger|Davana,Osmanthus|Oud,Patchouli,Leather,Sandalwood|4|
+Tuscan Leather Intense|Tom Ford|Raspberry,Saffron,Thyme|Olibanum,Jasmine|Leather,Suede,Amberwood|4|
+Jasmin Rouge|Tom Ford|Cardamom,Cinnamon,White pepper|Jasmine sambac,Broom,Ylang-ylang|Vanilla,Leather,Amber,Labdanum|4|
+Café Rose|Tom Ford|Saffron,Black pepper,May rose|Turkish rose,Coffee|Incense,Amber,Sandalwood,Patchouli|4|
+Bois Marocain|Tom Ford|Bergamot,Pepper|Cypress,Incense|Cedarwood,Vetiver|4|
+Plum Japonais|Tom Ford|Plum,Saffron,Cinnamon|Camellia,Plum blossom|Oud,Amber,Benzoin,Vanilla|4|
+Champaca Absolute|Tom Ford|Cognac,Bergamot,Wine|Champaca flower,Violet,Jasmine|Vanilla,Amber,Sandalwood,Marron glace|3|
+Acqua di Giò|Giorgio Armani|Lime,Lemon,Bergamot,Jasmine|Marine notes,Peach,Freesia,Rosemary,Coriander|White musk,Cedarwood,Oakmoss,Patchouli,Amber|3|
+Acqua di Giò EDP|Giorgio Armani|Marine notes,Green mandarin|Clary sage,Lavender,Geranium|Vetiver,Patchouli,Mineral notes|3|
+Acqua di Giò Parfum|Giorgio Armani|Bergamot,Marine notes|Clary sage,Rosemary,Geranium|Olibanum,Patchouli|3|
+Acqua di Giò Elixir|Giorgio Armani|Mandarin,Marine notes|Clary sage,Lavender|Patchouli,Amber,Resins|3|
+Acqua di Giò Absolu|Giorgio Armani|Marine notes,Bergamot,Grapefruit|Rosemary,Lavender,Geranium|Labdanum,Patchouli,Tonka bean,Woody notes|3|
+Armani Code Parfum|Giorgio Armani|Bergamot,Bergamot leaf|Iris,Clary sage|Tonka bean,Cedarwood|3|
+Armani Code Absolu|Giorgio Armani|Green mandarin,Apple|Orange blossom,Nutmeg,Carrot seed|Vanilla,Tonka bean,Suede|3|
+Armani Code Profumo|Giorgio Armani|Cardamom,Green mandarin,Apple|Orange blossom,Nutmeg,Lavender|Tonka bean,Leather,Amber|3|
+Stronger With You|Giorgio Armani|Cardamom,Pink pepper,Violet leaf|Sage|Chestnut,Vanilla|4|
+Stronger With You Absolutely|Giorgio Armani|Rum,Bergamot|Lavender,Davana|Chestnut,Vanilla,Patchouli,Cedarwood|4|
+Stronger With You Parfum|Giorgio Armani|Mandarin|Lavender,Chestnut|Vanilla,Guaiac wood|4|
+Sì|Giorgio Armani|Blackcurrant|May rose,Freesia|Vanilla,Patchouli,Ambroxan,Woody notes|4|
+Sì Passione|Giorgio Armani|Pear,Blackcurrant,Pink pepper|Rose,Jasmine,Heliotrope,Pineapple|Vanilla,Cedarwood,Amberwood|3|
+Sì Intense|Giorgio Armani|Blackcurrant,Mandarin|Rose,Davana,Isparta rose|Vanilla,Benzoin,Patchouli|3|
+My Way|Giorgio Armani|Orange blossom,Bergamot|Tuberose,Indian jasmine|Vanilla,Cedarwood,White musk|3|
+My Way Parfum|Giorgio Armani|Orange blossom,Bergamot|Tuberose,Jasmine,Orris|Vanilla,White musk,Cedarwood|3|
+Acqua di Gioia|Giorgio Armani|Mint,Lemon|Jasmine,Pink pepper,Peony|Brown sugar,Cedarwood,Labdanum|3|
+Code Femme|Giorgio Armani|Blood orange,Ginger|Orange blossom,Jasmine|Honey,Vanilla,Sandalwood|3|
+Bois d'Encens|Giorgio Armani|Pepper,Bergamot|Incense|Vetiver,Cedarwood|4|
+Oud Royal|Giorgio Armani|Saffron|Rose|Oud,Amber,Incense,Sandalwood|4|
+Rouge Malachite|Giorgio Armani|Clary sage,Pink pepper|Tuberose,Ylang-ylang,Orange blossom,Jasmine|Benzoin,Amber,Cashmere wood|3|
+Rose d'Arabie|Giorgio Armani|Saffron|Damask rose|Oud,Patchouli,Amber,Vanilla|5|
+Eros EDP|Versace|Mint,Candy apple,Lemon,Mandarin|Ambroxan,Geranium,Clary sage|Vanilla,Cedarwood,Patchouli,Sandalwood,Leather|3|
+Eros Parfum|Versace|Mint,Lemon,Bitter orange,Litsea cubeba|Geranium,Lavender|Vanilla,Tonka bean,Patchouli,Cedarwood|3|
+Eros Flame|Versace|Lemon,Chinotto,Mandarin,Black pepper,Rosemary|Geranium,Rose,Pepperwood|Vanilla,Tonka bean,Sandalwood,Texas cedar,Patchouli|3|
+Eros Energy|Versace|Lemon,Lime,Bergamot,Blood orange,Grapefruit|Pink pepper,Blackcurrant|Oakmoss,White musk,Patchouli|2|
+Versace Pour Homme|Versace|Neroli,Lemon,Bergamot|Hyacinth,Clary sage,Cedarwood,Geranium|Tonka bean,Musk,Amber|3|
+Versace Man Eau Fraîche|Versace|Star fruit,Lemon,Rosewood|Cedarwood,Tarragon,Sage,Pepper|Musk,Amber,Sycamore wood|3|
+The Dreamer|Versace|Lavender,Clary sage,Mandarin|Tobacco,Rose,Carnation|Tonka bean,Vetiver,Cedarwood|3|
+Bright Crystal|Versace|Pomegranate,Yuzu,Frosted notes|Peony,Magnolia,Lotus|Amber,Musk,Mahogany|3|
+Bright Crystal Absolu|Versace|Pomegranate,Yuzu,Raspberry|Peony,Magnolia,Lotus|Amber,Musk,Mahogany|3|
+Crystal Noir|Versace|Pepper,Ginger,Cardamom|Gardenia,Coconut,Orange blossom,Peony|Amber,Sandalwood,Musk|3|
+Dylan Blue Pour Femme|Versace|Blackcurrant,Granny smith apple,Clover|Rose,Peach,Jasmine,Petalia|Musk,Styrax,Patchouli,White woods|3|
+Dylan Turquoise|Versace|Mandarin,Lemon,Pink pepper|Guava,Jasmine,Freesia|Woody notes,Musk|2|
+Dylan Purple|Versace|Bergamot,Bitter orange,Pear|Freesia,Mahonial|Ambroxan,Iso E Super,Musk|2|
+Eros Pour Femme|Versace|Lemon,Bergamot,Pomegranate|Jasmine,Peony,Lemon blossom|Ambroxan,Sandalwood,Musk|2|
+Yellow Diamond|Versace|Lemon,Bergamot,Neroli,Pear sorbet|Orange blossom,Freesia,Mimosa,Water lily|Amber,Musk,Guaiac wood|3|
+Blue Jeans|Versace|Citrus,Juniper,Basil|Lavender,Geranium,Carnation|Vanilla,Tonka bean,Amber|3|
+L'Homme Intense|Prada|Iris,Amber|Patchouli|Tonka bean,Sandalwood|4|
+L'Homme L'Eau|Prada|Neroli,Ginger|Iris,Cedarwood|Amber,Sandalwood|3|
+Luna Rossa|Prada|Lavender,Bitter orange|Clary sage,Spearmint|Ambrette,Ambroxan|3|
+Luna Rossa Black|Prada|Bergamot,Angelica|Patchouli,Coumarin|Amber,Musk|3|
+Luna Rossa Ocean|Prada|Bergamot,Grapefruit,Pink pepper,Artemisia|Lavender,Sage,Iris,Saffron|Vetiver,Patchouli,Suede,Musk|3|
+Luna Rossa Ocean EDP|Prada|Bergamot|Iris,Lavender|Caramel,Woody notes|3|
+Luna Rossa Extreme|Prada|Bergamot,Black pepper,Juniper|Lavender,Labdanum|Vanilla,Amber|3|
+Luna Rossa Sport|Prada|Juniper,Ginger|Lavender,Tonka bean|Vanilla|4|
+Amber Pour Homme|Prada|Bergamot,Mandarin,Cardamom,Neroli|Geranium,Myrrh,Vetiver,Orange blossom|Labdanum,Tonka bean,Vanilla,Patchouli,Leather,Soap|4|
+Infusion d'Iris|Prada|Mandarin,Orange blossom,Galbanum|Iris,Mastic|Vetiver,Cedarwood,Benzoin,Incense|4|
+Infusion d'Homme|Prada|Neroli,Mandarin|Iris,Galbanum|Cedarwood,Vetiver,Incense,Benzoin|3|
+Candy|Prada|Caramel|Powdery notes,Musk|Benzoin,Vanilla|4|
+La Femme|Prada|Frangipani|Tuberose,Ylang-ylang,Beeswax|Vanilla,Vetiver|4|
+Paradoxe|Prada|Pear,Tangerine,Bergamot|Neroli,Orange blossom,Jasmine|Amber,Vanilla,White musk|3|
+Paradoxe Intense|Prada|Pear,Bergamot,Neroli|Jasmine,Moss|Amber,Vanilla,Musk|3|
+Le Male|Jean Paul Gaultier|Lavender,Mint,Cardamom,Bergamot|Cinnamon,Orange blossom,Caraway|Vanilla,Tonka bean,Amber,Sandalwood,Cedarwood|3|
+Le Male Le Parfum|Jean Paul Gaultier|Cardamom|Lavender,Iris|Vanilla,Woody notes,Oriental notes|3|
+Le Beau Le Parfum|Jean Paul Gaultier|Pineapple,Iris,Cypress,Ginger|Coconut,Woody notes|Tonka bean,Sandalwood,Amber,Ambergris|4|
+Le Beau Paradise Garden|Jean Paul Gaultier|Aquatic notes,Green notes,Mint,Ginger|Coconut,Fig,Salt|Tonka bean,Sandalwood|3|
+Scandal Pour Homme|Jean Paul Gaultier|Clary sage,Mandarin|Caramel,Tonka bean|Vetiver|4|
+Scandal Pour Homme Le Parfum|Jean Paul Gaultier|Geranium|Tonka bean|Sandalwood|3|
+Scandal|Jean Paul Gaultier|Blood orange,Mandarin|Honey,Gardenia,Orange blossom,Jasmine,Peach|Beeswax,Caramel,Patchouli,Licorice|3|
+Classique|Jean Paul Gaultier|Orange blossom,Star anise,Rose,Pear|Ginger,Orchid,Ylang-ylang,Plum|Vanilla,Amber,Cinnamon,Musk|3|
+La Belle|Jean Paul Gaultier|Pear,Bergamot|Vanilla orchid|Vanilla,Vetiver,Amber|4|
+La Belle Le Parfum|Jean Paul Gaultier|Pear|Jasmine|Vanilla,Tonka bean,Almond|4|
+Gaultier Divine|Jean Paul Gaultier|Sea notes,Bergamot,Red berries|Lily,Jasmine,Ylang-ylang|Meringue,Musk,Patchouli|2|
+Guilty Pour Homme EDP|Gucci|Chilli,Rose,Salt|Neroli,Lavender,Orange blossom|Benzoin,Cedarwood,Patchouli|3|
+Guilty Pour Homme Parfum|Gucci|Lavender,Lemon,Juniper|Orange blossom,Nutmeg|Cedarwood,Patchouli|3|
+Guilty Elixir Pour Homme|Gucci|Pimento,Nutmeg|Orange blossom,Orris|Vanilla,Benzoin,Patchouli|4|
+Guilty Pour Femme|Gucci|Mandarin,Pink pepper,Bergamot|Lilac,Rose,Violet,Geranium|Patchouli,Amber|3|
+Made to Measure|Gucci|Bergamot,Anise,Lavender,Orange blossom|Nutmeg,Juniper,Plum,Cinnamon|Patchouli,Leather,Labdanum,Amber|3|
+Gucci by Gucci Pour Homme|Gucci|Cypress,Bergamot,Violet|Tobacco,Jasmine|Patchouli,Leather,Amber,Olibanum|4|
+Envy for Men|Gucci|Lavender,Ginger,Mandarin|Carnation,Nutmeg,Coriander|Incense,Leather,Amber,Tobacco|4|
+Rush|Gucci|California gardenia,Freesia,Peach|Jasmine,Coriander,Rose|Vanilla,Patchouli,Vetiver|3|
+Flora Gorgeous Jasmine|Gucci|Mandarin|Magnolia,Jasmine|Sandalwood,Benzoin|3|
+Flora Gorgeous Magnolia|Gucci|Dewberry|Magnolia,Jasmine|Patchouli|3|
+Flora Gorgeous Orchid|Gucci|Ozonic notes|Orchid|Vanilla,Sandalwood|3|
+Bamboo|Gucci|Bergamot|Lily,Ylang-ylang,Orange blossom|Sandalwood,Vanilla,Ambergris|3|
+Première|Gucci|Bergamot,Blackberry|Orange blossom,White flowers|Leather,Musk,Woody notes|3|
+Intense Oud|Gucci|Olibanum,Raspberry,Saffron|Oud,Rose,Orange blossom|Leather,Amber|4|
+A Song for the Rose|Gucci||Bulgarian rose|Musk,Woody notes|3|
+The Voice of the Snake|Gucci|Saffron|Oud|Patchouli|5|
+Tears of Iris|Gucci||Iris,Ambrette|Angelica|3|
+The One EDP for Men|Dolce & Gabbana|Grapefruit,Coriander,Basil|Cardamom,Ginger,Orange blossom|Tobacco,Amber,Cedarwood|3|
+The One Luminous Night|Dolce & Gabbana|Cardamom,Rose|Dates,Oud|Tobacco,Amber|5|
+The One|Dolce & Gabbana|Mandarin,Bergamot,Lychee,Peach|Lily,Jasmine,Plum|Vanilla,Amber,Musk,Vetiver|3|
+The Only One|Dolce & Gabbana|Bergamot,Violet|Coffee,Iris|Vanilla,Patchouli|3|
+K by Dolce & Gabbana|Dolce & Gabbana|Blood orange,Citron,Juniper|Pimento,Clary sage,Geranium,Lavender|Cedarwood,Patchouli,Vetiver|3|
+K EDP|Dolce & Gabbana|Blood orange,Lemon,Cardamom|Clary sage,Fig milk,Pimento|Vetiver,Cedarwood,Patchouli|3|
+Light Blue Eau Intense|Dolce & Gabbana|Lemon,Apple|Marigold,Jasmine|Amberwood,Musk|3|
+Light Blue Eau Intense Pour Homme|Dolce & Gabbana|Grapefruit,Mandarin|Sea water,Juniper|Amberwood,Musk|2|
+Light Blue Forever Pour Homme|Dolce & Gabbana|Grapefruit,Bergamot|Violet leaf,Ozonic notes|Patchouli,White musk,Vetiver|3|
+Pour Homme|Dolce & Gabbana|Lemon,Bergamot,Neroli,Mandarin|Lavender,Sage,Pepper|Tobacco,Tonka bean,Cedarwood|3|
+Dolce|Dolce & Gabbana|Neroli,Papaya flower|White amaryllis,Water lily,Daffodil|Musk,Sandalwood|2|
+Devotion Intense|Dolce & Gabbana|Orange blossom|Hazelnut,Orange blossom|Vanilla|4|
+Velvet Desert Oud|Dolce & Gabbana|Incense|Oud|Musk,Amber|4|
+Q|Dolce & Gabbana|Lemon,Blood orange,Jasmine|Cherry,Heliotrope|Cedarwood,Musk|2|
+Gentleman EDP|Givenchy|Black pepper,Lavender|Iris|Patchouli,Tolu balsam,Vanilla|4|
+Gentleman EDT|Givenchy|Pear,Cardamom|Lavender,Iris,Geranium|Leather,Patchouli|3|
+Gentleman Society|Givenchy|Sage,Cardamom|Narcissus,Iris|Vetiver,Cedarwood,Sandalwood,Vanilla|3|
+Gentleman Society Extrême|Givenchy|Coffee,Mint|Narcissus|Vetiver,Vanilla|4|
+Blue Label|Givenchy|Grapefruit,Bergamot|Cardamom,Pepper,Lavender|Cedarwood,Vetiver,Olibanum|3|
+Pour Homme|Givenchy|Mandarin,Coriander,Violet leaf,Grapefruit|Vetiver,Davana|Cedarwood,Labdanum,Olibanum|3|
+Play Intense|Givenchy|Amyris,Mandarin,Bergamot|Coffee,Pepper|Tonka bean,Patchouli,Vetiver|4|
+L'Interdit Rouge|Givenchy|Blood orange,Ginger|Tuberose,Orange blossom,Jasmine,Pimento|Sandalwood,Patchouli,Vetiver|3|
+L'Interdit Intense|Givenchy|Orange blossom|Tuberose|Sesame,Vanilla,Vetiver,Patchouli|4|
+Irresistible|Givenchy|Pear,Ambrette|Rose,Iris|White musk,Cedarwood,Virginia cedar|3|
+Ange ou Démon|Givenchy|Mandarin,Saffron,Thyme|Lily,Ylang-ylang,Orchid|Oak,Rosewood,Tonka bean,Vanilla|3|
+Very Irrésistible|Givenchy|Anise,Verbena|Rose,Peony,Magnolia|Musk|2|
+Amarige|Givenchy|Neroli,Orange blossom,Plum,Peach|Tuberose,Mimosa,Gardenia,Ylang-ylang|Vanilla,Tonka bean,Amber,Sandalwood|3|
+Organza|Givenchy|Gardenia,Bergamot,Orange blossom|Tuberose,Honeysuckle,Jasmine|Vanilla,Amber,Virginia cedar,Nutmeg|3|
+Uomo|Valentino|Bergamot,Myrtle|Coffee,Chocolate,Hazelnut|Leather,Cedarwood|4|
+Uomo Born in Roma Yellow Dream|Valentino|Mandarin,Lemon,Pineapple|Ginger,Gingerbread|Vanilla,Cedarwood,White musk|3|
+Uomo Born in Roma Coral Fantasy|Valentino|Red apple,Bergamot,Cardamom|Geranium,Sage|Tobacco,Patchouli,Vetiver|4|
+Uomo Born in Roma Green Stravaganza|Valentino|Calabrian bergamot|Coffee|Vetiver,Lavender|3|
+Uomo Born in Roma Extradose|Valentino|Lavender|Vanilla,Smoky vetiver|Tonka bean|4|
+Donna Born in Roma Intense|Valentino|Bergamot,Blackcurrant|Jasmine|Vanilla,Benzoin,Amber|4|
+Donna Born in Roma Coral Fantasy|Valentino|Kiwi,Orange|Jasmine,Rose|White musk,Tobacco|3|
+Donna|Valentino|Bergamot|Iris,Rose|Leather,Patchouli,Vanilla|4|
+Voce Viva|Valentino|Mandarin,Bergamot,Ginger|Orange blossom,Gardenia|Vanilla,Crystal moss,Sandalwood|3|
+Valentina|Valentino|White truffle,Bergamot|Strawberry,Jasmine,Orange blossom,Tuberose|Amber,Cedarwood|3|
+1 Million Parfum|Rabanne|Cardamom,Salt|Tuberose,Solar notes|Leather,Amber,Cashmere wood,Labdanum|3|
+1 Million Lucky|Rabanne|Plum,Grapefruit,Ozonic notes|Hazelnut,Honey,Cashmere wood|Oakmoss,Vetiver,Patchouli,Amberwood|4|
+1 Million Privé|Rabanne|Blood mandarin,Cinnamon|Tobacco,Myrrh|Tonka bean,Patchouli|4|
+1 Million Royal|Rabanne|Cardamom,Mandarin,Bergamot|Lavender,Violet leaf,Sage|Benzoin,Cedarwood,Patchouli|3|
+1 Million Intense|Rabanne|Cardamom,Saffron,Cinnamon|Rose,Neroli,Iris|Leather,Sandalwood,Patchouli|4|
+Invictus Aqua|Rabanne|Yuzu,Grapefruit,Pink pepper|Marine notes,Violet leaf|Guaiac wood,Amberwood,Ambergris|3|
+Invictus Victory Elixir|Rabanne|Lavender,Cardamom,Black pepper|Patchouli,Incense|Vanilla,Tonka bean|4|
+Invictus Intense|Rabanne|Orange blossom,Black pepper|Laurel,Whisky|Amber,Salt,Ambergris|3|
+Invictus Parfum|Rabanne|Violet leaf|Lavender,Marine notes|Sandalwood,Oakmoss|3|
+Phantom Parfum|Rabanne|Lavender|Vetiver|Vanilla|4|
+Phantom Intense|Rabanne|Cardamom,Lavender|Rum|Vanilla,Patchouli|4|
+Fame Parfum|Rabanne|Mango|Jasmine,Incense|Vanilla,Musk|3|
+Olympéa|Rabanne|Green mandarin,Ginger,Water jasmine|Vanilla,Salt|Ambergris,Cashmere wood,Sandalwood|3|
+Olympéa Intense|Rabanne|White pepper,Grapefruit blossom,Orange blossom|Vanilla,Salt|Ambergris,Amber|3|
+Olympéa Legend|Rabanne|Plum,Apricot,Orange blossom|Salt,Vanilla|Tonka bean,Ambergris|3|
+Lady Million Empire|Rabanne|Magnolia,Orange blossom|Cognac,Osmanthus|Vanilla,Patchouli|4|
+Black XS|Rabanne|Lemon,Sage,Tagetes|Cinnamon,Tolu balsam,Praline|Cardamom,Ebony wood,Patchouli,Amber|4|
+Pour Homme|Rabanne|Rosemary,Clary sage,Rosewood|Lavender,Tonka bean,Geranium|Oakmoss,Honey,Musk,Amber|3|
+Bad Boy Extreme|Carolina Herrera|Ginger|Vetiver|Cocoa,Patchouli|4|
+Bad Boy Le Parfum|Carolina Herrera|Grapefruit,Pepper|Geranium,Hemp|Leather,Vetiver|3|
+Bad Boy Cobalt|Carolina Herrera|Pink pepper,Lavender|Geranium,Black plum|Oak,Vetiver,Truffle|3|
+Good Girl Suprême|Carolina Herrera|Berries|Tuberose|Tonka bean,Vetiver|4|
+Good Girl Blush|Carolina Herrera|Bergamot,Bitter almond|Ylang-ylang,Peony,Rose|Vanilla,Tonka bean|3|
+Very Good Girl|Carolina Herrera|Red currant,Lychee|Rose|Vetiver,Vanilla|4|
+Good Girl Légère|Carolina Herrera|Mandarin|Tuberose,Ylang-ylang,Jasmine|Dulce de leche,Tonka bean,Vanilla|3|
+212 Men|Carolina Herrera|Green notes,Grapefruit,Spices,Bergamot|Ginger,Violet,Gardenia,Sage|Musk,Sandalwood,Incense,Guaiac wood|3|
+212 VIP Rosé|Carolina Herrera|Champagne,Pink pepper|Peach blossom,Rose|Woody notes,White musk,Amber|3|
+212 VIP|Carolina Herrera|Rum,Passion fruit|Gardenia,Musk|Vanilla,Tonka bean|3|
+212 Sexy Men|Carolina Herrera|Mandarin,Bergamot,Green notes|Cardamom,Pepper,Floral notes|Vanilla,Sandalwood,Guaiac wood,Amber|3|
+212 Heroes|Carolina Herrera|Pear,Ginger,Hemp|Sage,Geranium|Musk,Leather|3|
+CH|Carolina Herrera|Bergamot,Lemon,Grapefruit|Rose,Jasmine,Orange blossom,Cinnamon,Praline|Leather,Patchouli,Cedarwood,Amber,Sandalwood|3|
+Wanted|Azzaro|Ginger,Lemon,Lavender,Mint|Juniper,Apple,Geranium,Guatemalan cardamom|Tonka bean,Vetiver,Amberwood|3|
+The Most Wanted EDT Intense|Azzaro|Ginger,Cardamom|Lavender|Vetiver|3|
+Wanted Girl|Azzaro|Orange blossom,Pink pepper,Pomegranate|Dulce de leche,Datura|Tonka bean,Vetiver,Patchouli|3|
+Pour Homme|Azzaro|Lavender,Anise,Caraway,Basil|Juniper,Cardamom,Patchouli,Vetiver|Oakmoss,Leather,Amber,Tonka bean|4|
+Chrome Legend|Azzaro|Bitter orange,Green apple|Tea,Vetiver|Musk,Oakmoss,Tonka bean,Cedarwood|3|
+Forever Wanted Elixir|Azzaro|Lavender,Orange blossom|Cherry|Tonka bean,Vanilla|3|
+Hero EDP|Burberry|Pine,Bergamot|Benzoin,Incense|Cedarwood|4|
+Hero Parfum|Burberry|Bergamot|Incense,Benzoin|Cedarwood,Leather|4|
+Her Elixir|Burberry|Dark berries,Cherry|Jasmine,Violet|Vanilla,Amber,Sandalwood|3|
+Her Intense|Burberry|Blackberry,Cherry|Jasmine,Violet|Benzoin,Cedarwood,Musk|3|
+Goddess|Burberry|Lavender,Raspberry,Cacao|Vanilla,Ginger|Vanilla|4|
+Goddess Intense|Burberry|Lavender|Vanilla,Suede|Vanilla,Iris|4|
+My Burberry|Burberry|Sweet pea,Bergamot|Geranium,Quince,Freesia|Patchouli,Damask rose|3|
+My Burberry Black|Burberry|Jasmine,Peach|Rose,Candied fruits|Amber,Patchouli|3|
+Mr. Burberry|Burberry|Grapefruit,Cardamom,Tarragon|Birch leaf,Nutmeg,Cedarwood|Vetiver,Guaiac wood,Sandalwood|4|
+Brit for Men|Burberry|Green mandarin,Ginger,Cardamom,Bergamot|Wild rose,Nutmeg,Cedarwood|Tonka bean,Patchouli,Grey musk|3|
+Brit|Burberry|Lime,Pear,Green almond|Sugar,Candied almond,Peony|Vanilla,Amber,Tonka bean,Mahogany|4|
+Weekend for Men|Burberry|Lemon,Grapefruit,Pineapple,Mandarin|Ivy,Oakmoss,Sandalwood|Musk,Honey,Amber|3|
+Touch for Men|Burberry|Violet leaf,Mandarin,Artemisia|White pepper,Nutmeg,Cedarwood|Tonka bean,Vetiver,White musk|3|
+Body|Burberry|Peach,Freesia,Absinthe|Rose,Iris,Sandalwood|Vanilla,Musk,Amber,Cashmere wood|3|
+CK Be|Calvin Klein|Bergamot,Lavender,Mint,Juniper|Green notes,Peach,Magnolia,Freesia|Musk,Sandalwood,Vanilla,Amber|3|
+CK Everyone|Calvin Klein|Orange,Ginger|Blue tea,Watery notes|Cedarwood,Patchouli,Amber|3|
+Eternity Parfum for Men|Calvin Klein|Lavender,Ginger|Sage,Geranium|Cedarwood,Suede,Labdanum|3|
+Eternity|Calvin Klein|Mandarin,Freesia,Sage,Green notes|Lily of the valley,Carnation,Lily,Rose|Sandalwood,Patchouli,Musk,Amber|3|
+Euphoria|Calvin Klein|Pomegranate,Persimmon,Passion fruit|Black orchid,Lotus,Champaca|Mahogany,Amber,Violet,Musk,Vanilla|3|
+Euphoria Men|Calvin Klein|Ginger,Pepper|Black basil,Sage,Cedarwood|Amber,Patchouli,Suede,Redwood|4|
+Obsession for Men|Calvin Klein|Mandarin,Bergamot,Lavender,Cinnamon|Nutmeg,Myrrh,Carnation,Pine|Amber,Vanilla,Musk,Patchouli|3|
+Obsession|Calvin Klein|Mandarin,Vanilla,Peach,Basil|Spices,Sandalwood,Jasmine|Amber,Incense,Civet,Musk,Vanilla|3|
+Defy|Calvin Klein|Bergamot,Mandarin|Lavender|Vetiver,Amber|3|
+Cool Water Intense|Davidoff|Green mandarin|Coconut nectar|Amber|4|
+Cool Water Woman|Davidoff|Melon,Pineapple,Citrus,Lotus|Water lily,Jasmine,Lily of the valley|Vetiver,Musk,Peach,Sandalwood|3|
+Hot Water|Davidoff|Artemisia,Basil,Red pepper|Pimento,Benzoin,Patchouli|Styrax,Benzoin|4|
+Zino|Davidoff|Lavender,Rosewood,Clary sage|Geranium,Jasmine,Rose|Patchouli,Tobacco,Sandalwood,Vanilla|4|
+The Game|Davidoff|Gin,Juniper|Iris|Ebony wood|3|
+Boss Bottled EDP|Hugo Boss|Apple,Bergamot|Cinnamon,Cardamom|Sandalwood,Vetiver,Cedarwood|3|
+Boss Bottled Parfum|Hugo Boss|Mandarin,Incense|Orris,Fig|Leather,Cedarwood|3|
+Boss Bottled Intense|Hugo Boss|Apple,Orange blossom|Cinnamon,Clove,Geranium|Sandalwood,Vanilla,Vetiver,Cedarwood|4|
+Boss Bottled Elixir|Hugo Boss|Incense,Cardamom|Vetiver,Patchouli|Labdanum,Cedarwood|4|
+Boss Bottled Night|Hugo Boss|Lavender,Birch|African violet,Cardamom|Woody notes,Musk|3|
+Boss Bottled Absolu|Hugo Boss|Incense,Leather|Davana|Patchouli,Myrrh|4|
+Boss Bottled Infinite|Hugo Boss|Apple,Mandarin,Cinnamon|Sage,Rosemary,Lavender|Sandalwood,Olive wood,Patchouli|3|
+The Scent Le Parfum|Hugo Boss|Ginger|Maninka fruit,Iris|Leather|3|
+The Scent Absolute|Hugo Boss|Ginger|Maninka fruit|Coffee,Vetiver|4|
+The Scent for Her|Hugo Boss|Peach,Freesia|Osmanthus|Roasted cocoa|3|
+Hugo Man|Hugo Boss|Green apple,Mint,Grapefruit,Lavender|Sage,Geranium,Carnation|Fir,Cedarwood,Patchouli|3|
+Hugo Just Different|Hugo Boss|Mint|Freesia,Basil,Coriander|Labdanum,Patchouli,Olibanum|4|
+Boss Alive|Hugo Boss|Apple,Plum,Blackcurrant|Jasmine,Cinnamon,Thyme|Vanilla,Sandalwood,Olive wood|3|
+L'Eau d'Issey Pour Homme Intense|Issey Miyake|Yuzu,Bergamot,Mandarin,Sweet orange|Blue lotus,Saffron,Cinnamon,Nutmeg|Incense,Amber,Papyrus,Benzoin|3|
+L'Eau d'Issey|Issey Miyake|Lotus,Freesia,Melon,Cyclamen,Rose water|Lily of the valley,Peony,Lily,Carnation|Musk,Cedarwood,Amber,Sandalwood|3|
+Fusion d'Issey|Issey Miyake|Coconut water,Lemon,Fig milk|Mineral notes,Cardamom,Rosemary,Geranium|Patchouli,Sandalwood,Labdanum|3|
+Le Sel d'Issey|Issey Miyake|Ginger,Seaweed|Oakmoss,Laminaria|Cedarwood,Vetiver|3|
+For Him|Narciso Rodriguez|Violet leaf|Patchouli,Musk|Amber,Woody notes|4|
+Bleu Noir Parfum|Narciso Rodriguez|Cardamom|Tonka bean,Blue cypress|Cedarwood,Musk,Ebony wood|3|
+For Her Musc Noir|Narciso Rodriguez|Heliotrope|Musk,Plum|Leather,Cashmere wood|3|
+Musc Noir Rose|Narciso Rodriguez|Pink pepper,Bergamot|Tuberose,Damask rose|Vanilla,Musk|3|
+Narciso Poudrée|Narciso Rodriguez|White jasmine,Bulgarian rose|Musk|Vetiver,Cedarwood,Coumarin|4|
+Pure Musc|Narciso Rodriguez|White flowers|Musk|Cashmere wood|2|
+For Her EDP|Narciso Rodriguez|Rose,Peach|Musk,Amber|Sandalwood,Patchouli|3|
+All of Me|Narciso Rodriguez|Magnolia|Bourbon geranium,Rose|Musk,Sandalwood|3|
+Explorer Platinum|Montblanc|Violet leaf|Clary sage|Woody notes,Cedarwood|3|
+Explorer Extreme|Montblanc|Bergamot|Patchouli,Leather|Amber,Vetiver|4|
+Legend Night|Montblanc|Peppermint,Cardamom,Bergamot,Clary sage|Lavender,Violet,Cedarwood|Vetiver,Black vanilla,Patchouli,Musk|3|
+Legend Spirit|Montblanc|Pink pepper,Grapefruit,Bergamot|Lavender,Cardamom,Aquatic notes|White musk,Oakmoss,Cashmere wood|2|
+Legend EDP|Montblanc|Bergamot,Violet leaf|Magnolia,Jasmine|Leather,Oakmoss,Woody notes|3|
+Legend Red|Montblanc|Grapefruit,Blood orange|Cardamom,Juniper,Clary sage|Mahogany,Cedarwood,Tonka bean|3|
+Starwalker|Montblanc|Bamboo,Bergamot,Mandarin|Sandalwood,Cedarwood,White musk|Ginger,Nutmeg,Amber|3|
+Individuel|Montblanc|Lavender,Rosemary,Bergamot,Juniper|Violet,Jasmine,Orange blossom|Amber,Vanilla,Chocolate,Raspberry,Oakmoss|3|
+Signature|Montblanc|Clementine|Magnolia,Ylang-ylang|Vanilla,White musk,Benzoin|3|
+La Vie Est Belle L'Éclat|Lancôme|Bergamot,Mandarin|Orange blossom,Jasmine,Iris|Vanilla,Sandalwood|3|
+La Vie Est Belle Intensément|Lancôme|Raspberry,Bergamot|Iris,Tuberose|Vanilla,Patchouli|3|
+Trésor La Nuit|Lancôme|Pear,Tangerine,Bergamot|Black rose,Strawberry,Passion fruit|Vanilla,Praline,Caramel,Incense,Patchouli|3|
+Trésor Midnight Rose|Lancôme|Raspberry,Rose|Jasmine,Peony,Pink pepper|Vanilla,Musk,Cedarwood|3|
+Hypnôse|Lancôme|Passion flower|Jasmine,Gardenia|Vanilla,Vetiver|3|
+Miracle|Lancôme|Lychee,Freesia|Magnolia,Ginger,Pepper|Musk,Amber|3|
+Poême|Lancôme|Himalayan poppy,Peach,Plum|Mimosa,Datura,Rose,Tuberose|Vanilla,Amber,Orange blossom|3|
+Ô de Lancôme|Lancôme|Lemon,Petitgrain,Bergamot,Mandarin|Honeysuckle,Rosemary,Basil,Jasmine|Oakmoss,Sandalwood,Vetiver|3|
+Hypnôse Homme|Lancôme|Bergamot,Mandarin,Mint|Lavender,Cardamom|Amber,Musk,Patchouli|3|
+Oud Bouquet|Lancôme|Saffron|Rose|Oud,Praline,Vanilla|5|
+A*Men|Mugler|Lavender,Mint,Coriander,Bergamot|Tar,Honey,Caramel,Milk|Patchouli,Coffee,Vanilla,Tonka bean,Amber|4|
+Pure Havane|Mugler|Tobacco|Honey,Cocoa|Vanilla,Amber,Patchouli,Styrax|5|
+Alien Man|Mugler|Dill,Lemon,Mint|Leather,Osmanthus,Geranium|White amber,Cashmere wood|3|
+Alien Goddess|Mugler|Coconut,Bergamot|Jasmine|Vanilla,Cashmere wood|3|
+Alien Elixir|Mugler|Red fruits|Jasmine|Vanilla,Cashmere wood|3|
+Angel Nova|Mugler|Raspberry,Lychee|Rose|Akigalawood,Benzoin|3|
+Angel Elixir|Mugler|Pink pepper|Ylang-ylang,Orange blossom|Vanilla,Sandalwood|3|
+Angel Muse|Mugler|Grapefruit|Hazelnut cream|Vetiver|4|
+Womanity|Mugler|Fig,Fig leaf|Caviar|Fig wood|2|
+Cologne|Mugler|Bergamot,Petitgrain|Neroli,Orange blossom|White musk|2|
+Spicebomb|Viktor&Rolf|Pink pepper,Elemi,Bergamot,Grapefruit|Chilli,Cinnamon,Saffron|Tobacco,Leather,Vetiver|4|
+Spicebomb Infrared|Viktor&Rolf|Red berries,Habanero|Pink pepper,Cinnamon,Saffron|Tobacco,Benzoin|4|
+Spicebomb Night Vision|Viktor&Rolf|Cardamom,Granny smith apple,Mandarin|Clove,Nutmeg,Pepper|Tonka bean,Almond,Vanilla|4|
+Spicebomb Dark Leather|Viktor&Rolf|Black pepper|Nutmeg,Smoky notes|Leather,Vanilla|4|
+Flowerbomb|Viktor&Rolf|Tea,Bergamot,Osmanthus|Orchid,Jasmine,Rose,Freesia|Musk,Patchouli,Vanilla|3|
+Flowerbomb Nectar|Viktor&Rolf|Blackcurrant,Bergamot|Orange blossom,Osmanthus,Jasmine|Vanilla,Tonka bean,Benzoin,Gunpowder|3|
+Flowerbomb Ruby Orchid|Viktor&Rolf|Peach|Red vanilla orchid|Vanilla bean|4|
+Good Fortune|Viktor&Rolf|Fennel,Gentian|Jasmine|Bourbon vanilla|3|
+Bonbon|Viktor&Rolf|Mandarin,Peach,Orange|Caramel,Orange blossom,Jasmine|Amber,Sandalwood,Cedarwood|3|
+L'Homme Idéal EDP|Guerlain|Almond,Bergamot,Thyme|Incense,Leather,Rose|Vanilla,Tonka bean,Sandalwood|4|
+L'Homme Idéal Extrême|Guerlain|Almond,Pink pepper,Bergamot|Cinnamon,Plum,Heliotrope|Tobacco,Leather,Cedarwood|4|
+L'Homme Idéal Parfum|Guerlain|Cherry,Almond|Leather,Tonka bean|Vanilla,Woody notes|4|
+L'Homme Idéal Platine Privé|Guerlain|Almond,Neroli|Rose,Mint|Vetiver,Leather|4|
+L'Homme Idéal L'Intense|Guerlain|Almond,Red pepper,Cardamom|Damask rose,Tobacco|Vanilla,Leather,Patchouli|4|
+Habit Rouge|Guerlain|Lemon,Orange,Bergamot,Basil|Cinnamon,Carnation,Rose,Patchouli|Vanilla,Leather,Amber,Benzoin|3|
+Vetiver|Guerlain|Bergamot,Lemon,Neroli,Tobacco|Nutmeg,Pepper,Orris|Vetiver,Tonka bean,Leather,Oakmoss|3|
+Mitsouko|Guerlain|Bergamot,Citrus|Peach,Rose,Jasmine,Ylang-ylang|Oakmoss,Spices,Vetiver,Cinnamon|3|
+L'Heure Bleue|Guerlain|Anise,Bergamot,Neroli,Coriander|Carnation,Heliotrope,Violet,Orchid|Iris,Vanilla,Benzoin,Tonka bean|3|
+Jicky|Guerlain|Lavender,Lemon,Rosemary,Bergamot|Jasmine,Orris,Tonka bean|Vanilla,Leather,Spices,Civet|3|
+Samsara|Guerlain|Ylang-ylang,Peach,Bergamot|Jasmine,Iris,Violet|Sandalwood,Tonka bean,Vanilla,Amber|3|
+La Petite Robe Noire|Guerlain|Black cherry,Almond,Red berries|Rose,Licorice,Smoked tea|Vanilla,Tonka bean,Patchouli,Anise|4|
+Mon Guerlain|Guerlain|Lavender,Bergamot|Jasmine sambac,Iris,Rose|Vanilla,Coumarin,Sandalwood,Benzoin,Licorice|3|
+Shalimar Millésime Vanilla Planifolia|Guerlain|Bergamot|Iris,Jasmine|Vanilla,Tonka bean,Leather|3|
+Spiritueuse Double Vanille|Guerlain|Pink pepper,Bergamot|Rum,Cedarwood,Incense|Vanilla,Benzoin|4|
+Tobacco Honey|Guerlain|Clove,Anise|Tobacco,Honey|Vanilla,Tonka bean,Sesame,Oud|5|
+Cherry Oud|Guerlain|Cherry|Rose|Oud,Leather|4|
+Oud Nude|Guerlain|Raspberry,Almond|Rose|Oud,Sandalwood,Vanilla|4|
+Angélique Noire|Guerlain|Angelica,Pear,Pink pepper|Jasmine,Caraway|Vanilla,Cedarwood|3|
+Tonka Impériale|Guerlain|Rosemary,Bitter almond|White honey,Gingerbread,Tobacco|Tonka bean,Vanilla,Cedarwood,Incense|4|
+Cuir Béluga|Guerlain|Aldehydes,Mandarin|Everlasting flower,Suede|Vanilla,Heliotrope,Amber|3|
+Néroli Outrenoir|Guerlain|Bergamot,Petitgrain,Grapefruit|Neroli,Orange blossom,Tea|Smoky notes,Myrrh,Vanilla,Oakmoss|3|
+Bois d'Arménie|Guerlain|Pink pepper|Incense,Iris,Rose,Coriander|Benzoin,Guaiac wood,Patchouli,Balsams|4|
+Rose Barbare|Guerlain|Aldehydes|Ottoman rose|Honey,Fenugreek,Patchouli|3|
+Mandarine Basilic|Guerlain|Clementine,Orange,Basil|Green tea,Chamomile,Peony|Amber,Sandalwood|3|
+Pamplelune|Guerlain|Grapefruit,Bergamot,Petitgrain|Blackcurrant,Neroli|Patchouli,Vanilla|3|
+Héritage|Guerlain|Lavender,Bergamot,Lemon,Clary sage|Pepper,Coriander,Honeysuckle|Tonka bean,Vanilla,Patchouli,Cedarwood|3|
+Insolence|Guerlain|Violet,Raspberry,Red berries|Iris,Orange blossom|Tonka bean,Musk|3|
+Nahéma|Guerlain|Peach,Bergamot,Aldehydes|Rose,Hyacinth,Ylang-ylang|Passion fruit,Vanilla,Sandalwood,Benzoin|3|
+Santal Pao Rosa|Guerlain|Rose,Cardamom|Fig,Myrrh|Sandalwood,Oud|4|
+Épices Exquises|Guerlain|Cinnamon|Cardamom,Coffee|Sandalwood,Vanilla|4|
+Bois Mystérieux|Guerlain|Bergamot|Leather,Myrrh|Oud,Cedarwood,Patchouli|4|
+Rose Nacrée du Désert|Guerlain|Saffron|Persian rose,Turmeric|Oud,Benzoin,Patchouli,Incense|4|
+Colonia Essenza|Acqua di Parma|Orange,Lemon,Grapefruit,Bergamot,Neroli|Rosemary,Lily of the valley,Jasmine,Rose|Vetiver,Patchouli,Amber,Clove|3|
+Colonia Intensa|Acqua di Parma|Bergamot,Lemon,Cardamom,Ginger|Neroli,Artemisia,Myrtle|Leather,Patchouli,Guaiac wood,Cedarwood,Musk|3|
+Colonia Oud|Acqua di Parma|Bergamot,Orange|Oud,Amyris,Coriander|Leather,Sandalwood,Patchouli,Musk|3|
+Colonia Assoluta|Acqua di Parma|Citrus|Paprika,Cardamom,Pink pepper|Cedarwood,Vetiver,Patchouli,White musk|3|
+Colonia Pura|Acqua di Parma|Bergamot,Orange,Petitgrain|Coriander,Jasmine,Narcissus|White musk,Patchouli,Cedarwood|3|
+Fico di Amalfi|Acqua di Parma|Grapefruit,Bergamot,Lemon,Citron|Fig nectar,Pink pepper,Jasmine|Fig wood,Cedarwood,Benzoin|3|
+Arancia di Capri|Acqua di Parma|Orange,Mandarin,Lemon|Petitgrain,Cardamom|Caramel,Musk|2|
+Mirto di Panarea|Acqua di Parma|Myrtle,Basil,Lemon,Bergamot|Sea notes,Jasmine,Rose|Juniper,Cedarwood,Amber,Lentisk|3|
+Bergamotto di Calabria|Acqua di Parma|Bergamot,Citron|Ginger,Cedarwood,Red ginger|Vetiver,Benzoin,Musk|3|
+Mandorlo di Sicilia|Acqua di Parma|Star anise,Coffee,Bergamot,Orange|Almond,Peach,Ylang-ylang|Vanilla,Cedarwood,White musk|3|
+Oud & Spice|Acqua di Parma|Bergamot,Pink pepper|Cinnamon,Clove|Oud,Labdanum,Leather|4|
+Leather|Acqua di Parma|Orange,Lemon,Raspberry|Petitgrain,Rose,Thyme,Honeysuckle|Leather,Cedarwood,Guaiac wood|3|
+Vaniglia|Acqua di Parma|Mandarin|Jasmine|Vanilla,Cedarwood,Musk|3|
+Zafferano|Acqua di Parma|Saffron,Orange|Rose|Oud,Amber|4|
+Buongiorno|Acqua di Parma|Lemon,Mandarin,Basil,Mint|Lavender,Rosemary,Petitgrain|Cedarwood,Patchouli|2|
+English Pear & Freesia|Jo Malone|Pear,Melon|Freesia,Rose|Patchouli,Musk,Rhubarb,Amber|3|
+Lime Basil & Mandarin|Jo Malone|Lime,Mandarin,Bergamot|Basil,Lilac,Iris,Thyme|Patchouli,Vetiver|3|
+Peony & Blush Suede|Jo Malone|Red apple|Peony,Rose,Jasmine|Suede|3|
+Blackberry & Bay|Jo Malone|Blackberry,Grapefruit|Bay leaf,Floral notes|Cedarwood,Vetiver|3|
+Nectarine Blossom & Honey|Jo Malone|Blackcurrant,Petitgrain|Nectarine,Black locust|Peach,Plum,Vetiver|3|
+Pomegranate Noir|Jo Malone|Pomegranate,Raspberry,Plum,Pink pepper|Casablanca lily,Clove,Guaiac wood|Patchouli,Amber,Musk,Spices|3|
+Orange Blossom|Jo Malone|Clementine|Orange blossom,White lilac|Orris,Balsams,Vetiver|3|
+Red Roses|Jo Malone|Lemon,Mint,Violet leaf|Rose|Beeswax|3|
+Wild Bluebell|Jo Malone|Bluebell,Clove|Lily of the valley,Jasmine,Persimmon|White musk|3|
+Mimosa & Cardamom|Jo Malone|Cardamom|Mimosa,Damask rose,Heliotrope,Violet leaf|Tonka bean,Sandalwood,White musk|3|
+Basil & Neroli|Jo Malone|Basil|Neroli|White musk|2|
+Honeysuckle & Davana|Jo Malone|Davana|Honeysuckle,Rose|Moss,White musk|3|
+English Oak & Hazelnut|Jo Malone|Green hazelnut,Elemi|Cedarwood,Orange blossom,Iris|Oak,Vetiver,Amber,Leather|4|
+Bronze Wood & Leather|Jo Malone|Grapefruit,Juniper|Vetiver|Leather,Smoky notes|4|
+Dark Amber & Ginger Lily|Jo Malone|Ginger lily,Cardamom,Pink pepper|Orchid,Jasmine,Rose,Water lily|Black amber,Patchouli,Leather,Sandalwood|3|
+Tuberose Angelica|Jo Malone|Angelica|Tuberose|Amberwood|3|
+Vetiver & Golden Vanilla|Jo Malone|Cardamom|Vetiver|Vanilla|4|
+Jasmine Sambac & Marigold|Jo Malone|Marigold|Jasmine sambac,Ylang-ylang|Benzoin,Amber|3|
+Rose & Magnolia|Jo Malone|Blood orange|Rose,Magnolia|Musk|2|
+Scarlet Poppy|Jo Malone|Fig,Ambrette|Iris|Barley,Tonka bean|3|
+Cypress & Grapevine|Jo Malone|Grapevine,Bergamot|Cypress,Lavender|Oakmoss,Amber|3|
+Amber Labdanum|Jo Malone||Amber,Labdanum|Patchouli,Vanilla|4|
+Hinoki & Cedarwood|Jo Malone|Bergamot|Hinoki wood,Cedarwood|Musk,Moss|3|
+Beach Walk|Maison Margiela|Bergamot,Pink pepper,Lemon|Ylang-ylang,Coconut milk,Heliotrope|Musk,Benzoin,Cedarwood,Sandalwood|3|
+Lazy Sunday Morning|Maison Margiela|Aldehydes,Pear,Lily of the valley|Rose,Iris,Orange blossom|White musk,Patchouli,Ambrette|3|
+Coffee Break|Maison Margiela|Lavender,Coffee,Mint|Milk mousse,Sage|Vanilla,Tonka bean,Sandalwood|4|
+Whispers in the Library|Maison Margiela|Pepper|Benzoin,Cedarwood|Vanilla,Waxed wood|4|
+Autumn Vibes|Maison Margiela|Pink pepper,Cardamom,Coriander|Carrot seed,Nutmeg,Olibanum|Cedarwood,Styrax,Fir balsam,Moss|4|
+When the Rain Stops|Maison Margiela|Bergamot,Pink pepper,Aquatic notes|Rose,Jasmine,Pine|Patchouli,Moss,Vetiver|3|
+Sailing Day|Maison Margiela|Aldehydes,Coriander,Aquatic notes|Rose,Iris,Red seaweed|Ambergris,Mineral notes|3|
+Under the Lemon Trees|Maison Margiela|Lime,Petitgrain,Cardamom|Green tea,Mate,Coriander|White musk,Cedarwood|2|
+Bubble Bath|Maison Margiela|Soap,Bergamot,Pink pepper|Rose,Lavender,Jasmine|White musk,Coconut,Patchouli|3|
+On a Date|Maison Margiela|Bergamot,Pink pepper,Blackcurrant|Rose,Geranium,Grapes|Patchouli,Vetiver,Amber|3|
+Under the Stars|Maison Margiela|Black pepper|Cypriol,Rose|Oud,Patchouli,Musk|4|
+Afternoon Delight|Maison Margiela|Vanilla,Cream|Iris,Orange blossom|Sandalwood,Biscuit accord|3|
+Flower Market|Maison Margiela|Green leaves,Freesia|Rose,Tuberose,Jasmine|Peach,Oakmoss,Cedarwood|3|
+At the Barber's|Maison Margiela|Bergamot,Basil,Black pepper|Lavender,Rosemary,Geranium|Tonka bean,White musk,Leather|3|
+Matcha Meditation|Maison Margiela|Matcha,Mandarin,Bergamot|Jasmine,Orange blossom|White chocolate,Cedarwood,Benzoin,Moss|3|
+From the Garden|Maison Margiela|Green mandarin,Tomato leaf|Geranium,Patchouli|Vetiver|3|
+Irish Leather|Memo Paris|Juniper,Clary sage,Pink pepper|Mate,Tonka bean,Orris|Leather,Birch,Amber|4|
+Italian Leather|Memo Paris|Tomato leaf,Galbanum|Iris,Myrrh,Olibanum|Leather,Vanilla,Benzoin,Opoponax|4|
+French Leather|Memo Paris|Lime,Pink pepper,Juniper|Rose,Clary sage|Suede,Cedarwood,Vetiver,Musk|3|
+Russian Leather|Memo Paris|Mint,Basil,Rosemary,Lavender|Coriander,Nutmeg,Pine|Leather,Patchouli,Tonka bean,Cedarwood|3|
+Oriental Leather|Memo Paris|Lavender,Spearmint,Anise|Sage,Artemisia,Coriander|Leather,Patchouli,Styrax,Tonka bean|4|
+Winter Palace|Memo Paris|Bitter orange,Grapefruit,Pink pepper|Black tea,Mate|Benzoin,Vanilla,Balsams,Styrax|3|
+Lalibela|Memo Paris|Rose,Orchid,Coconut|Jasmine,Heliotrope,Tobacco|Incense,Labdanum,Vanilla,Patchouli|4|
+Inlé|Memo Paris|Bergamot,Mint,Artemisia|Osmanthus,Jasmine,Mate|Iris,Cedarwood,Musk|2|
+Sicilian Leather|Memo Paris|Bergamot,Cardamom,Lemon|Pine,Violet leaf|Leather,Vetiver|3|
+Tamarindo|Memo Paris|Pineapple,Tamarind,Bergamot|Jasmine,Cardamom|Vanilla,Tonka bean,Patchouli|3|
+Blue Talisman|Ex Nihilo|Bergamot,Mandarin,Pear,Ginger|Orange blossom,Georgywood|Ambrofix,Musk,Akigalawood|2|
+Lust in Paradise|Ex Nihilo|Pink pepper,Lychee|Peony|White musk,Cedarwood,Amber|3|
+The Hedonist|Ex Nihilo|Bergamot,Ginger|Orange blossom,Cedarwood|Vetiver,Musk,Patchouli|3|
+Santal Calling|Ex Nihilo|Cardamom,Pink pepper|Sandalwood,Orris|Vanilla,Musk|3|
+Enigma Pour Homme|Roja Parfums|Bergamot,Ginger,Neroli|Rose,Heliotrope,Jasmine,Cardamom|Cognac,Tobacco,Vanilla,Sandalwood,Amber|4|
+Elysium Parfum|Roja Parfums|Grapefruit,Lemon,Lime,Bergamot,Thyme|Vetiver,Juniper,Apple,Blackcurrant,Lily of the valley|Leather,Ambergris,Labdanum,Vanilla|3|
+Danger Pour Homme|Roja Parfums|Lavender,Bergamot,Tarragon,Lemon|Jasmine,Violet,Lily of the valley|Vanilla,Cumin,Clove,Vetiver,Leather|3|
+Vetiver Pour Homme|Roja Parfums|Bergamot,Lemon,Lime,Grapefruit|Jasmine,Rose,Celery|Vetiver,Oakmoss,Nutmeg,Pepper|3|
+Scandal Pour Homme|Roja Parfums|Bergamot,Lemon,Lavender,Basil|Rose,Geranium,Fig|Oakmoss,Patchouli,Rum,Cedarwood,Ambergris|3|
+Amber Aoud|Roja Parfums|Bergamot,Lime,Lemon|Rose,Jasmine,Ylang-ylang,Fig|Saffron,Oud,Ambergris,Birch,Patchouli|3|
+Burlington 1819|Roja Parfums|Grapefruit,Lime,Bergamot,Mint|Lavender,Orange blossom,Cumin,Pineapple|Whisky,Tobacco,Cashmeran,Moss|3|
+Oceania|Roja Parfums|Bergamot,Lemon,Mandarin|Lavender,Aquatic notes|Cashmeran,Ambergris|2|
+Apex|Roja Parfums|Bergamot,Lemon,Mandarin,Orange|Pineapple,Jasmine,Cistus|Leather,Tobacco,Oakmoss,Incense,Rum|3|
+Isola Blu|Roja Parfums|Bergamot,Lemon,Grapefruit|Neroli,Marine notes|Ambergris,Musk|2|
+Gris Charnel Extrait|BDK Parfums|Fig,Black tea,Cardamom|Iris,Bourbon vetiver|Sandalwood,Tonka bean|3|
+Pas Ce Soir|BDK Parfums|Black pepper,Ginger,Mandarin|Quince,Jasmine,Orange blossom|Amber,Patchouli,Cashmeran|3|
+Crème de Cuir|BDK Parfums|Bergamot,Aldehydes|Violet,Orange blossom|Leather,Musk,Milk|3|
+Tabac Rose|BDK Parfums|Plum,Pink pepper,Cinnamon|Damask rose,Cocoa|Tobacco,Patchouli,Leather|4|
+Velvet Tonka|BDK Parfums|Orange blossom,Cinnamon|Almond,Rose|Tonka bean,Tobacco,Vanilla|4|
+Vanille Leather|BDK Parfums|Pink pepper,Bergamot|Vanilla,Orange blossom|Leather,Patchouli|4|
+Ambre Safrano|BDK Parfums|Saffron,Lavender|Rose,Geranium|Amber,Suede,Vanilla|4|
+Orphéon|Diptyque|Juniper|Jasmine,Powdery notes|Cedarwood,Tonka bean|3|
+Do Son|Diptyque|Orange blossom,African orange flower|Tuberose,Jasmine|Musk,Benzoin|3|
+Eau Duelle|Diptyque|Pink pepper,Bergamot|Cardamom,Juniper,Saffron|Vanilla,Incense,Black tea,Cypriol|4|
+L'Ombre dans l'Eau|Diptyque|Blackcurrant leaf|Bulgarian rose|Musk,Ambergris|3|
+Eau Rose|Diptyque|Lychee,Bergamot,Blackcurrant|Damask rose,Rose centifolia,Geranium|Musk,Honey,Cedarwood|3|
+Eau des Sens|Diptyque|Orange blossom|Juniper,Bitter orange|Patchouli|3|
+Fleur de Peau|Diptyque|Pink pepper,Angelica,Aldehydes|Iris,Turkish rose|Musk,Ambrette,Suede,Ambergris|3|
+Eau Capitale|Diptyque|Pink pepper,Bergamot|Rose,Ylang-ylang|Patchouli,Incense|3|
+L'Eau Papier|Diptyque|Mimosa|White musk,Rice steam|Sesame,Blond woods|4|
+Tempo|Diptyque|Violet leaf,Pink pepper|Patchouli,Mate|Clary sage|3|
+Volutes|Diptyque|Dried fruits,Honey|Tobacco,Iris|Benzoin,Myrrh,Opoponax,Styrax|4|
+L'Eau|Diptyque|Cinnamon,Orange|Rose,Clove,Geranium|Sandalwood|3|
+Oyédo|Diptyque|Yuzu,Mandarin,Grapefruit|Thyme,Mint|Cedarwood|2|
+Au Hasard|Louis Vuitton|Cardamom|Pepper|Sandalwood,Ambrette|3|
+Sur la Route|Louis Vuitton|Citron,Bergamot|Nutmeg,Pink pepper|Cedarwood,Peru balsam|3|
+Attrape-Rêves|Louis Vuitton|Lychee,Bergamot,Ginger|Peony,Rose|Patchouli,Cocoa|3|
+Spell on You|Louis Vuitton|Iris|Jasmine,Rose|Musk|3|
+Rose des Vents|Louis Vuitton|Rose|Iris,Turkish rose|Cedarwood,Pepper|3|
+California Dream|Louis Vuitton|Mandarin,Pear|Ambrette|Benzoin,Vanilla|4|
+Pur Oud|Louis Vuitton|||Oud|5|
+On the Beach|Louis Vuitton|Yuzu,Neroli|Thyme,Rosemary,Pink pepper|Cypress,Sand notes|3|
+Sun Song|Louis Vuitton|Orange blossom,Citron||Musk|2|
+Cactus Garden|Louis Vuitton|Bergamot,Lemongrass|Mate|Musk|2|
+City of Stars|Louis Vuitton|Blood orange,Lemon,Red mandarin,Bergamot,Lime|Tiare flower|Sandalwood,Musk|2|
+Heures d'Absence|Louis Vuitton|Raspberry,Jasmine|May rose,Mimosa|Sandalwood,Musk|3|
+Contre Moi|Louis Vuitton|Vanilla|Orange blossom,Rose,Magnolia|Cocoa,Ambrette|3|
+Matière Noire|Louis Vuitton|Blackcurrant|Narcissus,Jasmine,Rose|Oud,Patchouli,Incense|4|
+Mille Feux|Louis Vuitton|Raspberry|Osmanthus,Iris|Leather|3|
+Turbulences|Louis Vuitton|Tuberose|Jasmine|Leather|3|
+Dans la Peau|Louis Vuitton|Apricot|Jasmine,Narcissus,Magnolia|Leather,Musk|3|
+Aoud Lemon Mint|Mancera|Lemon,Mint,Bergamot|Saffron,Rose,Patchouli|Oud,Amber,Sandalwood|4|
+Aoud Vanille|Mancera|Saffron,Oud|Nagarmotha,Guaiac wood|Vanilla,Musk,Sandalwood|4|
+Roses Vanille|Mancera|Lemon,Aquatic notes|Rose,Brown sugar|Vanilla,White musk,Cedarwood|3|
+Roses Greedy|Mancera|Peach,Coconut,Mandarin|Rose,Jasmine|Vanilla,Caramel,Musk|3|
+Amore Caffé|Mancera|Cardamom,Coffee|Rose,Jasmine|Vanilla,White musk,Amber|4|
+Hindu Kush|Mancera|Spices|Incense,Cannabis accord|Patchouli,Labdanum,Oud|4|
+Vanille Exclusive|Mancera|Bergamot,White flowers|Vanilla,Caramel|White musk,Woody notes|3|
+Tonka Cola|Mancera|Cola,Lemon,Cherry,Cinnamon|Tonka bean,Spices,Patchouli|Vanilla,White musk,Cedarwood|3|
+Sicily|Mancera|Lemon,Bergamot,Orange,Peach|Jasmine,Fruity notes|White musk,Cedarwood|2|
+Black Gold|Mancera|Lavender,Bergamot,Nutmeg|Leather,Violet,Jasmine|Oud,Patchouli,Vetiver,White musk|3|
+Holidays|Mancera|Bergamot,Pineapple,Coconut|Tiare flower,Ylang-ylang|Vanilla,White musk|3|
+Lemon Line|Mancera|Lemon,Bergamot|Tea,Lavender|White musk,Woody notes|2|
+Musky Garden|Mancera|Pear,Peach,Mandarin|Rose,Jasmine|White musk,Vanilla|3|
+Wild Leather|Mancera|Bergamot,Violet|Leather,Patchouli|Oud,Musk,Amber|4|
+French Riviera|Mancera|Bergamot,Lemon,Sea notes|Orange blossom,Jasmine|Musk,Cedarwood,Amber|3|
+Good Girl Gone Bad|Kilian|Jasmine,Osmanthus,May rose|Tuberose,Narcissus|Amber,Cedarwood|3|
+Apple Brandy on the Rocks|Kilian|Apple,Bergamot,Cardamom|Brandy,Rum,Pineapple|Vanilla,Cedarwood,Moss|3|
+Rolling in Love|Kilian|Almond milk,Ambrette|Iris,Freesia,Tuberose|Tonka bean,Vanilla,Musk|3|
+Roses on Ice|Kilian|Cucumber,Lime,Juniper|Rose|Sandalwood,Musk|3|
+Voulez-Vous Coucher Avec Moi|Kilian|Ylang-ylang,Gardenia|Tuberose,Rose|Vanilla,Sandalwood,Cedarwood|3|
+Back to Black|Kilian|Bergamot,Raspberry,Cardamom,Nutmeg|Honey,Tobacco,Gingerbread|Amber,Vanilla,Incense,Oud|4|
+Intoxicated|Kilian|Cardamom,Nutmeg,Cinnamon|Coffee|Caramel,Woody notes|4|
+Moonlight in Heaven|Kilian|Grapefruit,Pink pepper,Lemon|Coconut milk,Mango,Rice|Tonka bean,Vetiver|4|
+Vodka on the Rocks|Kilian|Cardamom,Coriander,Aldehydes|Rhubarb,Lily of the valley|Sandalwood,Oakmoss,Ambroxan|3|
+Old Fashioned|Kilian|Orange,Wheat|Bourbon whisky,Davana|Cedarwood,Tonka bean|3|
+Sunkissed Goddess|Kilian|Tiare flower,Coconut|Frangipani,Ylang-ylang|Vanilla|3|
+Bamboo Harmony|Kilian|Bergamot,Neroli,Bigarade|Mimosa,White tea|Oakmoss,Mate,Fig leaf|2|
+Blanche|Byredo|Aldehydes,Pink pepper,White rose|Violet,Neroli,Peony|Musk,Sandalwood,Woody notes|3|
+Bibliothèque|Byredo|Peach,Plum|Peony,Violet|Leather,Patchouli,Vanilla|3|
+Mixed Emotions|Byredo|Blackcurrant,Mate|Black tea,Violet leaf|Birch,Papyrus|3|
+Rose of No Man's Land|Byredo|Pink pepper,Turkish rose|Raspberry blossom,Turkish rose|Papyrus,Amber|3|
+Super Cedar|Byredo|Rose|Cedarwood|Vetiver,Musk|3|
+Slow Dance|Byredo|Labdanum,Opoponax|Geranium,Violet|Incense,Patchouli,Vanilla|4|
+Accord Oud|Byredo|Rum,Blackberry,Saffron|Leather,Clary sage|Patchouli,Musk|3|
+La Tulipe|Byredo|Rhubarb,Cyclamen,Freesia|Tulip|Vetiver,Blond woods|3|
+Pulp|Byredo|Bergamot,Blackcurrant,Cardamom|Fig,Red apple,Tiare flower|Cedarwood,Praline,Peach|3|
+De Los Santos|Byredo|Clary sage,Mirabelle plum|Iris,Incense|Palo santo,Ambroxan,Musk|3|
+Eyes Closed|Byredo|Cinnamon,Cardamom,Ginger|Orris,Carrot|Patchouli,Papyrus|3|
+Inflorescence|Byredo|Rose petal,Pink freesia|Lily of the valley,Magnolia|Jasmine|2|
+Vanille Antique|Byredo|Plum,Freesia|Cashmere wood,Oud|Vanilla,Labdanum,Musk|4|
+Animalique|Byredo|Violet leaf,Bergamot|Violet,Mimosa,Suede|Civet,Sandalwood|3|
+Night Veils Reine de Nuit|Byredo|Blackcurrant,Saffron|Rose,Incense|Patchouli,Ambrette|4|
+Bergamote 22|Le Labo|Bergamot,Petitgrain,Grapefruit|Orange blossom,Nutmeg|Amber,Musk,Vetiver,Cedarwood|3|
+Bois d'Encens 0|Le Labo|Pepper|Incense|Cedarwood|4|
+Lavande 31|Le Labo|Lavender,Bergamot|Neroli,Clary sage|Musk,Amber,Tonka bean|3|
+Patchouli 24|Le Labo|Patchouli|Birch,Smoky notes|Vanilla,Styrax|4|
+Vetiver 46|Le Labo|Bergamot,Black pepper,Clove|Vetiver,Olibanum|Labdanum,Guaiac wood,Cedarwood,Vanilla|4|
+Ylang 49|Le Labo|Ylang-ylang|Gardenia,Pua noa noa|Patchouli,Oakmoss,Vetiver,Sandalwood,Benzoin|4|
+Thé Matcha 26|Le Labo|Matcha|Fig,Orange|Vetiver,Cedarwood|3|
+Baie 19|Le Labo|Juniper|Violet leaf,Ozonic notes|Patchouli,Musk|3|
+Neroli 36|Le Labo|Mandarin,Neroli|Orange blossom,Jasmine,Rose|Musk,Vanilla,Tonka bean|3|
+Jasmin 17|Le Labo|Bitter orange|Jasmine,Orange blossom|Musk,Sandalwood,Amber,Vanilla|3|
+Fleur d'Oranger 27|Le Labo|Petitgrain,Bergamot,Lemon|Orange blossom|Musk|2|
+Tonka 25|Le Labo|Orange blossom|Cedarwood,Styrax|Tonka bean,Vanilla,Musk|4|
+Vanille 44|Le Labo|Bergamot,Mandarin|Incense,Gaiac wood|Vanilla,Musk|3|
+Lys 41|Le Labo|Jasmine,Tuberose|Lily|Vanilla,Musk,Woody notes|3|
+Gaiac 10|Le Labo|||Guaiac wood,Musk,Cedarwood,Olibanum|4|
+Musc 25|Le Labo|Aldehydes,Lily of the valley|Rose|Musk,Vetiver,Ambergris,Civet|3|
+Myrrhe 55|Le Labo|Myrrh|Jasmine|Oud,Patchouli,Ambergris,Musk|4|
+Cuir 28|Le Labo|||Leather,Vetiver,Vanilla,Musk|4|
+Coriandre 39|Le Labo|Coriander|Violet,Aldehydes|Musk|2|
+Eucalyptus 20|Le Labo|Eucalyptus|Incense,Cedarwood|Labdanum|4|
+Paragon|Initio|Bergamot,Black pepper,Lavender|Clary sage,Plum|Palo santo,Sandalwood,Oud|3|
+Blessed Baraka|Initio|Sandalwood|Amber,Osmanthus|Musk,Vanilla|3|
+Magnetic Blend 7|Initio|||Musk,Ambergris|3|
+Absolute Aphrodisiac|Initio|Vanilla|White flowers,Castoreum|Musk,Amber|4|
+High Frequency|Initio|Bergamot|Jasmine,Leather|Woody notes|3|
+Mystic Experience|Initio|Labdanum|Patchouli|Oud|5|
+Oud for Happiness|Initio|Bergamot,Ginger|Licorice,Oud|Vanilla,Musk|4|
+Psychedelic Love|Initio|Bergamot|Rose,Ylang-ylang,Heliotrope|Myrrh,Sandalwood|3|
+Narcotic Delight|Initio|Cherry,Cognac|Tuberose,Pepper|Tobacco,Vanilla|4|
+Alexandria III|Xerjoff|Lavender,Rosewood,Cinnamon|Rose,Lily of the valley,Cedarwood|Oud,Sandalwood,Vanilla,Amber|4|
+Erba Gold|Xerjoff|Orange,Lemon,Bergamot,Ginger|Melon,Pear,Cinnamon|Amber,White musk,Vanilla|3|
+Accento|Xerjoff|Pineapple,Hyacinth|Jasmine,Iris,Pink pepper|Vetiver,Vanilla,Amber,Musk|3|
+Torino21|Xerjoff|Lemon,Mint,Basil,Thyme|Lavender,Jasmine,Rose,Rosemary|Musk|2|
+40 Knots|Xerjoff|Citrus,Marine notes|Salt,Woody notes|Cedarwood,Musk,Amber|3|
+Nio|Xerjoff|Neroli,Bergamot|Pink pepper,Cardamom,Nutmeg|Vetiver,Cedarwood,Patchouli,Guaiac wood|4|
+Richwood|Xerjoff|Bergamot,Blackcurrant,Grapefruit|Rose|Sandalwood,Patchouli,Musk|3|
+Opera|Xerjoff|Orange,Fruity notes|Rose,Jasmine,Tuberose|Vanilla,Sandalwood,Amber|3|
+Pikovaya Dama|Xerjoff|Rose,Violet|Tuberose,Cinnamon,Patchouli|Vanilla,Labdanum,Musk,Tonka bean|4|
+Decas|Xerjoff|Rose,Pimento|Geranium,Oud|Musk,Amber|4|
+More Than Words|Xerjoff|Fruity notes|Oud,Floral notes|Amber,Labdanum,Olibanum|4|
+Golden Moka|Xerjoff|Coffee|Saffron,Rose|Musk,Ambergris,Vanilla|4|
+Uden|Xerjoff|Lemon,Lime,Bergamot|Rum,Coffee|Vanilla,Musk,Vetiver,Amber|3|
+Casamorati Lira|Xerjoff|Blood orange,Lavender,Bergamot|Cinnamon,Jasmine,Licorice|Caramel,Vanilla,Musk|3|
+Casamorati Mefisto|Xerjoff|Bergamot,Lemon,Grapefruit|Lavender,Iris,Rose|Musk,Cedarwood,Sandalwood,Amber|3|
+Casamorati Mefisto Gentiluomo|Xerjoff|Bergamot,Grapefruit,Lemon,Violet leaf|Lavender,Tobacco,Rose|Amber,Vanilla,Patchouli,Cedarwood|3|
+Casamorati 1888|Xerjoff|Hazelnut,Saffron,Bergamot|Coffee,Rose,Coriander|Sandalwood,Olibanum,Amber,Civet|4|
+Casamorati Bouquet Ideale|Xerjoff|Cinnamon,Cardamom|Tobacco,Rose|Vanilla,Sandalwood,Cedarwood|4|
+Casamorati Dama Bianca|Xerjoff|Melon,Blackberry,Lychee|Lily of the valley,Violet,Rice|Musk,Vanilla|3|
+Casamorati Italica|Xerjoff|Almond,Milk,Saffron|Toffee,Vanilla|Sandalwood,Musk|4|
+Casamorati La Tosca|Xerjoff|Bergamot,Raspberry|Rose,Violet,Jasmine|Vanilla,Musk|3|
+Hacivat X|Nishane|Pineapple,Bergamot,Grapefruit|Jasmine,Cedarwood,Patchouli|Oakmoss,Amberwood|3|
+Ani X|Nishane|Ginger,Bergamot,Pink pepper|Rose,Cardamom,Blackcurrant|Vanilla,Sandalwood,Benzoin,Musk|3|
+Fan Your Flames|Nishane|Rum,Coconut|Tobacco|Tonka bean,Cedarwood,Oakmoss|4|
+B-612|Nishane|Lavender,Geranium,Cypress|Patchouli,Cedarwood,Sandalwood|Oakmoss,Amber,Musk,Tonka bean|3|
+Karagoz|Nishane|Grapes,Blackberry|Apple,Birch|Patchouli,Musk,Oakmoss|3|
+Afrika Olifant|Nishane|Olibanum,Labdanum|Oud,Myrrh|Leather,Castoreum,Civet,Musk|4|
+Zenne|Nishane|Pistachio,Saffron|Rose|Amber,Musk|4|
+Pasión Choco|Nishane|Chocolate,Passion fruit|Orange blossom|Vanilla,Musk|3|
+Ambra Calabria|Nishane|Bergamot,Mandarin,Lavender|Iris,Violet|Amber,Tonka bean,Tobacco|3|
+Sultan Vetiver|Nishane|Bergamot,Neroli,Tarragon,Absinthe|Vetiver,Tonka bean|Leather,Patchouli,Amber|4|
+Tuberóza|Nishane||Tuberose,Ylang-ylang|Musk|2|
+Nanshe|Nishane|Cardamom,Bergamot|Rose,Violet,Cypress|Tonka bean,Musk|3|
+Florane|Nishane|Passion fruit,Mandarin|Neroli,Jasmine|Musk,Cedarwood|2|
+Suède et Safran|Nishane|Saffron,Coriander|Suede,Olibanum|Musk,Leather|4|
+Grand Soir Extrait|Maison Francis Kurkdjian|Lavender|Labdanum|Vanilla,Tonka bean,Amber|4|
+Aqua Universalis|Maison Francis Kurkdjian|Bergamot,Lemon|Lily of the valley,White flowers|Musk,Woody notes|2|
+Aqua Celestia|Maison Francis Kurkdjian|Lime,Mint,Blackcurrant|Mimosa|Musk|2|
+Aqua Vitae|Maison Francis Kurkdjian|Lemon,Mandarin,Bergamot|Hedione|Sandalwood,Tonka bean,Guaiac wood|3|
+Aqua Media|Maison Francis Kurkdjian|Verbena,Bergamot|Fennel,Green tea|Woody notes,Musk|2|
+Petit Matin|Maison Francis Kurkdjian|Lemon,Litsea cubeba,Lavender|Hawthorn,Orange blossom|Musk,Ambroxan|2|
+À la Rose|Maison Francis Kurkdjian|Bergamot,Pear,Lychee|Rose,Violet,Magnolia|Musk,Cedarwood|2|
+Masculin Pluriel|Maison Francis Kurkdjian|Lavender|Leather,Cedarwood|Patchouli,Vetiver|4|
+Féminin Pluriel|Maison Francis Kurkdjian|Iris,Violet|Rose,Jasmine,Lily of the valley|Vetiver,Patchouli|3|
+Amyris Femme|Maison Francis Kurkdjian|Lemon blossom,Orange|Iris,Amyris|Musk,Amber|3|
+Absolue Pour le Soir|Maison Francis Kurkdjian|Honey,Ylang-ylang,Cumin|Bulgarian rose,Orange blossom,Incense|Sandalwood,Benzoin,Atlas cedar|4|
+Oud Satin Mood Extrait|Maison Francis Kurkdjian|Violet|Rose|Vanilla,Benzoin,Oud,Amber|4|
+Oud Silk Mood|Maison Francis Kurkdjian|Bergamot|Bulgarian rose,Chamomile|Oud,Papyrus,Guaiac wood|4|
+Oud Velvet Mood|Maison Francis Kurkdjian|Cinnamon,Saffron|Oud|Copahu balm|4|
+724|Maison Francis Kurkdjian|Aldehydes,Bergamot|Jasmine,Sweet pea|Sandalwood,White musk|2|
+Kurky|Maison Francis Kurkdjian|Peach,Raspberry||Vanilla,Musk|3|
+Le Beau Parfum|Maison Francis Kurkdjian|Orange blossom|White flowers,Lily of the valley|Vanilla,Musk|3|
+Reflets d'Ambre|Maison Francis Kurkdjian|Saffron|Jasmine|Amber,Cedarwood|4|
+Layton Exclusif|Parfums de Marly|Bergamot,Apple,Almond|Rose,Geranium,Lily of the valley|Vanilla,Oud,Coffee,Sandalwood,Guaiac wood|4|
+Pegasus Exclusif|Parfums de Marly|Heliotrope,Bergamot,Pink pepper|Almond,Jasmine,Lavender|Vanilla,Oud,Guaiac wood,Sandalwood|4|
+Perseus|Parfums de Marly|Grapefruit,Bergamot,Blackcurrant|Green tea,Geranium|Vetiver,Cedarwood,Ambrox|3|
+Haltane|Parfums de Marly|Lavender,Bergamot,Clary sage|Oud,Saffron,Praline|Leather,Cedarwood|4|
+Castley|Parfums de Marly|Bergamot,Grapefruit,Pepper|Vetiver,Pineapple|Amber,Cedarwood|3|
+Galloway|Parfums de Marly|Citrus,Pepper|Iris,Orange blossom|Amber,White musk|3|
+Darley|Parfums de Marly|Bergamot,Grapefruit|Lavender,Cinnamon|Vanilla,Woody notes|3|
+Kalan|Parfums de Marly|Blood orange,Black pepper,Spices|Lavender,White orange blossom|Tonka bean,Amber,Moss,Sandalwood|3|
+Godolphin|Parfums de Marly|Saffron,Thyme,Cypress|Rose,Iris,Jasmine|Leather,Amber,Vanilla,Cedarwood|4|
+Nisean|Parfums de Marly|Pink pepper,Clove,Cypress|Rose,Myrrh|Tobacco,Vetiver,Amber|4|
+Ispazon|Parfums de Marly|Neroli,Bergamot|Cedarwood|Musk,Tonka bean|3|
+Delina Exclusif|Parfums de Marly|Lychee,Pear,Bergamot|Turkish rose,Incense|Oud,Vanilla,Amber,Vetiver|4|
+Delina La Rosée|Parfums de Marly|Pear,Lychee,Bergamot|Turkish rose,Peony|White musk,Vetiver|3|
+Cassili|Parfums de Marly|Red currant,Bulgarian rose|Mimosa,Frangipani|Vanilla,Tonka bean,Sandalwood|3|
+Meliora|Parfums de Marly|Raspberry,Blackcurrant|Lily of the valley,Ylang-ylang,Rose|Vanilla,Musk|3|
+Valaya|Parfums de Marly|White peach,Bergamot,Mandarin,Aldehydes|Orange blossom,Lily of the valley|Vanilla,Musk,Vetiver|3|
+Safanad|Parfums de Marly|Orange blossom,Pear|Iris,Jasmine,Ylang-ylang|Vanilla,Sandalwood,Amber|3|
+Athalia|Parfums de Marly|Orange blossom,Incense|Iris,Suede|Vanilla,Cashmere wood,Musk|3|
+Palatine|Parfums de Marly|Violet,Mandarin|Lavender,Rose|Patchouli,Sandalwood,Musk|3|
+Bracken Man|Amouage|Lemon,Lavender,Bergamot,Cypress|Cinnamon,Clove,Nutmeg,Geranium|Cedarwood,Sandalwood,Patchouli,Musk|3|
+Dia Man|Amouage|Cardamom,Bigarade,Labdanum|Orris,Peony,Plum blossom|Vetiver,Leather,Amber,Incense|4|
+Figment Man|Amouage|Lemon,Geranium,Pink pepper|Sandalwood,Vetiver|Guaiac wood,Labdanum,Earthy notes|4|
+Sunshine Man|Amouage|Lavender,Orange,Immortelle|Bergamot,Juniper,Clary sage|Tonka bean,Vanilla,Cedarwood|3|
+Fate Man|Amouage|Mandarin,Saffron,Absinthe,Ginger,Cumin|Immortelle,Rose,Olibanum,Lavender|Labdanum,Licorice,Cedarwood,Sandalwood,Tonka bean|3|
+Portrayal Man|Amouage|Violet leaf|Vetiver,Juniper|Tobacco,Leather|4|
+Imitation Man|Amouage|Nutmeg,Orris,Violet|Leather,Olibanum|Vetiver,Patchouli,Castoreum|4|
+Interlude Woman|Amouage|Bergamot,Grapefruit,Ginger,Marigold|Rose,Incense,Jasmine,Honey,Coffee|Vanilla,Oud,Benzoin,Amber,Leather|4|
+Jubilation 25|Amouage|Ylang-ylang,Rose,Tarragon,Lemon|Labdanum,Rose,Artemisia,Incense|Amber,Myrrh,Vetiver,Musk,Patchouli|4|
+Reflection Woman|Amouage|Water violet,Freesia|Magnolia,Jasmine,Ylang-ylang|Sandalwood,Cedarwood,Amber,Musk|3|
+Epic Woman|Amouage|Cumin,Cinnamon,Pink pepper|Damask rose,Geranium,Jasmine,Tea|Oud,Olibanum,Amber,Vanilla,Guaiac wood,Patchouli|4|
+Honour Woman|Amouage|Pepper,Rhubarb leaf,Coriander|Tuberose,Gardenia,Jasmine,Lily of the valley|Incense,Vetiver,Amber,Leather|3|
+Lyric Woman|Amouage|Cardamom,Cinnamon,Ginger,Bergamot|Rose,Geranium,Angelica,Jasmine|Oakmoss,Musk,Oud,Patchouli,Vanilla,Olibanum|3|
+Memoir Woman|Amouage|Mandarin,Cardamom,Absinthe,Pink pepper|White flowers,Jasmine,Rose,Clove|Incense,Fenugreek,Labdanum,Leather,Oakmoss|3|
+Journey Woman|Amouage|Apricot,Osmanthus,Jasmine tea,Nutmeg|Honeysuckle,Jasmine,Mimosa|Tobacco,Vanilla,Honey,Cypriol|4|
+Sunshine Woman|Amouage|Almond,Davana,Blackcurrant|Osmanthus,Jasmine,Vanilla,Magnolia|Cedarwood,Papyrus,Patchouli|3|
+Love Tuberose|Amouage||Tuberose,Gardenia,Jasmine|Chantilly cream,Sandalwood,Cedarwood|3|
+Blossom Love|Amouage|Cherry blossom,Rose|Ylang-ylang,Heliotrope,Almond|Vanilla,Tonka bean,Cashmere wood,Musk|3|
+Lilac Love|Amouage|Lilac,Gardenia,Rose|Orris,Jasmine,Heliotrope|Cocoa,Vanilla,Tonka bean,Patchouli|3|
+Rose Incense|Amouage|Elemi|Rose,Myrrh|Olibanum,Vanilla,Sandalwood|4|
+Opus VI|Amouage|Sichuan pepper,Incense,Bay leaf|Cypriol,Patchouli,Periploca|Amber,Labdanum,Sandalwood|4|
+Opus VII|Amouage|Galbanum,Pink pepper,Cardamom|Leather,Cypriol,Fenugreek|Oud,Ambergris,Olibanum,Musk|4|
+Opus X|Amouage|Rose|Geranium,Metallic notes,Leather|Ambergris,Oud|4|
+Opus XI|Amouage|Oud,Marjoram|Leather|Styrax,Woody notes|4|
+Crimson Rocks|Amouage|Pink pepper,Cinnamon|Rose,Honey|Cedarwood,Oak,Vetiver|4|
+Boundless|Amouage|Ginger,Cinnamon,Blood orange|Tobacco,Cardamom,Myrrh|Vanilla,Guaiac wood,Cypriol|4|
+Material|Amouage|Osmanthus|Vanilla,Labdanum|Oud,Benzoin,Tonka bean,Patchouli|4|
+Interlude Black Iris|Amouage|Bergamot,Violet leaf|Orris,Incense|Leather,Oud,Amber,Vanilla|4|
+Lafayette Street|Bond No. 9|Bergamot,Apple,Cardamom|Lavender,Cinnamon|Vanilla,Amber,Tonka bean,Vetiver|4|
+Greenwich Village|Bond No. 9|Lychee,Mandarin,Blackcurrant|Peony,Water lily|Vanilla,Praline,Musk|3|
+Bleecker Street|Bond No. 9|Cassis,Violet leaf,Thyme,Blueberry|Jasmine,Cinnamon,Cedarwood|Caramel,Vanilla,Patchouli,Oakmoss|3|
+New York Nights|Bond No. 9|Jasmine,Gardenia,Carnation|Sandalwood,Marine notes|Coffee,Caramel,Patchouli|4|
+Scent of Peace|Bond No. 9|Grapefruit,Blackcurrant|Lily of the valley|Musk,Cedarwood|2|
+Wall Street|Bond No. 9|Marine notes,Cucumber,Orange|Lavender,Vetiver|Musk,Ambergris|3|
+New Haarlem|Bond No. 9|Lavender,Bergamot,Green leaves|Coffee,Cedarwood|Tonka bean,Vanilla,Amber,Patchouli|4|
+No. 1 for Men|Clive Christian|Lime,Bergamot,Mandarin,Grapefruit|Lily of the valley,Jasmine,Rose,Heliotrope|Sandalwood,Cedarwood,Amber,Vanilla|3|
+X for Men|Clive Christian|Bergamot,Rhubarb,Pineapple,Cardamom|Jasmine,Orris,Cinnamon|Amber,Vetiver,Cedarwood,Oakmoss|3|
+1872 for Men|Clive Christian|Lime,Grapefruit,Pineapple,Petitgrain|Clary sage,Lavender,Jasmine|Cedarwood,Olibanum,Amber,Musk|3|
+Blonde Amber|Clive Christian|Pink pepper,Rum,Ginger|Tobacco,Ginger lily|Amber,Vanilla,Labdanum|4|
+Matsukita|Clive Christian|Bergamot,Pink pepper,Nutmeg|Black tea,Chinotto,Jasmine|Amber,Musk,Birch|3|
+Kirkè|Tiziana Terenzi|Passion fruit,Peach,Raspberry,Pear,Blackcurrant|Lily of the valley|Vanilla,Heliotrope,Sandalwood,Patchouli,Musk|3|
+Orion|Tiziana Terenzi|Pineapple,Blackcurrant,Bergamot,Apple|Jasmine,Birch,Patchouli|Amber,Vanilla,Musk,Oakmoss|3|
+Andromeda|Tiziana Terenzi|Bergamot,Raspberry|Damask rose,Jasmine|Vanilla,Oud,Amber|4|
+Ursa|Tiziana Terenzi|Oud,Incense|Smoky notes,Leather|Amber,Vanilla,Labdanum|5|
+Gold Rose Oudh|Tiziana Terenzi|Rose,Pink pepper|Rose,Geranium|Oud,Musk,Amber|4|
+Laudano Nero|Tiziana Terenzi|Rum,Cognac|Tobacco,Myrrh,Olibanum|Smoky notes,Amber,Labdanum|5|
+Carved Oud|Thameen|Bergamot,Mandarin,Clary sage|Thyme,Cedarwood|Oud,Amber,Tonka bean,Vanilla|4|
+Noorolain Taif|Thameen|Taif rose|Rose|Sandalwood,Musk,Amber|3|
+Peregrina|Thameen|Damask rose,Jasmine|Sandalwood|Musk,Amber|3|
+Riviere|Thameen|Bergamot,Lemon|Lily of the valley,Jasmine|Musk,Cedarwood|2|
+Blue Sapphire|Boadicea the Victorious|Bergamot,Cinnamon,Grapefruit,Mandarin|Rose,Jasmine,Orange blossom|Amber,Patchouli,Musk,Oud,Vanilla|3|
+Imperium|Electimuss|Cardamom,Lavender|Orris,Leather|Tobacco,Vetiver|4|
+Montabaco|Ormonde Jayne|Bergamot,Air accord,Clary sage,Cardamom|Tobacco leaf,Tea,Violet,Magnolia,Hedione|Suede,Sandalwood,Ambergris,Tonka bean|3|
+Ormonde Man|Ormonde Jayne|Juniper,Bergamot,Pink pepper,Cardamom|Black hemlock,Oud|Vetiver,Cedarwood,Sandalwood,Amber,Musk|3|
+Royal Elixir|Ormonde Jayne|Bergamot,Rum|Osmanthus,Rose|Amber,Vanilla,Oud|4|
+Ta'if|Ormonde Jayne|Pink pepper,Saffron,Dates|Taif rose,Freesia,Orange blossom,Jasmine|Amber,Broom|3|
+Oud Maracujá|Maison Crivelli|Passion fruit,Saffron|Turkish rose,Leather|Oud,Benzoin,Vanilla,Patchouli|4|
+Hibiscus Mahajád|Maison Crivelli|Cinnamon,Blackcurrant,Mint|Hibiscus tea,Rose|Vanilla,Leather,Amber|4|
+Bois Datchaï|Maison Crivelli|Black tea,Cinnamon|Blackberry,Blackcurrant|Smoky notes,Sandalwood,Patchouli|3|
+Papyrus Moléculaire|Maison Crivelli|Elemi,Coriander|Papyrus,Carrot,Tobacco|Musk,Sandalwood|3|
+Bois Impérial|Essential Parfums|Thai basil,Timut pepper|Akigalawood,Georgywood|Ambrofix,Haitian vetiver|3|
+Divine Vanille|Essential Parfums|Black pepper,Cinnamon|Clary sage,Osmanthus|Vanilla,Tonka bean,Cedarwood|3|
+The Musc|Essential Parfums|Ginger,Mandarin|Lavender|Musk,Sandalwood,Honey|3|
+Orange x Santal|Essential Parfums|Orange,Coriander|Basil,Cypress|Sandalwood,Vetiver|3|
+Nice Bergamote|Essential Parfums|Bergamot|Rose,Jasmine,Ylang-ylang|Tonka bean,Cedarwood|3|
+Patchouli Mania|Essential Parfums|Fig,Mandarin|Cardamom,Cocoa|Patchouli,Vanilla|4|
+Fig Infusion|Essential Parfums|Fig,Blackcurrant|Papyrus|Cedarwood,Tonka bean,Mate|3|
+Santal Austral|Matiere Premiere|Cardamom,Cypress|Sandalwood|Tonka bean,Musk|3|
+Radical Rose|Matiere Premiere|Pepper,Saffron|Rose centifolia|Patchouli,Labdanum|4|
+Crystal Saffron|Matiere Premiere|Saffron|Incense,Musk|Ambroxan,Cedarwood|4|
+Encens Suave|Matiere Premiere|Coffee|Incense,Labdanum|Vanilla,Benzoin|4|
+Falcon Leather|Matiere Premiere|Saffron|Leather,Birch|Incense,Oud,Labdanum|5|
+Vanilla Powder|Matiere Premiere|Coconut|White musk,Palo santo|Vanilla|4|
+French Flower|Matiere Premiere|Pear,Ginger|Tuberose,Green tea|Musk|2|
+Parisian Musc|Matiere Premiere|Fig leaf|Ambrette,Cedarwood|Musk|3|
+Portrait of a Lady|Frederic Malle|Rose,Clove,Raspberry,Blackcurrant,Cinnamon|Patchouli,Incense,Sandalwood|Musk,Amber,Benzoin|4|
+Musc Ravageur|Frederic Malle|Bergamot,Tangerine,Lavender|Cinnamon,Clove|Vanilla,Amber,Musk,Sandalwood,Tonka bean|3|
+Carnal Flower|Frederic Malle|Green notes,Eucalyptus,Bergamot|Tuberose,Jasmine,Ylang-ylang|Coconut,Musk|3|
+French Lover|Frederic Malle|Angelica,Pimento,Galbanum|Incense,Cedarwood,Iris|Vetiver,Patchouli,Oakmoss,Musk|3|
+Vetiver Extraordinaire|Frederic Malle|Bergamot,Bitter orange|Vetiver,Pink pepper,Clove|Sandalwood,Cedarwood,Oakmoss,Musk|3|
+Geranium Pour Monsieur|Frederic Malle|Mint,Anise,Geranium|Clove,Cinnamon|Sandalwood,Incense,Benzoin,Musk|3|
+Promise|Frederic Malle|Pink pepper,Clove,Apple|Turkish rose,Bulgarian rose|Patchouli,Labdanum,Cypriol,Amber|4|
+The Night|Frederic Malle||Turkish rose,Saffron|Oud,Amber|5|
+Rose & Cuir|Frederic Malle|Timut pepper,Blackcurrant|Geranium,Rose|Leather,Vetiver,Cedarwood|4|
+Une Fleur de Cassie|Frederic Malle|Bergamot,Clove|Cassie,Mimosa,Rose,Jasmine|Sandalwood,Vanilla,Musk|3|
+Music for a While|Frederic Malle|Bergamot,Mandarin|Lavender,Pineapple|Vanilla,Amber,Patchouli|3|
+Eau de Magnolia|Frederic Malle|Bergamot|Magnolia|Vetiver,Patchouli,Cedarwood,Moss|3|
+En Passant|Frederic Malle|Lilac|Cucumber,Wheat|Musk|2|
+Cologne Indélébile|Frederic Malle|Bergamot,Lemon|Orange blossom,Narcissus|Musk|2|
+Bohemian Lime|Goldfield & Banks|Finger lime,Coriander,Bergamot|Vetiver,Cedarwood|Patchouli,Sandalwood|3|
+Pacific Rock Moss|Goldfield & Banks|Lemon,Sage|Geranium,Pacific moss|Cedarwood|3|
+Silky Woods|Goldfield & Banks|Cinnamon,Saffron|Ylang-ylang,Tobacco|Oud,Vanilla,Sandalwood|4|
+Blue Cypress|Goldfield & Banks|Star anise|Blue cypress,Lavender|Patchouli,Clove|4|
+Wood Infusion|Goldfield & Banks|Orris,Violet|Oud|Sandalwood,Patchouli,Ambergris|4|
+Sunset Hour|Goldfield & Banks|Mandarin,Peach,Pink pepper|Raspberry,Jasmine|Sandalwood,Benzoin,Caramel|3|
+Not a Perfume|Juliette Has a Gun||Ambroxan||3|
+Vanilla Vibes|Juliette Has a Gun|Sea salt|Orchid,Magnolia|Vanilla,Benzoin,Tonka bean,Sandalwood|4|
+Lady Vengeance|Juliette Has a Gun|Bergamot|Bulgarian rose|Patchouli,Vanilla|4|
+Midnight Oud|Juliette Has a Gun|Saffron|Moroccan rose,Geranium|Oud,Patchouli,Amber,Musk|4|
+Lipstick Fever|Juliette Has a Gun|Raspberry|Iris,Violet|Patchouli,Vanilla,Cedarwood|3|
+Pear Inc.|Juliette Has a Gun|Pear||Ambroxan,Musk|3|
+Another Oud|Juliette Has a Gun|Bergamot,Raspberry|Oud|Ambroxan,Musk|3|
+Ambre Sultan|Serge Lutens|Coriander,Oregano,Bay leaf|Amber,Myrtle,Angelica|Benzoin,Vanilla,Sandalwood,Patchouli|4|
+Chergui|Serge Lutens|Tobacco,Honey|Hay,Iris,Rose|Amber,Incense,Sandalwood,Musk|4|
+La Fille de Berlin|Serge Lutens|Pink pepper|Rose,Geranium|Musk,Patchouli|3|
+Fille en Aiguilles|Serge Lutens|Pine needles|Fruity notes,Incense,Spices|Fir balsam,Vetiver|4|
+Santal Majuscule|Serge Lutens|Rose|Cocoa|Sandalwood|4|
+Un Bois Vanille|Serge Lutens|Coconut milk,Licorice|Vanilla,Beeswax|Sandalwood,Benzoin,Tonka bean|4|
+Five O'Clock Au Gingembre|Serge Lutens|Bergamot,Tea|Ginger,Honey|Patchouli,Cocoa,Pepper|4|
+Muscs Koublai Khan|Serge Lutens|Rose,Cumin|Musk,Civet,Castoreum|Labdanum,Ambrette,Patchouli|4|
+Borneo 1834|Serge Lutens||Patchouli,Camphor|Cocoa,Labdanum|4|
+Tubéreuse Criminelle|Serge Lutens|Camphor,Jasmine|Tuberose,Hyacinth|Vanilla,Musk,Styrax|3|
+Timbuktu|L'Artisan Parfumeur|Green mango,Pink pepper,Cardamom|Papyrus,Incense|Patchouli,Myrrh,Vetiver,Benzoin|4|
+Tea for Two|L'Artisan Parfumeur|Smoky tea,Bergamot,Star anise|Cinnamon,Ginger,Gingerbread|Honey,Vanilla,Tobacco|4|
+Passage d'Enfer|L'Artisan Parfumeur|White lily|Incense|Sandalwood,White musk|3|
+Dzing!|L'Artisan Parfumeur|Leather,Ginger|Tonka bean,Saffron|Musk,Caramel|4|
+Premier Figuier|L'Artisan Parfumeur|Fig leaf|Almond milk,Fig|Sandalwood,Coconut milk|4|
+Mûre et Musc|L'Artisan Parfumeur|Blackberry,Lemon,Orange|Red berries|Musk,Oakmoss|2|
+Bois Farine|L'Artisan Parfumeur|Fennel|Iris,Flour|Guaiac wood,Cedarwood,Sandalwood|3|
+Noir Exquis|L'Artisan Parfumeur|Orange,Chestnut|Coffee,Orange blossom,Maple syrup|Vanilla,Tonka bean,Sandalwood|4|
+Tyrannosaurus Rex|Zoologist|Pine,Black pepper,Bergamot,Nutmeg|Champaca,Osmanthus,Rose,Geranium|Smoky notes,Leather,Resins,Oud|4|
+Bee|Zoologist|Orange,Ginger syrup|Honey,Orange blossom,Mimosa,Heliotrope|Benzoin,Labdanum,Vanilla,Sandalwood|3|
+Squid|Zoologist|Pink pepper,Solar notes|Incense,Ink accord|Ambergris,Benzoin,Musk|3|
+Camel|Zoologist|Dried fruits,Olibanum,Rose|Dates,Amber,Incense,Myrrh|Oud,Vanilla,Sandalwood,Civet|4|
+Dear Polly|Vilhelm Parfumerie|Bergamot,Apple|Black tea|Oakmoss,Musk,Black amber|3|
+Mango Skin|Vilhelm Parfumerie|Mango,Black pepper|Frangipani,Ylang-ylang,Lotus|Vanilla,Patchouli,Blackberry|3|
+Poets of Berlin|Vilhelm Parfumerie|Blueberry,Lemon|Green tea,Orris,Bamboo|Vanilla,Vetiver,Sandalwood|3|
+Smoke Show|Vilhelm Parfumerie|Pepper|Tobacco,Suede|Vanilla|5|
+1740 Marquis de Sade|Histoires de Parfums|Bergamot,Davana|Patchouli,Coriander,Cardamom|Leather,Labdanum,Immortelle,Birch,Vanilla|4|
+Ambre 114|Histoires de Parfums|Thyme,Nutmeg|Rose,Geranium,Sandalwood,Cedarwood|Amber,Vanilla,Tonka bean,Benzoin,Musk|4|
+1899 Hemingway|Histoires de Parfums|Bergamot,Juniper,Pepper|Orange blossom,Cinnamon,Iris|Vanilla,Amber,Vetiver|3|
+Black Afgano|Nasomatto|Green notes,Cannabis accord|Tobacco,Coffee,Resins|Oud,Incense|4|
+Pardon|Nasomatto|Cinnamon,Magnolia|Chocolate,Tonka bean|Oud,Sandalwood|4|
+Baraonda|Nasomatto|Whisky,Rose|Musk|Ambroxan,Woody notes|3|
+Duro|Nasomatto||Spices,Woody notes|Leather,Oud|4|
+Silver Musk|Nasomatto||Musk||2|
+Megamare|Orto Parisi|Bergamot,Lemon|Seaweed,Calone|Ambroxan,Cedarwood,Musk|2|
+Terroni|Orto Parisi||Earthy notes,Smoky notes|Vetiver,Woody notes|4|
+Solo Loewe|Loewe|Lavender,Lemon,Guava|Pink pepper,Apple,Thyme|Cinnamon,Vanilla,Amber,Musk|3|
+Solo Cedro|Loewe|Mandarin|Cedarwood|Amber,Musk|3|
+Loewe 7|Loewe|Red apple,Pepper|Incense,Rose|Musk,Cedarwood|3|
+001 Man|Loewe|Cypress,Cardamom,Black pepper|Cedarwood,Violet,Carrot|Patchouli,Musk|3|
+001 Woman|Loewe|Mandarin,Bergamot,Pink pepper|Jasmine,Sandalwood,Vanilla|Amber,White musk|3|
+Pour Homme|Bottega Veneta|Pine,Bergamot,Juniper|Pimento,Fir balsam,Clary sage|Leather,Patchouli,Labdanum|3|
+Bottega Veneta|Bottega Veneta|Bergamot,Pink pepper|Jasmine|Patchouli,Leather,Oakmoss|3|
+Déclaration|Cartier|Bergamot,Bitter orange,Birch|Cardamom,Cumin,Ginger,Artemisia|Cedarwood,Vetiver,Oakmoss,Amber|3|
+Déclaration d'un Soir|Cartier|Black pepper,Cardamom,Caraway|Rose,Nutmeg|Guaiac wood,Sandalwood|4|
+Pasha|Cartier|Mint,Lavender,Mandarin|Coriander,Caraway,Rosewood|Sandalwood,Patchouli,Oakmoss,Labdanum|3|
+Pasha Édition Noire|Cartier|Citrus|Cedarwood,Amber|Sandalwood|3|
+L'Envol|Cartier|Honey|Guaiac wood,Iris|Patchouli,Musk|4|
+La Panthère|Cartier|Rhubarb,Strawberry,Apricot|Gardenia|Musk,Oakmoss|3|
+Baiser Volé|Cartier|Lily|Lily|Lily,Vanilla|3|
+Oud & Rose|Cartier|||Oud,Rose|4|
+Santos de Cartier|Cartier|Lavender,Basil,Juniper,Neroli|Nutmeg,Geranium,Pimento|Sandalwood,Vetiver,Vanilla,Cocoa|3|
+Roadster|Cartier|Mint,Bergamot|Labdanum,Patchouli|Vetiver,Vanilla,Cashmere wood|4|
+Ambre Impérial|Van Cleef & Arpels|Bergamot,Pink pepper|Amber,Benzoin|Vanilla,Tonka bean|4|
+Moonlight Patchouli|Van Cleef & Arpels|Bulgarian rose|Iris,Cocoa|Patchouli,Suede|4|
+Santal Blanc|Van Cleef & Arpels|Fig,Violet|Sandalwood|Tonka bean,Musk|3|
+Oud Blanc|Van Cleef & Arpels|Rose|Oud|White musk,Woody notes|4|
+Orchidée Vanille|Van Cleef & Arpels|Bitter almond,Lychee,Mandarin|Violet,Rose|Vanilla,Tonka bean,Dark chocolate,Musk|3|
+Bois d'Iris|Van Cleef & Arpels|Iris|Vetiver,Myrrh|Vanilla,Ambergris,Labdanum|4|
+Precious Oud|Van Cleef & Arpels|Pink pepper,Jasmine|Tuberose|Oud,Patchouli,Sandalwood|4|
+Tsar|Van Cleef & Arpels|Lavender,Artemisia,Bergamot,Thyme|Pine,Juniper,Geranium,Clove|Oakmoss,Leather,Vetiver,Patchouli|3|
+Pour Homme|Van Cleef & Arpels|Juniper,Artemisia,Thyme,Lemon|Rose,Orris,Carnation,Jasmine|Leather,Oakmoss,Patchouli,Castoreum|3|
+First|Van Cleef & Arpels|Aldehydes,Mandarin,Blackcurrant,Peach|Rose,Jasmine,Narcissus,Lily of the valley|Amber,Honey,Oakmoss,Sandalwood|3|
+Midnight in Paris|Van Cleef & Arpels|Rosemary,Lemon|Black tea,Styrax,Lily of the valley|Benzoin,Tonka bean,Incense,Almond,Leather|4|
+Chloé|Chloé|Peony,Lychee,Freesia|Rose,Lily of the valley,Magnolia|Cedarwood,Amber|3|
+Nomade|Chloé|Mirabelle plum,Bergamot|Freesia,Peach,Rose|Oakmoss,Sandalwood,Amberwood|3|
+Love Story|Chloé|Neroli,Grapefruit,Bergamot|Orange blossom,Jasmine|Cedarwood,Musk|2|
+Love|Chloé|Bitter orange,Pink pepper|Orange blossom,Iris,Lilac,Heliotrope|Powdery notes,Musk|2|
+Daisy|Marc Jacobs|Strawberry,Violet leaf,Blood grapefruit|Violet,Gardenia,Jasmine|Musk,Vanilla,White woods|3|
+Daisy Eau So Fresh|Marc Jacobs|Raspberry,Grapefruit,Pear|Jasmine,Rose,Violet,Lychee|Musk,Cedarwood,Plum|2|
+Daisy Love|Marc Jacobs|Cloudberry|Daisy petals|Cashmere musk,Driftwood|3|
+Perfect|Marc Jacobs|Rhubarb,Daffodil|Almond milk|Cashmeran,Cedarwood|3|
+Decadence|Marc Jacobs|Plum,Iris,Saffron|Bulgarian rose,Jasmine,Orris|Amber,Vetiver,Papyrus|3|
+Bang|Marc Jacobs|Black pepper,Pink pepper|Woody notes|Elemi,Benzoin,Vetiver,Patchouli|4|
+Cloud|Ariana Grande|Lavender,Pear,Bergamot|Whipped cream,Praline,Coconut,Vanilla orchid|Musk,Woody notes|3|
+Ari|Ariana Grande|Grapefruit,Pear,Raspberry|Lily of the valley,Rose,Orchid|Marshmallow,Musk,Woody notes|3|
+Thank U, Next|Ariana Grande|White pear,Raspberry|Coconut,Pink rose|Macaroon sugar,Velvet musk|3|
+R.E.M.|Ariana Grande|Fig,Salted caramel,Quince|Pear blossom,Lavender,Marshmallow|Tonka bean,Sandalwood,White musk|3|
+Sweet Like Candy|Ariana Grande|Blackberry,Pear,Bergamot|Whipped cream,Honeysuckle,Jasmine|Marshmallow,Vanilla,Cashmere wood|3|
+Cheirosa 62|Sol de Janeiro|Pistachio,Almond|Heliotrope,Jasmine petals|Vanilla,Salted caramel,Sandalwood|4|
+Cheirosa 68|Sol de Janeiro|Dragonfruit,Lychee|Jasmine,Ocean air|Sun musk,Vanilla|3|
+Cheirosa 71|Sol de Janeiro|Macadamia nut,White chocolate|Vanilla|Toasted sugar,Sea salt,Tonka bean|4|
+Re-charge Black Pepper|Molton Brown|Lemon,Ginger,Coriander|Black pepper,Basil,Nutmeg|Vetiver,Oakmoss,Ambergris|3|
+Tobacco Absolute|Molton Brown|Grapefruit,Elderflower,Bergamot|Tobacco,Nutmeg,Clove|Cedarwood,Vetiver,Patchouli|4|
+Russian Leather|Molton Brown|Pine,Eucalyptus|Black pepper,Cade|Leather,Tobacco,Birch|4|
+Oudh Accord & Gold|Molton Brown|Cinnamon leaf,Nutmeg,Bergamot|Black tea,Elemi,Myrrh|Oud,Vetiver,Honey|4|
+Coastal Cypress & Sea Fennel|Molton Brown|Cardamom,Cypress|Sea fennel,Jasmine|Musk,Cedarwood|3|
+Delicious Rhubarb & Rose|Molton Brown|Mandarin,Rhubarb,Lemon|Rose,Osmanthus|Vanilla,Musk|3|
+Orange & Bergamot|Molton Brown|Orange,Bergamot,Mandarin|Neroli,Cardamom,Galbanum|Musk,Cedarwood,Amber|3|
+Flora Luminare|Molton Brown|Magnolia,Bergamot|Rose,Tiare flower|Vetiver,Sandalwood|3|
+No. 89|Floris|Lavender,Orange,Bergamot,Petitgrain,Neroli|Geranium,Rose,Ylang-ylang,Nutmeg|Sandalwood,Cedarwood,Vetiver,Musk,Oakmoss|3|
+Honey Oud|Floris|Bergamot,Honey|Rose,Patchouli,Oud|Vanilla,Labdanum,Musk|4|
+Leather Oud|Floris|Bergamot,Cinnamon|Oud,Geranium,Leather|Patchouli,Amber,Sandalwood|4|
+Santal|Floris|Bergamot,Lemon,Cardamom,Lavender|Clove,Nutmeg,Black pepper|Sandalwood,Vetiver,Amber,Musk,Vanilla|3|
+Elite|Floris|Bergamot,Lime,Juniper,Grapefruit|Lavender,Fir,Bay leaf|Leather,Cedarwood,Vetiver,Musk|3|
+Limes|Floris|Lime,Lemon,Petitgrain|Lime blossom,Neroli,Lily of the valley|Musk|2|
+Tea Tonique|Miller Harris|Bergamot,Lemon,Petitgrain|Tea,Nutmeg,Birch|Mate,Musk|2|
+Feuilles de Tabac|Miller Harris|Green pine,Allspice|Cascarilla,Tobacco leaf|Tonka bean,Patchouli|4|
+Rose Silence|Miller Harris|Mandarin,Blackcurrant|Rose|Patchouli,Musk|3|
+La Fumée|Miller Harris|Cardamom,Coriander|Incense,Elemi,Labdanum|Birch tar,Oud,Sandalwood|4|
+Scherzo|Miller Harris|Tangerine|Pittosporum,Narcissus,Dark rose|Oud,Patchouli,Vanilla|4|
+Hwyl|Aesop|Cypress,Thyme|Incense|Vetiver,Cedarwood|4|
+Tacit|Aesop|Yuzu|Basil|Vetiver,Clove|3|
+Marrakech Intense|Aesop|Clove,Cardamom|Rose,Jasmine,Neroli|Sandalwood|3|
+Rōzu|Aesop|Bergamot,Shiso,Pink pepper|Rose,Jasmine|Guaiac wood,Sandalwood,Patchouli,Vetiver|3|
+Eidesis|Aesop|Petitgrain,Black pepper|Frankincense,Cumin|Sandalwood,Vetiver|4|
+Molecule 01|Escentric Molecules||Iso E Super||3|
+Molecule 02|Escentric Molecules||Ambroxan||3|
+Escentric 01|Escentric Molecules|Pink pepper,Lime|Iris,Jasmine|Iso E Super,Mastic,Incense|3|
+Molecule 01 + Mandarin|Escentric Molecules|Mandarin||Iso E Super|3|
+Molecule 01 + Iris|Escentric Molecules|Iris||Iso E Super|3|
+I Don't Know What|D.S. & Durga|Bergamot|Iso E Super|Vetiver,Ambrox,Firewood|3|
+Bowmakers|D.S. & Durga|Aged spruce|Mahogany,Walnut|Rosin,Amber|4|
+Burning Barbershop|D.S. & Durga|Spearmint,Lime,Spruce|Lavender,Smoky notes|Vanilla,Hay|3|
+Debaser|D.S. & Durga|Bergamot,Green leaf,Pear|Fig,Coconut milk,Iris|Tonka bean,Cedarwood,Moss|3|
+Vibrato|Sospiro|Ginger,Bergamot,Grapefruit|Peony,Jasmine|Musk,Vetiver,Cedarwood|3|
+Toy Boy|Moschino|Pear,Pink pepper,Nutmeg,Elemi|Magnolia,Rose,Clove|Cashmeran,Vetiver,Sandalwood|3|
+Toy 2|Moschino|Mandarin,Apple,Magnolia|Jasmine,Peony,White currant|Sandalwood,Amber,Musk|3|
+Uomo|Moschino|Kumquat,Rosewood,Coriander|Cardamom,Cinnamon,Clary sage|Musk,Cedarwood,Amber|3|
+L.12.12 Blanc|Lacoste|Grapefruit,Rosemary,Cardamom|Ylang-ylang,Tuberose|Suede,Cedarwood|3|
+Essential|Lacoste|Tomato leaf,Bergamot,Blackcurrant|Black pepper,Rose|Sandalwood,Patchouli|3|
+Red|Lacoste|Green apple|Cedarwood,Pine|Patchouli,Vetiver|4|
+L'Homme|Lacoste|Mandarin,Quince,Rhubarb|Jasmine,Black pepper,Almond|Vanilla,Musk,Amber,Cedarwood|3|
+Voyage|Nautica|Apple,Green leaf|Water lotus,Mimosa|Cedarwood,Musk,Amber,Moss|3|
+For Men Intense|Bentley|Black pepper,Bay leaf,Bergamot|Rum,Olibanum,Clary sage,Cinnamon|Leather,Cedarwood,Patchouli,Benzoin,Labdanum|4|
+Classic Black|Jaguar|Green apple,Mandarin,Bitter orange|Water lily,Geranium,Cardamom,Nutmeg|Sandalwood,White musk,Tonka bean,Vetiver|3|
+Club Black|Mercedes-Benz|Bergamot,Jasmine|Incense|Vanilla,Benzoin,Amberwood|4|
+Mercedes-Benz for Men|Mercedes-Benz|Bergamot,Mandarin,Pear|Galbanum,Violet leaf,Geranium,Black pepper|Cedarwood,Vetiver,Patchouli|3|
+Flower by Kenzo|Kenzo|Mandarin,Hawthorn,Blackcurrant|Parma violet,Bulgarian rose,Jasmine|Vanilla,Musk,Incense,Opoponax|3|
+Kenzo Homme|Kenzo|Marine notes,Lemon,Bergamot|Nutmeg,Clove,Anise,Sage|Sandalwood,Vetiver,Musk,Patchouli|3|
+L'Eau Kenzo Pour Homme|Kenzo|Yuzu,Mint,Lemon|Green pepper,Lotus|White musk,Patchouli|3|
+Jungle L'Éléphant|Kenzo|Mandarin,Cumin,Clove,Cardamom|Ylang-ylang,Mango,Licorice,Gardenia|Vanilla,Amber,Patchouli,Cashmere wood|3|
+Polo Blue|Ralph Lauren|Melon,Cucumber,Mandarin|Basil,Sage,Geranium|Suede,Musk,Amber,Patchouli|3|
+Polo Black|Ralph Lauren|Mango,Mandarin,Lemon|Sage,Artemisia|Patchouli,Tonka bean,Sandalwood|3|
+Polo Red|Ralph Lauren|Grapefruit,Cranberry,Lemon|Saffron,Sage|Coffee,Amber,Redwood|3|
+Polo Green|Ralph Lauren|Juniper,Artemisia,Basil,Caraway|Pine,Leather,Carnation,Geranium|Tobacco,Oakmoss,Patchouli,Vetiver|4|
+Ralph's Club|Ralph Lauren|Lavender,Apple|Clary sage,Orange blossom|Vetiver,Patchouli,Vanilla|3|
+Romance|Ralph Lauren|Marigold,Ginger,Lemon,Freesia|Rose,Violet,Lotus,Lily|Musk,Oakmoss,Patchouli|3|
+For Men|Coach|Pear,Bergamot,Kumquat|Cardamom,Coriander,Geranium|Vetiver,Suede,Ambergris|3|
+Platinum|Coach|Black pepper,Juniper,Pineapple|Clary sage,Geranium|Leather,Vanilla,Sandalwood,Patchouli|3|
+Coach|Coach|Raspberry,Pink pepper,Pear|Turkish rose,Gardenia,Cyclamen|Suede,Sandalwood,Musk|3|
+Floral|Coach|Pineapple,Pink pepper,Citrus|Rose tea,Jasmine,Gardenia|Musk,Patchouli|3|
+Beautiful|Estée Lauder|Rose,Mandarin,Lily,Tuberose|Orange blossom,Lily of the valley,Jasmine|Sandalwood,Vetiver,Amber|3|
+Youth-Dew|Estée Lauder|Aldehydes,Orange,Peach|Clove,Cinnamon,Rose,Jasmine|Amber,Patchouli,Incense,Oakmoss,Vanilla|4|
+Pleasures|Estée Lauder|Violet leaf,Green notes,Freesia|Lily,Peony,Jasmine,Rose|Sandalwood,Patchouli,Musk|3|
+Bronze Goddess|Estée Lauder|Bergamot,Mandarin,Orange|Tiare flower,Coconut,Magnolia,Jasmine|Amber,Sandalwood,Vanilla,Vetiver|3|
+Happy|Clinique|Grapefruit,Mandarin,Bergamot,Apple|Orchid,Lily of the valley,Freesia,Rose|Lily,Musk,Amber,Mimosa|2|
+Happy for Men|Clinique|Mandarin,Lemon,Green notes|Freesia,Lily of the valley,Jasmine|Musk,Cedarwood,Cypress,Guaiac wood|3|
+Aromatics Elixir|Clinique|Chamomile,Clary sage,Bergamot,Verbena|Rose,Jasmine,Ylang-ylang,Carnation|Oakmoss,Patchouli,Vetiver,Civet,Sandalwood|3|
+This Is Him|Zadig & Voltaire|Grapefruit|Incense,Vanilla|Sandalwood|4|
+This Is Her|Zadig & Voltaire|Pink pepper,Jasmine|Whipped cream,Chestnut|Sandalwood,Vanilla,Cashmere wood|4|
+Desire Red|Dunhill|Bergamot,Apple,Neroli|Rose,Teak,Patchouli|Vanilla,Musk,Labdanum|3|
+Icon Absolute|Dunhill|Bergamot,Black pepper,Saffron|Rose,Jasmine,Tobacco|Oud,Leather,Agarwood|4|
+Jaïpur Homme|Boucheron|Heliotrope,Lemon,Cardamom,Bergamot|Cinnamon,Nutmeg,Rose,Carnation|Vanilla,Amber,Benzoin,Patchouli,Cedarwood|3|
+Quatre|Boucheron|Blackcurrant,Citrus|Rose,Jasmine,Peach,Strawberry|Caramel,Cashmere wood,Musk|3|
+Anaïs Anaïs|Cacharel|Orange blossom,Hyacinth,Galbanum|White lily,Lily of the valley,Rose,Jasmine|Sandalwood,Leather,Incense,Amber|3|
+Amor Amor|Cacharel|Blackcurrant,Mandarin,Grapefruit|Apricot,Rose,Jasmine,Lily|Vanilla,Amber,Musk,Tonka bean|3|
+Noa|Cacharel|Freesia,White peony,Peach|Lily of the valley,Jasmine|White musk,Coffee,Tonka bean,Incense|3|
+Mandarin Carnival|The Merchant of Venice|Mandarin,Orange|Neroli,Black tea|Musk,Amber|2|
+Taj Sunset|Escada|Mango,Blood orange,Alphonso mango|Nectarine,Coconut,Raspberry|Sandalwood,Musk|3|
+Mediterranean Honeysuckle|Aerin|Grapefruit,Bergamot,Mandarin|Honeysuckle,Jasmine,Gardenia|Lily of the valley,Musk|2|
+Red Temptation|Zara|Saffron,Bitter orange,Coriander|Jasmine,Praline|Amberwood,Moss|3|
+Uomo|Trussardi|Lemon,Galbanum,Geranium|Clary sage,Violet leaf|Leather,Patchouli|3|
+Uomo|Salvatore Ferragamo|Black pepper,Cardamom,Bergamot|Tiramisu,Orange blossom,Violet|Tonka bean,Cashmere wood,Sandalwood|3|
+Signorina|Salvatore Ferragamo|Red currant,Pink pepper|Jasmine,Peony,Rose|Panna cotta,Musk,Patchouli|3|
+Le Parfum|Elie Saab|Orange blossom|Jasmine,Gardenia|Rose honey,Patchouli,Cedarwood|3|
+Asad Bourbon|Lattafa|Lavender,Mirabelle plum,Pink pepper|Cocoa,Davana|Vanilla,Bourbon,Amber,Vetiver|4|
+Yara Candy|Lattafa|Green mandarin,Blackcurrant|Strawberry,Gardenia|Vanilla,Musk,Amber,Sandalwood|3|
+Khamrah Dukhan|Lattafa|Pimento,Mandarin,Spices|Incense,Labdanum,Orange blossom,Patchouli|Tobacco,Benzoin,Amber,Praline,Tonka bean|4|
+His Confession|Lattafa|Cinnamon,Lavender,Mandarin|Iris,Benzoin,Mystikal|Vanilla,Tonka bean,Amber,Cedarwood,Incense|4|
+Her Confession|Lattafa|Cinnamon,Mystikal|Tuberose,Jasmine,Incense|Vanilla,Tonka bean,Musk|3|
+Fakhar Rose|Lattafa|Aldehydes,Fruity notes|Tuberose,Jasmine,Rose,Ylang-ylang|Vanilla,White musk,Sandalwood,Ambroxan|3|
+Fakhar Gold|Lattafa|Grapefruit,Salt,Saffron|Tuberose|Amber,Leather|3|
+Oud Mood|Lattafa|Saffron,Rose|Oud,Caramel|Amber,Musk|4|
+Opulent Oud|Lattafa|Saffron|Oud,Rose|Amber,Vanilla|4|
+Opulent Musk|Lattafa|Pear,Bergamot|Rose,Jasmine|White musk,Vanilla|3|
+Sheikh Al Shuyukh Luxe Edition|Lattafa|Pineapple,Bergamot|Rose,Birch|Musk,Vanilla,Oakmoss|3|
+Ameerati|Lattafa|Pear,Bergamot|Peony,Vanilla|Musk,Sandalwood|3|
+Haya|Lattafa|Strawberry,Champagne|Gardenia,Orange blossom|Vanilla,Musk|3|
+Ana Abiyedh|Lattafa|Bergamot,Pear|Rose,Amber|White musk,Sandalwood|3|
+Ana Abiyedh Poudrée|Lattafa|Pear,Orange|Powdery notes,Rose|White musk|2|
+Qimmah for Men|Lattafa|Bergamot,Sichuan pepper|Lavender|Ambroxan,Patchouli|3|
+Kismet Angel|Maison Alhambra|Cognac|Cinnamon,Tonka bean,Oak|Praline,Vanilla,Sandalwood|4|
+Lovely Chèrie|Maison Alhambra|Black cherry,Bitter almond,Liqueur|Griotte syrup,Rose,Jasmine|Tonka bean,Vanilla,Sandalwood,Cedarwood|4|
+Tobacco Touch|Maison Alhambra|Tobacco,Spices|Vanilla,Cocoa,Tonka bean|Dried fruits,Woody notes|4|
+Toscano Leather|Maison Alhambra|Raspberry,Saffron,Thyme|Olibanum,Jasmine|Leather,Suede,Amberwood|4|
+Woody Oud|Maison Alhambra|Cardamom,Rosewood|Oud,Sandalwood|Vetiver,Tonka bean,Amber|4|
+Jean Lowe Immortel|Maison Alhambra|Ginger,Bergamot|Amber,Neroli|Musk,Woody notes|3|
+Jean Lowe Ombre|Maison Alhambra|Raspberry|Incense,Benzoin|Oud|4|
+Jorge Di Profumo|Maison Alhambra|Bergamot,Marine notes|Rosemary,Sage,Geranium|Incense,Patchouli|3|
+Glacier Bold|Maison Alhambra|Mint,Bergamot|Vanilla,Lavender|Tonka bean,Musk|3|
+Delilah|Maison Alhambra|Lychee,Rhubarb,Bergamot|Turkish rose,Peony|Vanilla,Musk,Cashmere wood|3|
+Victorioso Victory|Maison Alhambra|Lemon,Pink pepper|Olibanum,Lavender|Vanilla,Tonka bean,Amber|4|
+Philos Pura|Maison Alhambra|Orange,Lemon,Bergamot|Fruity notes|Vanilla,Amber,White musk|3|
+Salvo|Maison Alhambra|Bergamot|Sichuan pepper,Lavender|Ambroxan|3|
+Amber & Leather|Maison Alhambra|Cardamom|Leather,Jasmine|Amber,Patchouli,Moss|4|
+Barakkat Rouge 540|Fragrance World|Saffron,Jasmine|Amberwood,Ambergris|Fir resin,Cedarwood|4|
+Oud Madness|Fragrance World|Saffron,Nutmeg|Oud,Lavender|Patchouli,Musk|4|
+Sharaf Blend|Zimaya|Cinnamon,Nutmeg,Bergamot|Dates,Praline,Tuberose|Vanilla,Tonka bean,Myrrh,Benzoin|4|
+9PM Rebel|Afnan|Pineapple,Mandarin,Apple|Oakmoss,Cedarwood|Vanilla,Caramel,Ambergris|3|
+9PM Elixir|Afnan|Cardamom,Nutmeg,Elemi|Lavender,Tobacco,Leather|Vanilla,Patchouli,Amber|4|
+9AM Pour Femme|Afnan|Raspberry,Bergamot|Rose,Jasmine,Pear|Vanilla,Musk|3|
+Supremacy Collector's Edition|Afnan|Bergamot,Pineapple,Blackcurrant|Oakmoss,Patchouli,Birch|Ambergris,Musk,Saffron|3|
+Supremacy in Heaven|Afnan|Bergamot,Green tea|Blackcurrant,Neroli|Musk,Sandalwood,Petitgrain|2|
+Supremacy Noir|Afnan|Raspberry,Saffron|Incense,Rose|Oud,Leather,Amber|4|
+Turathi Brown|Afnan|Bergamot,Grapefruit|Lavender,Cinnamon|Amber,Vanilla,Woody notes|3|
+Turathi Electric|Afnan|Mandarin,Mint|Lavender,Ginger|Vanilla,Woody notes|3|
+Rare Carbon|Afnan|Bergamot,Lavender,Pepper|Coal accord,Metallic notes|Ambroxan,Patchouli|3|
+Club de Nuit Woman|Armaf|Orange,Bergamot,Grapefruit,Peach|Rose,Jasmine,Geranium,Lychee|Patchouli,Vanilla,Musk,Vetiver|3|
+Club de Nuit Iconic|Armaf|Lemon,Mint,Bergamot,Pink pepper|Ginger,Nutmeg,Jasmine|Incense,Sandalwood,Cedarwood,Patchouli,Labdanum|3|
+Club de Nuit Precieux 1|Armaf|Pineapple,Blackcurrant,Bergamot|Birch,Rose,Patchouli|Ambergris,Musk,Oakmoss|3|
+Club de Nuit Oud|Armaf|Saffron,Nutmeg|Oud,Patchouli|Musk,Amber|4|
+Club de Nuit Lionheart Man|Armaf|Pineapple,Bergamot,Lemon|Birch,Jasmine|Musk,Ambergris|3|
+Tres Nuit|Armaf|Lemon verbena,Iris,Violet leaf|Violet,Iris|Sandalwood,Ambergris,Musk|3|
+Ventana|Armaf|Bergamot,Pepper|Lavender,Geranium,Vetiver|Ambroxan,Cedarwood|3|
+Odyssey Mega|Armaf|Tangerine,Mint,Apple|Clary sage,Cardamom|Tonka bean,Vetiver|3|
+Odyssey Aqua|Armaf|Grapefruit,Marine notes|Sage,Lavender|Ambergris,Woody notes|3|
+Amber Oud Carbon Edition|Al Haramain|Lavender,Bergamot,Pepper|Coal accord,Metallic notes|Ambroxan,Patchouli|3|
+Amber Oud Aqua Dubai|Al Haramain|Bergamot,Lemon,Mandarin|Pineapple,Coconut|Musk,Amber|3|
+Amber Oud White Edition|Al Haramain|Bergamot|Rose,Jasmine|Musk,Amber,Vanilla|3|
+Amber Oud Ruby Edition|Al Haramain|Saffron,Bitter almond|Egyptian jasmine,Cedarwood|Ambergris,Musk,Woody notes|3|
+L'Aventure Intense|Al Haramain|Pineapple,Bergamot|Birch,Rose|Oud,Musk,Vanilla|4|
+Detour Noir|Al Haramain|Cinnamon,Apple|Tobacco,Clove|Vanilla,Oud,Patchouli|5|
+Wisal Dhahab|Ajmal|Bergamot,Rose|Jasmine,Peach|Musk,Amber,Sandalwood|3|
+Wisal|Ajmal|Bergamot,Lemon|Rose,Jasmine|Musk,Amber|3|
+Dahn Al Oudh Moattaq|Ajmal|Saffron|Rose,Spices|Oud|4|
+Nasaem|Nabeel|Lemon,Bergamot|Rose,Lily of the valley|Musk,Sandalwood|2|
+Choco Musk|Al Rehab|Chocolate|Vanilla,Rose|Musk,Sandalwood|3|
+Silver|Al Rehab|Lemon,Lime|Lavender,Mint|Musk,Woody notes|2|
+Soft|Al Rehab||Powdery notes,Floral notes|White musk,Vanilla|3|
+Hareem Al Sultan Gold|Khadlaj|Orange,Lemon,Bergamot|Fruity notes,Rose|Vanilla,Musk,Amber|3|
+Island|Khadlaj|Bergamot,Lemon,Coconut|Ginger,Ylang-ylang,Jasmine|Rum,Sugar cane,Musk|3|
+Shams Al Emarat Khususi|Ard Al Zaafaran|Orange,Jasmine|Vanilla,Gourmand notes|Amber,Musk|3|
+Oud 24 Hours|Ard Al Zaafaran|Saffron,Rose|Oud,Leather|Amber,Musk|4|
+Elixir|Rayhaan|Lavender,Mint,Cardamom|Vanilla,Benzoin|Honey,Tonka bean,Tobacco|4|
+La Yuqawam Femme|Rasasi|Bergamot,Rose|Jasmine,Peony|Musk,Amber|3|
+Junoon Leather|Rasasi|Saffron,Raspberry|Leather,Jasmine|Amber,Suede|4|
+Daarej Pour Homme|Rasasi|Bergamot,Cardamom|Rose,Geranium|Amber,Oud,Vanilla|4|
+Vanilla 28 Intense|Kayali|Jasmine|Tonka bean,Brown sugar|Vanilla,Amber|4|
+Vanilla Candy Rock Sugar 42|Kayali|Pear,Candy sugar|Jasmine,Gardenia|Vanilla,Musk,Marshmallow|3|
+Oudgasm Vanilla Oud 36|Kayali|Saffron,Cardamom|Vanilla orchid,Honey|Oud,Tonka bean,Amber|5|
+Oudgasm Rose Oud 16|Kayali|Saffron,Raspberry|Rose|Oud,Patchouli,Vanilla|4|
+Utopia Vanilla Coco 21|Kayali|Coconut,Bergamot|Jasmine,Gardenia|Vanilla,Sandalwood,Musk|3|
+Capri Lemon Sugar 23|Kayali|Lemon,Mandarin|Peony,Raspberry|Sugar,Musk,Woody notes|3|
+Deja Vu White Flower 57|Kayali|Pear,Lychee,Pink pepper|Jasmine,Tuberose,Gardenia|Vanilla,Sandalwood,Musk|3|
+Lovefest Burning Cherry 48|Kayali|Cherry,Raspberry|Praline,Heliotrope,Rose|Tonka bean,Palo santo,Patchouli,Guaiac wood|4|`;
+const ALIAS={'1 million':'one million,وان مليون','terre dhermes':'terre d hermes,تير دي هيرميس','halfeti':'هالفيتي',sauvage:'سوفاج','bleu de chanel':'بلو دي شانيل','aventus':'افينتوس,أفينتوس','la vie est belle':'لافي بيل,لا في است بيل',khamrah:'خمرة,khamra',kalemat:'كلمات,كلمة,calimat,kalimat',resala:'رسالة',madawi:'مضاوي',yara:'يارا',asad:'أسد,اسد',sultani:'سلطاني',amiri:'أميري',aseel:'أصيل','arab obaya':'عباية العرب,عبية,arabs abaya,arab ubayah',hawas:'هوس','hawas for him':'هوس,hawas',diwan:'ديوان',bussma:'بسمة','imperial valley':'امبريال فالي','ombre nomade':'اومبري نوماد,لويس فيتون عود','mexican tobacco':'ميكسيكان توباكو,مكسيكي,mexican','pearl musk':'مسك اللؤلؤ',raghba:'رغبة',hayaati:'حياتي',najdia:'نجدية',zumorod:'زمرد',yaqoot:'ياقوت',hamsa:'همسة','baccarat rouge 540':'br540,br 540,baccarat,baccarat rouge','club de nuit intense man':'cdnim,cdni,club de nuit intense','9pm':'9 pm','no 5':'n5,no5,chanel no 5,number 5','oud wood':'عود وود','bleu de chanel':'bleu,blue de chanel,بلو شانيل','sauvage':'سوفاج','aventus':'افنتوس,أفينتوس'};
 const ABB=/ (LV|MFK|PDM|YSL|JPG)$/;
-const BX={Bvlgari:'Bulgari بولغاري بلغاري بولجاري',Gucci:'قوتشي غوتشي','Carolina Herrera':'CH كارولينا هيريرا',Rabanne:'Paco باكو رابان',Azzaro:'ازارو','Dolce & Gabbana':'D&G DG and دولتشي',Valentino:'فالنتينو',Burberry:'بربري','Hugo Boss':'هوقو بوس',Mugler:'Thierry موغلر',Lancôme:'لانكوم',Givenchy:'جيفنشي','Narciso Rodriguez':'نارسيسو',Montblanc:'Mont Blanc مونت بلانك','Issey Miyake':'ايسي مياكي','Calvin Klein':'CK كالفن كلاين',Davidoff:'دافيدوف',Dunhill:'دنهل','Acqua di Parma':'اكوا دي بارما',Diptyque:'ديبتيك','Jo Malone':'London جو مالون','Memo Paris':'ميمو','Ex Nihilo':'اكس نيهيلو','Roja Parfums':'Dove روجا','BDK Parfums':'','Swiss Arabian':''};
+const BX={Valentino:'فالنتينو',Givenchy:'جيفنشي','Jo Malone':'جو مالون','Roja Parfums':'روجا roja dove','Clive Christian':'كلايف كريستيان','Bond No. 9':'bond بوند','Tiziana Terenzi':'تيزيانا ترينزي','Frederic Malle':'فريدريك مال editions','Serge Lutens':'سيرج لوتنز','Hugo Boss':'boss بوس هوغو','Calvin Klein':'ck كالفن كلاين',Burberry:'بربري',Lancôme:'لانكوم',Mugler:'thierry موغلر',Cartier:'كارتييه','Van Cleef & Arpels':'vca فان كليف',Chloé:'كلوي','Maison Alhambra':'الحمراء lattafa','Memo Paris':'ميمو','Acqua di Parma':'اكوا دي بارما adp',Diptyque:'ديبتيك',Davidoff:'دافيدوف','Issey Miyake':'ايسي مياكي',Montblanc:'مون بلان mont blanc','Ralph Lauren':'polo بولو رالف لورين','Ex Nihilo':'اكس نيهيلو','Al Rehab':'الرحاب crown perfumes',Khadlaj:'خدلج','Ard Al Zaafaran':'ارض الزعفران',Nabeel:'نبيل','Estée Lauder':'استي لودر',Lacoste:'لاكوست','Narciso Rodriguez':'نارسيسو','Juliette Has a Gun':'jhag','Escentric Molecules':'molecule 01','Salvatore Ferragamo':'فيراغامو',Bvlgari:'Bulgari بولغاري بلغاري بولجاري',Gucci:'قوتشي غوتشي','Carolina Herrera':'CH كارولينا هيريرا',Rabanne:'Paco باكو رابان',Azzaro:'ازارو','Dolce & Gabbana':'D&G DG and دولتشي',Valentino:'فالنتينو',Burberry:'بربري','Hugo Boss':'هوقو بوس',Mugler:'Thierry موغلر',Lancôme:'لانكوم',Givenchy:'جيفنشي','Narciso Rodriguez':'نارسيسو',Montblanc:'Mont Blanc مونت بلانك','Issey Miyake':'ايسي مياكي','Calvin Klein':'CK كالفن كلاين',Davidoff:'دافيدوف',Dunhill:'دنهل','Acqua di Parma':'اكوا دي بارما',Diptyque:'ديبتيك','Jo Malone':'London جو مالون','Memo Paris':'ميمو','Ex Nihilo':'اكس نيهيلو','Roja Parfums':'Dove روجا','BDK Parfums':'','Swiss Arabian':''};
 const known=[],byKey=new Map();{const add=(brand,ar,label)=>{const name=label.replace(/ \(.*\)$/,''),b=brand.replace(ABB,''),id=norm(b)+'|'+norm(name);let k=byKey.get(id);if(!k){const n=norm(name),al=Object.entries(ALIAS).filter(([a])=>n.startsWith(a)).map(x=>x[1].replace(/,/g,' ')).join(' ');k={brand:b,name,label,alt:(ALIAS[n]||'').split(',').map(norm).filter(Boolean),key:norm(brand+' '+(ar||'')+' '+label+' '+al)};byKey.set(id,k);known.push(k)}return k},AR={};
 for(const [k,v] of Object.entries(KNOWN)){const [b,ar='']=k.split('|');AR[b.replace(ABB,'')]=[b,ar];for(const n of v.split(','))add(b,ar,n)}
 for(const l of NOTES.split('\n')){const [n,b,t,m,s,w,h]=l.split('|'),[fb,ar]=AR[b]||[b,BX[b]||''],k=add(fb,ar,n),a=x=>x?x.split(','):[];k.has={top:a(t),mid:a(m),base:a(s),weight:+w,sources:h&&h!=='~'?['https://'+h+'/']:[],list:true,nm:h==='~'}}}
@@ -1090,6 +2174,7 @@ const CL=[
 [/wormwood|lavender|mint|rosemary|sage|basil|\bteas?\b|matcha|\bmate\b|herb|green|thyme|oregano|artemis|geranium|pelargonium|davana|galbanum|chamomile|eucalyptus|angelica|\bivy\b|grass|henna|sidr|لافندر|خزامى|نعناع|حناء|سدر/,'herb',2],[/mukhallat|attar|مخلط/,'oud',4]];
 const cm=new Map(),cn=n=>{let v=cm.get(n);if(!v){v=cn_(n);cm.set(n,v)}return v};
 CL.push([/chil+i/,'spice',3],[/tamarind/,'fruit',2],[/pomelo/,'citrus',1],[/brulee|brandy|\bmalt/,'sweet',4],[/mahogany|amyris/,'wood',3],[/marjoram|absinthe|myrtle|\bhay\b/,'herb',2]);
+CL.push([/\bgin\b|tarragon|laurel|hemp|cannabis|fennel|gentian|absinth|\bdill\b|shiso|broom|clover|camphor|hemlock/,'herb',2],[/daffodil|hawthorn|datura|oleander|amaryllis|camellia|poppy|bluebell|tulip|champaca|cassie|pua noa|pittosporum|petal|hedione|linden|\blocust|mahonial/,'floral',2],[/quince|guava|kiwi|persimmon|olive/,'fruit',2],[/chinotto|litsea|bigarade/,'citrus',1],[/fenugreek|paprika|habanero|camphor|cascarilla|carrot/,'spice',3],[/dulce de leche|marron|meringue|tiramisu|panna cotta|macadamia|biscuit|bourbon|wheat|barley|flour|macaroon/,'sweet',4],[/ambrofix|sclarene|mystikal/,'musk',3],[/immortelle|copahu|periploca|rosin|lentisk/,'amber',3],[/teak|\bcade\b/,'wood',3],[/flint|coal|\bink\b/,'smoke',3],[/frosted|laminaria|caviar|sand notes|calone|ocean|\bair\b/,'fresh',2],[/mandrake|tagetes/,'herb',2],[/lactonic/,'sweet',3]);
 const cn_=n=>{const t=String(n).toLowerCase();for(const [r,f,w] of CL)if(r.test(t))return[f,w];return['',2]};
 const F2={oud:'oud',wood:'woody',amber:'amber',tobacco:'tobacco',sweet:'gourmand',spice:'spicy',rose:'rose',floral:'floral',fruit:'fruity',musk:'musk',leather:'leather',citrus:'citrus',fresh:'fresh',herb:'green',smoke:'incense'};
 const WARM={oud:.8,tobacco:1,amber:1,sweet:1,spice:.8,leather:.7,smoke:.7,wood:.2,rose:.1,musk:0,floral:-.3,fruit:-.5,herb:-.7,fresh:-1,citrus:-1};
